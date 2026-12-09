@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>AI Video &amp; Multimodal MCP Engineering Cookbook</title>
+    <link>https://wyun100.github.io/ai-video-mcp-cookbook/</link>
+    <description>Production engineering guides, wire-protocol matrices, MCP servers, and zero-VRAM ComfyUI workflows for Seedance 2.5, Alibaba Wan 3.0, MiniMax H3, Kling 4.0, and GPT-Image-2.</description>
+    <language>en-us</language>
+    <atom:link href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Engineering a Unified AI Video MCP Server &amp; 21-Node ComfyUI Pipeline Across 5 Incompatible Model Protocols</title>
+      <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/unified-ai-video-mcp-server-and-21-node-comfyui-workflow/</link>
+      <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/unified-ai-video-mcp-server-and-21-node-comfyui-workflow/</guid>
+      <pubDate>Wed, 09 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Protocol matrix, zero-double-billing async polling, Python 2-shot frame chaining, MCP server, and 21-node ComfyUI workflows for 5 AI video families.</description>
+    </item>
+  </channel>
+</rss>

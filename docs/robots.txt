@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml

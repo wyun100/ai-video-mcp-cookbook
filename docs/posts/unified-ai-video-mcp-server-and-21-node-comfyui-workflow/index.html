@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Engineering a Unified AI Video MCP Server &amp; 21-Node ComfyUI Pipeline Across 5 Incompatible Model Protocols | AI Video &amp; Multimodal MCP Engineering Cookbook</title>
+  <meta name="description" content="Protocol matrix, zero-double-billing async polling, Python 2-shot frame chaining, MCP server, and 21-node ComfyUI workflows for 5 AI video families." />
+  <link rel="canonical" href="https://wyun100.github.io/ai-video-mcp-cookbook/posts/unified-ai-video-mcp-server-and-21-node-comfyui-workflow/" />
+  <link rel="alternate" type="application/rss+xml" title="AI Video &amp; Multimodal MCP Engineering Cookbook" href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Engineering a Unified AI Video MCP Server &amp; 21-Node ComfyUI Pipeline Across 5 Incompatible Model Protocols" />
+  <meta property="og:description" content="Protocol matrix, zero-double-billing async polling, Python 2-shot frame chaining, MCP server, and 21-node ComfyUI workflows for 5 AI video families." />
+  <meta property="og:url" content="https://wyun100.github.io/ai-video-mcp-cookbook/posts/unified-ai-video-mcp-server-and-21-node-comfyui-workflow/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-09/cover_devto_1000x420_en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Engineering a Unified AI Video MCP Server &amp; 21-Node ComfyUI Pipeline Across 5 Incompatible Model Protocols" />
+  <meta name="twitter:description" content="Protocol matrix, zero-double-billing async polling, Python 2-shot frame chaining, MCP server, and 21-node ComfyUI workflows for 5 AI video families." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-09/cover_devto_1000x420_en.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Engineering a Unified AI Video MCP Server & 21-Node ComfyUI Pipeline Across 5 Incompatible Model Protocols", "description": "Protocol matrix, zero-double-billing async polling, Python 2-shot frame chaining, MCP server, and 21-node ComfyUI workflows for 5 AI video families.", "image": ["https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-09/cover_devto_1000x420_en.png"], "datePublished": "2026-12-09T08:00:00Z", "dateModified": "2026-12-09T08:00:00Z", "author": {"@type": "Person", "name": "wyun100", "url": "https://github.com/wyun100"}, "publisher": {"@type": "Organization", "name": "lxmone.xyz", "url": "https://lxmone.xyz/"}, "mainEntityOfPage": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/unified-ai-video-mcp-server-and-21-node-comfyui-workflow/"}</script>
+  <style>:root {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #182242;
+  --text: #e7ecf7;
+  --muted: #9aa7c7;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --border: #243055;
+  --code-bg: #090e1a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+header.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+.brand { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -0.01em; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #fff; }
+main { padding: 36px 0 64px; }
+.hero {
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  margin-bottom: 30px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.15s ease;
+}
+.post-card:hover { border-color: var(--accent); }
+.post-card img.card-cover { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+.post-card-body { padding: 20px 24px; }
+.post-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+.post-card h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; }
+.post-card p { margin: 0 0 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+article.post-article h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 14px; }
+article.post-article h2 { font-size: 1.45rem; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+article.post-article h3 { font-size: 1.15rem; margin: 24px 0 8px; color: #fff; }
+.article-cover { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 16px 0 26px; display: block; }
+figure.post-figure { margin: 24px 0; text-align: center; }
+figure.post-figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+figure.post-figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent-2);
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: #fff; font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 42px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}</style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">API Docs</a><a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">AI Canvas</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
+  <main class="wrap">
+    <article class="post-article">
+      <div class="post-meta">2026-12-09 · 9 min read · 2052 words · <a href="https://dev.to/wyun100/engineering-a-unified-ai-video-mcp-server-21-node-comfyui-pipeline-across-5-incompatible-model-12aa" target="_blank" rel="noopener noreferrer">Discuss on DEV.to</a></div>
+      <h1>Engineering a Unified AI Video MCP Server &amp; 21-Node ComfyUI Pipeline Across 5 Incompatible Model Protocols</h1>
+      <div class="tags"><span class="tag">#ai</span><span class="tag">#mcp</span><span class="tag">#opensource</span><span class="tag">#tutorial</span></div>
+      <img class="article-cover" src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-09/cover_devto_1000x420_en.png" alt="Engineering a Unified AI Video MCP Server &amp; 21-Node ComfyUI Pipeline Across 5 Incompatible Model Protocols" />
+      <p>If you have wired more than two AI video models into a production backend, coding agent, or ComfyUI graph this year, you have probably hit the same wall: every model family disagrees on the HTTP endpoint, duration field name, aspect ratio format, and whether inline base64 images are accepted or rejected with HTTP <code>400</code>.</p>
+<p>While building two MIT-licensed open-source clients—<a href="https://github.com/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank"> TOK0 </a> (for Claude Desktop, Cursor, Claude Code, and Cline) and <a href="https://github.com/wyun100/ComfyUI-WanYou-API" rel="noopener noreferrer" target="_blank"> TOK1 </a> (for zero-VRAM ComfyUI cloud workflows)—on top of the unified <a href="https://lxmone.xyz/" rel="noopener noreferrer" target="_blank"> TOK2 </a> multimodal gateway, we had to normalize <strong>five incompatible upstream video protocols</strong>, prevent <strong>MCP 60-second stdio timeouts from double-billing users</strong>, and chain <strong>lossless decoded last-frame tensors</strong> across specialist models without face drift.</p>
+<p>This post breaks down the exact wire-protocol matrix, the four <code>HTTP 400</code> traps that eat hours of debugging, our resilient async polling state machine, and a complete copy-pasteable Python script to chain a 2-shot Seedance 2.5 -&gt; MiniMax H3 relay from your terminal.</p>
+<hr />
+<h2 id="1-the-wire-protocol-fragmentation-matrix">1. The Wire-Protocol Fragmentation Matrix (And 4 Silent HTTP 400 Traps)</h2>
+<p>Even behind an OpenAI-style base URL (<code>https://lxmone.xyz/v1</code>), upstream multimodal video models still enforce strict per-family payload contracts. Here is the exact matrix implemented in <a href="https://github.com/wyun100/ComfyUI-WanYou-API/blob/main/wanyou_client.py" rel="noopener noreferrer" target="_blank"> TOK1 </a>:</p>
+<div class="table-wrap"><table><thead><tr><th>Model Family</th><th>Example Model IDs</th><th>Endpoint</th><th>Duration Key</th><th>Aspect / Size Key</th><th>Reference Media Schema</th><th>Inline Base64?</th></tr></thead><tbody><tr><td><strong>Seedance 2.5 Native Assets</strong></td><td><code>seedance2.5-720s</code>, <code>seedance2.5-480s</code>, <code>seedance2.5-720c</code></td><td><code>POST /v1/videos</code></td><td><code>duration</code> (<code>5..30</code>)</td><td><code>size</code> (<code>&quot;9:16&quot;</code>, <code>&quot;16:9&quot;</code>)</td><td>`assets: [{category, data_base64 \</td><td>url}]`</td><td><strong>Yes (raw base64 only)</strong></td></tr><tr><td><strong>MiniMax H3 Tiered Audio-Video</strong></td><td><code>minimax-h3-8s</code>, <code>minimax-h3-15s</code>, <code>minimax-h3-30s</code></td><td><code>POST /v1/videos</code></td><td><code>seconds</code> (<code>2..8</code>, <code>15</code>, <code>30</code>)</td><td><code>aspect_ratio</code> + <code>resolution</code></td><td><code>first_frame</code> + <code>last_frame</code> (<code>8s</code> tier) or <code>reference_images</code></td><td><strong>Yes (<code>data:image/jpeg;base64,...</code>)</strong></td></tr><tr><td><strong>Alibaba Wan 3.0</strong></td><td><code>wan3.0-video</code> vs <code>wan3-720</code></td><td><code>POST /v1/videos</code></td><td><code>duration</code> (<code>wan3.0-video</code>) vs <code>seconds &gt;= 15</code> (<code>wan3-720</code>)</td><td><code>aspect_ratio</code> + <code>resolution</code></td><td><code>reference_images</code> vs <code>reference_image_urls</code></td><td><strong><code>wan3.0-video</code>: Yes / <code>wan3-720</code>: URL only</strong></td></tr><tr><td><strong>Kling 4.0 / MegaBy</strong></td><td><code>kling-4.0</code>, <code>seedance2.5d</code></td><td><code>POST /v1/videos</code></td><td><code>duration</code> (<code>3..30</code>)</td><td><code>ratio</code> + <code>resolution</code></td><td>camelCase <code>referenceImages</code>, <code>referenceVideos</code>, <code>referenceAudios</code></td><td><strong>No (public HTTPS URLs only)</strong></td></tr><tr><td><strong>Grok Imagine Video 1.5</strong></td><td><code>grok-imagine-video-1.5-fast</code>, <code>grok-imagine-video-1.5-lite</code></td><td><code>POST /v1/videos/generations</code></td><td><code>seconds</code> (<code>4..15</code>)</td><td><code>size</code> (<code>&quot;720x1280&quot;</code>) + <code>aspect_ratio</code></td><td><code>reference_images: [{url, role}]</code> (<code>first_frame</code> or <code>reference_image</code>)</td><td><strong>No (public HTTPS URLs only)</strong></td></tr></tbody></table></div>
+<h3 id="four-non-obvious-http-400-traps-we-fixed-in-production">Four Non-Obvious <code>HTTP 400</code> Traps We Fixed in Production</h3>
+<ol><li><strong>Seedance 2.5 <code>data_base64</code> rejects <code>data:</code> URI prefixes AND demands <code>@image1</code> prompt tokens</strong>: Passing <code>&quot;data:image/jpeg;base64,/9j/4AAQ...&quot;</code> inside <code>assets[].data_base64</code> fails immediately. You must strip everything up to and including the first comma. Worse, if you attach 2 images and 1 audio clip in <code>assets</code> without explicitly referencing <code>@image1</code>, <code>@image2</code>, and <code>@audio1</code> inside <code>prompt</code>, the upstream validator rejects the request. Both our Python and TypeScript clients run a regex check and prepend missing <code>@imageN</code> / <code>@videoN</code> / <code>@audioN</code> tokens automatically before sending.</li><li><strong>MiniMax H3 uses <code>seconds</code> (not <code>duration</code>) and unlocks exact start-to-end transitions on <code>8s</code></strong>: Sending <code>&quot;duration&quot;: 8</code> to <code>minimax-h3-8s</code> silently ignores your length or triggers schema rejection. On the <code>8s</code> tier, passing both <code>first_frame</code> and <code>last_frame</code> as <code>data:image/jpeg;base64,...</code> data URIs locks the opening and closing compositions while synthesizing synchronized dialogue and ambient foley audio.</li><li><strong>URL-only vs inline-base64 splits within the same vendor family</strong>: <code>wan3.0-video</code> accepts inline base64 tensors directly from local disks or ComfyUI pins, whereas <code>wan3-720</code> and <code>kling-4.0</code> reject inline base64 and demand public HTTPS URLs (<code>reference_image_urls</code> and <code>referenceImages</code>, respectively). Failing fast on the client side with a clear error saves both upload bandwidth and wasted debugging cycles.</li><li><strong>Multipart <code>/v1/images/edits</code> field naming (<code>image[]</code> vs <code>image</code>)</strong>: When fusing 3 reference plates (hero sheet + rival sheet + environment plate) into a single anchor keyframe via <code>POST /v1/images/edits</code>, <code>gpt-image-2</code> and <code>seedream-5.0-pro</code> expect repeated multipart fields named <code>image[]</code>, whereas <code>gpt-image-2a</code> expects singular <code>image</code> when a single source image is uploaded.</li></ol>
+<hr />
+<h2 id="2-architecture-specialist-multi-model-relay-instead-of-one-model-fits-all">2. Architecture: Specialist Multi-Model Relay Instead of One-Model-Fits-All</h2>
+<p>A single video model almost never wins every shot in a multi-shot sequence. A model tuned for slow facial fidelity collapses during rapid camera tracking, while an action-heavy model drifts on character wardrobe or cannot align spoken dialogue to exact start/end frames.</p>
+<p>In our studio reference pipelines, we split each scene into <strong>four specialized stages</strong> rather than fighting one model with 10 retries:</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-09/body_01_workflow_en.png" alt="Studio AI Short-Drama 3-Model Director Pipeline in ComfyUI" loading="lazy" /><figcaption>Studio AI Short-Drama 3-Model Director Pipeline in ComfyUI</figcaption></figure>
+<ol><li><strong>Anchor Keyframe Fusion (<code>gpt-image-2</code> / <code>seedream-5.0-pro</code> via multipart <code>/v1/images/edits</code>)</strong>: Before spending any video credits, fuse up to 3 reference images (protagonist turnaround + secondary character + location lighting plate) into one locked <code>1024x1536</code> or <code>1536x1024</code> starting keyframe. Locking costume geometry, lighting direction, and framing at the image stage cuts downstream video retries by more than half.</li><li><strong>Shot 1 — Identity &amp; Wardrobe Lock (<code>seedance2.5-720s</code>)</strong>: Strongest at preserving face structure, fabric texture, and subtle micro-expressions across establishing shots (<code>5-8s</code>).</li><li><strong>Shot 2 — High-Motion Camera &amp; Action (<code>wan3.0-video</code>)</strong>: Receives Shot 1&#x27;s decoded <code>last_frame</code> RGB tensor directly in memory—no lossy intermediate re-compression—to carry kinetic camera movement, cloth physics, and chase choreography cleanly.</li><li><strong>Shot 3 — Synced Dialogue &amp; Exact Ending (<code>minimax-h3-8s</code>)</strong>: Takes Shot 2&#x27;s final frame as <code>first_frame</code> and an optional locked closing plate as <code>last_frame</code>, generating spoken lines and room tone natively without a separate lip-sync pass.</li></ol>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-09/body_02_benchmark_en.png" alt="Multimodal Specialist Routing Matrix via lxmone.xyz" loading="lazy" /><figcaption>Multimodal Specialist Routing Matrix via lxmone.xyz</figcaption></figure>
+<blockquote><p><strong>Why this avoids &quot;telephone-game face drift&quot;</strong>: If you chain 4 shots purely by feeding each clip&#x27;s last frame into the next clip with no reference anchor, facial landmarks degrade exponentially by Shot 3. Pairing <code>last_frame</code> continuity with a shared anchor reference plate (or locking Shot 3&#x27;s <code>last_frame</code> back to a <code>gpt-image-2</code> closing keyframe) keeps character identity stable across the entire edit.</p></blockquote>
+<hr />
+<h2 id="3-solving-mcp-60s-stdio-timeouts-zero-double-billing-async-polling">3. Solving MCP 60s Stdio Timeouts &amp; Zero-Double-Billing Async Polling</h2>
+<p>Integrating video generation into an MCP server (<code>@modelcontextprotocol/sdk</code> over <code>stdio</code>) exposes a classic distributed-systems failure mode:</p>
+<ul><li>Claude Desktop, Cursor, and Cline enforce tool-execution timeouts around <strong>60 seconds</strong>.</li><li>Generating a 720p/1080p multimodal video clip reliably takes <strong>45 to 180 seconds</strong>.</li><li>If a single MCP tool submits <code>POST /v1/videos</code> and blocks until the MP4 finishes, the host kills the stdio call mid-flight. The LLM then sees a timeout error, assumes the request failed, and <strong>calls <code>generate_video</code> a second time—double-billing the user</strong> while the original cloud job keeps running as an orphan.</li></ul>
+<h3 id="the-two-phase-non-blocking-contract-safe-polling-state-machine">The Two-Phase Non-Blocking Contract + Safe Polling State Machine</h3>
+<p>We split video generation into two orthogonal MCP tools and enforce strict idempotency boundaries:</p>
+<ol><li><strong><code>POST /v1/videos</code> (<code>generate_video</code>) NEVER auto-retries on client read timeout</strong>: The submit call only creates the async job and returns <code>{ task_id, status: &quot;queued&quot; }</code> in under 2 seconds. Because it returns immediately, the coding agent never hits a stdio timeout and persists <code>task_id</code> in conversation context.</li><li><strong><code>GET /v1/videos/{task_id}</code> (<code>get_video_task</code>) retries defensively on every non-terminal status</strong>: - <code>HTTP 429</code>: Honor the <code>Retry-After</code> header (minimum 5-15s floor) and keep polling. - <code>HTTP 409</code>: Transient upstream lock while the job transitions between queue and worker; sleep <code>poll_interval</code> and retry. - <code>status == &quot;unverified&quot;</code>: Upstream gateway reconciliation hold—halt polling, return the <code>task_id</code> to the caller, and <strong>explicitly forbid blind re-submission</strong> so credits are never charged twice. - <code>status in (&quot;completed&quot;, &quot;succeeded&quot;)</code>: Attempt fast CDN download from <code>metadata.direct_url</code> first; if the signed URL expires or fails, automatically fall back to authenticated <code>GET /v1/videos/{task_id}/content</code> with <code>Authorization: Bearer &lt;key&gt;</code>.</li><li><strong>Zero-Auth Live Model Discovery (<code>60s</code> TTL cache)</strong>: Instead of hardcoding stale model IDs into tool enums, <code>list_multimodal_models</code> fetches <code>GET https://lxmone.xyz/api/v1/docs/model-catalog</code> with zero authentication required and caches active capabilities (<code>resolutions</code>, <code>min_seconds</code>, <code>max_seconds</code>, <code>aspect_ratios</code>) for 60 seconds.</li></ol>
+<h3 id="install-lxmone-mcp-server-in-15-seconds">Install <code>lxmone-mcp-server</code> in 15 Seconds</h3>
+<p>Published on <strong>npm</strong> (<code>lxmone-mcp-server</code>), the <strong>Official MCP Registry</strong> (<code>io.github.wyun100/lxmone-mcp-server</code>), and <strong>Glama</strong> (Grade A):</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;lxmone&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;lxmone-mcp-server&quot;],
+      &quot;env&quot;: {
+        &quot;LXMONE_API_KEY&quot;: &quot;sk-your-key-from-lxmone-xyz&quot;
+      }
+    }
+  }
+}</code></pre>
+<p>Or install in one line for <strong>Claude Code CLI</strong> or as a zero-dependency <strong>Agent Skill (<code>SKILL.md</code>)</strong>:</p>
+<pre><code class="language-bash"># Claude Code MCP
+claude mcp add lxmone -e LXMONE_API_KEY=sk-your-key -- npx -y lxmone-mcp-server
+
+# Standalone Agent Skill (Claude Code / Codex / OpenCode / Antigravity)
+npx skills add wyun100/lxmone-mcp-server</code></pre>
+<hr />
+<h2 id="4-complete-runnable-python-script-2-shot-frame-chained-video-relay">4. Complete Runnable Python Script: 2-Shot Frame-Chained Video Relay</h2>
+<p>Prefer calling the REST API directly from Python without MCP or ComfyUI? Drop the script below into <code>chain_two_shots.py</code> (<code>pip install requests pillow av</code>). It submits Shot 1 on <strong><code>seedance2.5-720s</code></strong> (stripping <code>data:</code> prefix and tagging <code>@image1</code>), polls safely with <code>429</code>/<code>409</code>/<code>unverified</code> handling, decodes the final frame in memory using PyAV, and relays it as <code>first_frame</code> into <strong><code>minimax-h3-8s</code></strong> with native dialogue:</p>
+<pre><code class="language-python">#!/usr/bin/env python3
+&quot;&quot;&quot;2-shot multi-model relay: Seedance 2.5 -&gt; last-frame decode -&gt; MiniMax H3 dialogue.&quot;&quot;&quot;
+
+import base64
+import io
+import os
+import time
+from pathlib import Path
+
+import av
+import requests
+from PIL import Image
+
+BASE_URL = &quot;https://lxmone.xyz/v1&quot;
+API_KEY = os.environ[&quot;LXMONE_API_KEY&quot;]
+HEADERS = {&quot;Authorization&quot;: f&quot;Bearer {API_KEY}&quot;, &quot;Content-Type&quot;: &quot;application/json&quot;}
+
+
+def img_to_raw_b64(img: Image.Image, quality: int = 92) -&gt; str:
+    buf = io.BytesIO()
+    img.convert(&quot;RGB&quot;).save(buf, format=&quot;JPEG&quot;, quality=quality)
+    return base64.b64encode(buf.getvalue()).decode(&quot;ascii&quot;)
+
+
+def extract_last_frame(mp4_bytes: bytes) -&gt; Image.Image:
+    last_pil = None
+    with av.open(io.BytesIO(mp4_bytes)) as container:
+        for frame in container.decode(video=0):
+            last_pil = frame.to_image()
+    if last_pil is None:
+        raise RuntimeError(&quot;No video frames decoded from MP4&quot;)
+    return last_pil.convert(&quot;RGB&quot;)
+
+
+def submit_and_download(payload: dict, out_path: Path, poll_sec: float = 10.0) -&gt; bytes:
+    # Never auto-retry POST on read timeout to avoid double-billing.
+    r = requests.post(f&quot;{BASE_URL}/videos&quot;, headers=HEADERS, json=payload, timeout=120)
+    r.raise_for_status()
+    body = r.json()
+    task_id = body.get(&quot;id&quot;) or body.get(&quot;task_id&quot;) or (body.get(&quot;data&quot;) or {}).get(&quot;id&quot;)
+    print(f&quot;[submitted] model={payload[&#x27;model&#x27;]} task_id={task_id}&quot;)
+
+    while True:
+        q = requests.get(f&quot;{BASE_URL}/videos/{task_id}&quot;, headers={&quot;Authorization&quot;: f&quot;Bearer {API_KEY}&quot;}, timeout=60)
+        if q.status_code == 429:
+            time.sleep(max(10, int(q.headers.get(&quot;Retry-After&quot;, &quot;15&quot;) or &quot;15&quot;)))
+            continue
+        if q.status_code == 409:
+            time.sleep(poll_sec)
+            continue
+        q.raise_for_status()
+        data = q.json()
+        status = str(data.get(&quot;status&quot;, &quot;&quot;)).lower()
+
+        if status in (&quot;completed&quot;, &quot;succeeded&quot;):
+            direct = (data.get(&quot;metadata&quot;) or {}).get(&quot;direct_url&quot;) or data.get(&quot;video_url&quot;) or &quot;&quot;
+            mp4 = b&quot;&quot;
+            if direct.startswith((&quot;http://&quot;, &quot;https://&quot;)) and not direct.endswith(&quot;/content&quot;):
+                dl = requests.get(direct, timeout=300)
+                if dl.ok and len(dl.content) &gt; 1024:
+                    mp4 = dl.content
+            if not mp4:
+                dl = requests.get(
+                    f&quot;{BASE_URL}/videos/{task_id}/content&quot;,
+                    headers={&quot;Authorization&quot;: f&quot;Bearer {API_KEY}&quot;},
+                    timeout=300,
+                )
+                dl.raise_for_status()
+                mp4 = dl.content
+            out_path.write_bytes(mp4)
+            print(f&quot;[saved] {out_path} ({len(mp4) / 1024 / 1024:.2f} MB)&quot;)
+            return mp4
+        if status in (&quot;failed&quot;, &quot;unverified&quot;):
+            raise RuntimeError(f&quot;Task {task_id} stopped with status={status}: {data.get(&#x27;error&#x27;)}&quot;)
+        time.sleep(poll_sec)
+
+
+if __name__ == &quot;__main__&quot;:
+    # Shot 1: Seedance 2.5 requires raw data_base64 (no data: prefix) + @image1 tag
+    hero_b64 = img_to_raw_b64(Image.open(&quot;detective_keyframe.png&quot;))
+    shot1_bytes = submit_and_download(
+        {
+            &quot;model&quot;: &quot;seedance2.5-720s&quot;,
+            &quot;prompt&quot;: &quot;Using @image1 as reference, keep the detective coat and face consistent, slow 35mm push-in through neon rain.&quot;,
+            &quot;duration&quot;: 8,
+            &quot;size&quot;: &quot;9:16&quot;,
+            &quot;assets&quot;: [{&quot;category&quot;: &quot;image&quot;, &quot;data_base64&quot;: hero_b64}],
+        },
+        Path(&quot;shot_01_seedance.mp4&quot;),
+    )
+
+    # Extract final frame in memory and relay directly into MiniMax H3 with synced dialogue
+    bridge_b64 = img_to_raw_b64(extract_last_frame(shot1_bytes))
+    submit_and_download(
+        {
+            &quot;model&quot;: &quot;minimax-h3-8s&quot;,
+            &quot;prompt&quot;: &quot;Continue smoothly from the opening frame. The detective stops under a flickering streetlamp, looks up, and says calmly: &#x27;We are not alone.&#x27; Rain patters on wet asphalt.&quot;,
+            &quot;seconds&quot;: 8,
+            &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+            &quot;resolution&quot;: &quot;720p&quot;,
+            &quot;first_frame&quot;: f&quot;data:image/jpeg;base64,{bridge_b64}&quot;,
+            &quot;generate_audio&quot;: True,
+        },
+        Path(&quot;shot_02_minimax_h3.mp4&quot;),
+    )</code></pre>
+<hr />
+<h2 id="5-zero-vram-comfyui-graphs">5. Zero-VRAM ComfyUI Graphs (<code>comfy node install comfyui-wanyou-api</code>)</h2>
+<p>If you prefer visual node graphs over scripts—and want to run Seedance 2.5, Wan 3.0, MiniMax H3, Kling 4.0, and GPT-Image-2 inside ComfyUI even on an 8 GB laptop—install the custom node pack directly from the <strong>ComfyUI Official Registry</strong>:</p>
+<pre><code class="language-bash">comfy node install comfyui-wanyou-api</code></pre>
+<p>Inside <a href="https://github.com/wyun100/ComfyUI-WanYou-API/tree/main/examples" rel="noopener noreferrer" target="_blank"> TOK0 </a>, we shipped <strong>4 zero-third-party-dependency JSON graphs</strong> (validated in CI for LiteGraph link integrity and zero overlapping node boxes):</p>
+<ul><li><strong><code>ecommerce_white_bg_detail_page_suite.json</code> (21 nodes · 24 links · 4 groups)</strong>: Takes 1 white-background product image and fans out into a 6-screen <code>1024x1536</code> commercial detail suite (Hero KV, Model Wear, Macro Craft, Lifestyle Scene, 3-Angle Spec Grid, Luxury Giftbox) plus an automatic 6-screen consistency preview wall.</li><li><strong><code>studio_short_drama_director_pipeline.json</code> (17 nodes · 18 links · 4 groups)</strong>: Fuses 3 reference plates into a hero keyframe, then wires <code>[1, H, W, 3]</code> <code>float32</code> <code>last_frame</code> tensors directly from <code>seedance2.5-720s</code> -&gt; <code>wan3.0-video</code> -&gt; <code>minimax-h3-8s</code>.</li><li><strong><code>ecommerce_one_to_three_video_pipeline.json</code> (16 nodes · 14 links · 4 groups)</strong>: Turns 1 product photo + 1 model photo into 3 parallel 9:16 vertical ad cuts.</li><li><strong><code>short_drama_two_shot_workflow.json</code> (4 nodes)</strong>: 30-second minimal API smoke test.</li></ul>
+<hr />
+<h2 id="source-code-live-documentation">Source Code &amp; Live Documentation (MIT Licensed)</h2>
+<ul><li><strong>MCP Server + Agent Skill</strong>: <a href="https://github.com/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">github.com/wyun100/lxmone-mcp-server</a> · <a href="https://www.npmjs.com/package/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">npm package</a> · <a href="https://glama.ai/mcp/servers/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">Glama MCP Directory</a></li><li><strong>ComfyUI Nodes &amp; 4 Studio Workflows</strong>: <a href="https://github.com/wyun100/ComfyUI-WanYou-API" rel="noopener noreferrer" target="_blank">github.com/wyun100/ComfyUI-WanYou-API</a> · <a href="https://registry.comfy.org/nodes/comfyui-wanyou-api" rel="noopener noreferrer" target="_blank">ComfyUI Official Registry</a></li><li><strong>Unified Multimodal Gateway &amp; Live Catalog</strong>: <a href="https://lxmone.xyz/" rel="noopener noreferrer" target="_blank">lxmone.xyz</a> · <a href="https://lxmone.xyz/docs/" rel="noopener noreferrer" target="_blank">API Documentation</a> · Live zero-auth catalog: <code>https://lxmone.xyz/api/v1/docs/model-catalog</code></li><li><strong>Prefer a browser-based infinite canvas instead of local ComfyUI?</strong> Try <a href="https://wyyl.pro/" rel="noopener noreferrer" target="_blank">wyyl.pro</a>.</li></ul>
+<p>If you run into another model family&#x27;s payload quirk or want a specific ComfyUI workflow graph added to <code>examples/</code>, open an issue or PR on GitHub!</p>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap">MIT Licensed open-source developer cookbook maintained by <a href="https://github.com/wyun100" target="_blank" rel="noopener noreferrer">wyun100</a>. Gateway docs: <a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">lxmone.xyz</a> · Visual infinite canvas: <a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">wyyl.pro</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS Feed</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>
