@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>1 White-BG Product Photo to a 6-Screen E-Commerce Detail Suite in ComfyUI (21-Node Zero-VRAM Workflow)</title>
+      <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/comfyui-white-bg-to-6-screen-ecommerce-detail-page-suite/</link>
+      <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/comfyui-white-bg-to-6-screen-ecommerce-detail-page-suite/</guid>
+      <pubDate>Thu, 10 Dec 2026 08:00:00 +0000</pubDate>
+      <description>21-node ComfyUI topology, multipart /v1/images/edits traps, 6-screen prompt matrix, and parallel Python runner for GPT-Image-2 &amp; Seedream 5.0 Pro.</description>
+    </item>
+    <item>
       <title>Engineering a Unified AI Video MCP Server &amp; 21-Node ComfyUI Pipeline Across 5 Incompatible Model Protocols</title>
       <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/unified-ai-video-mcp-server-and-21-node-comfyui-workflow/</link>
       <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/unified-ai-video-mcp-server-and-21-node-comfyui-workflow/</guid>
