@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Generate AI Videos Inside Claude Code, Cursor &amp; Cline with One Open-Source MCP Server</title>
+      <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/generate-ai-videos-from-claude-code-and-cursor-with-mcp/</link>
+      <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/generate-ai-videos-from-claude-code-and-cursor-with-mcp/</guid>
+      <pubDate>Fri, 11 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Architecture of lxmone-mcp-server: non-blocking stdio video tools, @image1 base64 encoding, Node 22+ proxy config, and MCP SDK automation.</description>
+    </item>
+    <item>
       <title>1 White-BG Product Photo to a 6-Screen E-Commerce Detail Suite in ComfyUI (21-Node Zero-VRAM Workflow)</title>
       <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/comfyui-white-bg-to-6-screen-ecommerce-detail-page-suite/</link>
       <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/comfyui-white-bg-to-6-screen-ecommerce-detail-page-suite/</guid>

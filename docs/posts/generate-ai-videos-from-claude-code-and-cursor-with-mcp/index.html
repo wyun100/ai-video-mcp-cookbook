@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Generate AI Videos Inside Claude Code, Cursor &amp; Cline with One Open-Source MCP Server | AI Video &amp; Multimodal MCP Engineering Cookbook</title>
+  <meta name="description" content="Architecture of lxmone-mcp-server: non-blocking stdio video tools, @image1 base64 encoding, Node 22+ proxy config, and MCP SDK automation." />
+  <link rel="canonical" href="https://wyun100.github.io/ai-video-mcp-cookbook/posts/generate-ai-videos-from-claude-code-and-cursor-with-mcp/" />
+  <link rel="alternate" type="application/rss+xml" title="AI Video &amp; Multimodal MCP Engineering Cookbook" href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Generate AI Videos Inside Claude Code, Cursor &amp; Cline with One Open-Source MCP Server" />
+  <meta property="og:description" content="Architecture of lxmone-mcp-server: non-blocking stdio video tools, @image1 base64 encoding, Node 22+ proxy config, and MCP SDK automation." />
+  <meta property="og:url" content="https://wyun100.github.io/ai-video-mcp-cookbook/posts/generate-ai-videos-from-claude-code-and-cursor-with-mcp/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-11/cover_devto_1000x420_en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Generate AI Videos Inside Claude Code, Cursor &amp; Cline with One Open-Source MCP Server" />
+  <meta name="twitter:description" content="Architecture of lxmone-mcp-server: non-blocking stdio video tools, @image1 base64 encoding, Node 22+ proxy config, and MCP SDK automation." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-11/cover_devto_1000x420_en.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Generate AI Videos Inside Claude Code, Cursor & Cline with One Open-Source MCP Server", "description": "Architecture of lxmone-mcp-server: non-blocking stdio video tools, @image1 base64 encoding, Node 22+ proxy config, and MCP SDK automation.", "image": ["https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-11/cover_devto_1000x420_en.png"], "datePublished": "2026-12-11T08:00:00Z", "dateModified": "2026-12-11T08:00:00Z", "author": {"@type": "Person", "name": "wyun100", "url": "https://github.com/wyun100"}, "publisher": {"@type": "Organization", "name": "lxmone.xyz", "url": "https://lxmone.xyz/"}, "mainEntityOfPage": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/generate-ai-videos-from-claude-code-and-cursor-with-mcp/"}</script>
+  <style>:root {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #182242;
+  --text: #e7ecf7;
+  --muted: #9aa7c7;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --border: #243055;
+  --code-bg: #090e1a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+header.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+.brand { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -0.01em; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #fff; }
+main { padding: 36px 0 64px; }
+.hero {
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  margin-bottom: 30px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.15s ease;
+}
+.post-card:hover { border-color: var(--accent); }
+.post-card img.card-cover { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+.post-card-body { padding: 20px 24px; }
+.post-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+.post-card h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; }
+.post-card p { margin: 0 0 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+article.post-article h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 14px; }
+article.post-article h2 { font-size: 1.45rem; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+article.post-article h3 { font-size: 1.15rem; margin: 24px 0 8px; color: #fff; }
+.article-cover { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 16px 0 26px; display: block; }
+figure.post-figure { margin: 24px 0; text-align: center; }
+figure.post-figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+figure.post-figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent-2);
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: #fff; font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 42px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}</style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">API Docs</a><a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">AI Canvas</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
+  <main class="wrap">
+    <article class="post-article">
+      <div class="post-meta">2026-12-11 · 7 min read · 1640 words</div>
+      <h1>Generate AI Videos Inside Claude Code, Cursor &amp; Cline with One Open-Source MCP Server</h1>
+      <div class="tags"><span class="tag">#mcp</span><span class="tag">#claude</span><span class="tag">#cursor</span><span class="tag">#ai</span></div>
+      <img class="article-cover" src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-11/cover_devto_1000x420_en.png" alt="Generate AI Videos Inside Claude Code, Cursor &amp; Cline with One Open-Source MCP Server" />
+      <p>Wiring an LLM API into a Model Context Protocol (MCP) server takes twenty minutes. Wiring <strong>asynchronous AI video generation</strong> (<code>Seedance 2.5</code>, <code>Alibaba Wan 3.0</code>, <code>MiniMax H3</code>, <code>Kling 4.0</code>, <code>Grok Imagine Video</code>) into Claude Desktop, Cursor, Claude Code, or Cline breaks almost every assumption that works for text tools:</p>
+<ol><li><strong>The 60-second stdio timeout &amp; double-billing trap</strong>: A 720p/1080p video render reliably takes 45 to 180 seconds, while most MCP hosts abort hanging <code>stdio</code> tool calls after ~60 seconds. When a blocking <code>generate_video</code> tool times out, the coding agent sees a failure and calls <code>generate_video</code> again—billing the user twice while the first cloud render keeps running as an orphan.</li><li><strong>Context-window explosion on binary outputs</strong>: Returning a 6 MB MP4 or 2 MB PNG as inline base64 inside an MCP <code>content</code> block immediately blows through the host model&#x27;s token budget and crashes the conversation.</li><li><strong>Hardcoded Zod model enums rot within weeks</strong>: Video gateways add new resolution/duration tiers (<code>seedance2.5-720s</code>, <code>minimax-h3-8s</code>, <code>minimax-h3-15s</code>, <code>wan3.0-video</code>, <code>gpt-image-2</code>) faster than anyone wants to bump npm package versions.</li></ol>
+<p>To solve all three cleanly across coding agents, we built and published <strong><a href="https://github.com/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank"><code>lxmone-mcp-server</code></a></strong> (MIT-licensed, live on <a href="https://www.npmjs.com/package/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">npm</a>, the Official MCP Registry as <code>io.github.wyun100/lxmone-mcp-server</code>, and <a href="https://glama.ai/mcp/servers/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">Glama Grade A</a>) backed by the unified <a href="https://lxmone.xyz/" rel="noopener noreferrer" target="_blank"><code>lxmone.xyz</code></a> multimodal gateway.</p>
+<p>This walkthrough covers the exact 5-tool MCP architecture in <a href="https://github.com/wyun100/lxmone-mcp-server/blob/main/src/index.ts" rel="noopener noreferrer" target="_blank"><code>src/index.ts</code></a>, how to install it in Claude Desktop / Cursor / Claude Code (including the Node 22+ <code>NODE_USE_ENV_PROXY</code> pitfall), why we ship a 2-in-1 zero-dependency <strong>Agent Skill (<code>SKILL.md</code>)</strong> in the same repo, and a complete 85-line Node.js script that drives the MCP server programmatically via <code>@modelcontextprotocol/sdk</code>.</p>
+<hr />
+<h2 id="1-architecture-five-orthogonal-mcp-tools-over-stdio">1. Architecture: Five Orthogonal MCP Tools Over <code>stdio</code></h2>
+<p>Instead of cramming submission, polling, image fusion, and model selection into one fragile monolith, <code>lxmone-mcp-server</code> exposes five small Zod-validated tools over <code>StdioServerTransport</code>:</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-11/body_01_workflow_en.png" alt="Unified Multimodal Video &amp; Image Architecture via MCP and lxmone.xyz" loading="lazy" /><figcaption>Unified Multimodal Video &amp; Image Architecture via MCP and lxmone.xyz</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>MCP Tool</th><th>Auth Required?</th><th>Latency</th><th>Core Engineering Responsibility</th></tr></thead><tbody><tr><td><code>list_multimodal_models</code></td><td><strong>No (Zero-Auth)</strong></td><td><code>&lt;500ms</code></td><td>Fetches live active capabilities (<code>resolutions</code>, <code>min_seconds</code>, <code>max_seconds</code>, <code>protocol_id</code>) from <code>GET https://lxmone.xyz/api/v1/docs/model-catalog</code> with 60s caching.</td></tr><tr><td><code>recommend_video_workflow</code></td><td><strong>No (Zero-Auth)</strong></td><td><code>&lt;5ms</code></td><td>Deterministic specialist router: picks <code>seedance2.5-720s</code> for character consistency, <code>wan3.0-video</code> for text-to-video or high-motion action, <code>minimax-h3-8s</code>/<code>15s</code> for synced dialogue &amp; first/last frame transitions, or <code>seedance2.5-480s</code> for fast low-cost previews.</td></tr><tr><td><code>generate_image</code></td><td><code>LXMONE_API_KEY</code></td><td><code>8-25s</code></td><td>Calls <code>/v1/images/generations</code> or multipart <code>/v1/images/edits</code> (1-3 local paths or HTTPS URLs) on <code>gpt-image-2</code> / <code>seedream-5.0-pro</code> and writes the PNG straight to <code>save_to_path</code> on disk.</td></tr><tr><td><code>generate_video</code></td><td><code>LXMONE_API_KEY</code></td><td><strong><code>&lt;2s</code> (<code>wait: false</code>)</strong></td><td>Reads local <code>reference_images</code> / <code>last_frame_image</code> from disk, normalizes 5 upstream video schemas, strips <code>data:</code> prefixes and injects <code>@image1</code> for Seedance 2.5, and returns <code>{ task_id, status }</code> immediately without blocking stdio.</td></tr><tr><td><code>get_video_task</code></td><td><code>LXMONE_API_KEY</code></td><td><code>&lt;1s</code> (poll) / <code>3-8s</code> (download)</td><td>Idempotently queries <code>GET /v1/videos/{task_id}</code> and streams the finished MP4 directly to <code>save_to_path</code> (preferring signed <code>metadata.direct_url</code> with authenticated <code>/v1/videos/{id}/content</code> fallback).</td></tr></tbody></table></div>
+<h3 id="three-design-decisions-that-keep-agents-reliable">Three Design Decisions That Keep Agents Reliable</h3>
+<ol><li><strong><code>wait: false</code> is the default on <code>generate_video</code></strong>: In <code>src/index.ts</code>, the Zod schema explicitly sets <code>wait: z.boolean().default(false)</code>. The coding agent receives a compact JSON response containing <code>task_id</code> in under 2 seconds, continues editing project files or explaining next steps, and calls <code>get_video_task({ task_id, save_to_path: &quot;./out/shot1.mp4&quot; })</code> when ready—completely eliminating stdio timeout crashes and double-billing.</li><li><strong>Local disk paths in, local disk paths out</strong>: The LLM never sees raw base64 megabytes. When a user says <em>&quot;turn <code>./hero.png</code> into an 8-second 9:16 vertical clip using Seedance 2.5 and save it to <code>./out/shot1.mp4</code>&quot;</em>, the MCP server reads <code>./hero.png</code> locally, encodes raw base64 internally, ensures <code>@image1</code> appears in the prompt (preventing <code>HTTP 400</code>), and streams the resulting MP4 bytes directly to <code>./out/shot1.mp4</code>—returning only a tiny ~300-byte JSON summary to the model context.</li><li><strong>Zero-auth discovery tools let anyone inspect the server before signing up</strong>: Both <code>list_multimodal_models</code> and <code>recommend_video_workflow</code> execute with zero <code>LXMONE_API_KEY</code>, which also lets automated MCP directories like Glama Inspector validate tool schemas live in the browser.</li></ol>
+<hr />
+<h2 id="2-setup-guide-claude-desktop-cursor-claude-code-cline-agent-skills">2. Setup Guide: Claude Desktop, Cursor, Claude Code, Cline &amp; Agent Skills</h2>
+<h3 id="option-a-standard-mcp-config">Option A: Standard MCP Config (Claude Desktop, Cursor, Windsurf, Cline, Cherry Studio)</h3>
+<p>Drop this block into <code>claude_desktop_config.json</code>, <code>.cursor/mcp.json</code>, or Cline&#x27;s MCP settings:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;lxmone&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;lxmone-mcp-server&quot;],
+      &quot;env&quot;: {
+        &quot;LXMONE_API_KEY&quot;: &quot;sk-your-key-from-lxmone-xyz&quot;
+      }
+    }
+  }
+}</code></pre>
+<h3 id="option-b-one-line-setup-for-claude-code-cli">Option B: One-Line Setup for Claude Code CLI</h3>
+<pre><code class="language-bash">claude mcp add lxmone -e LXMONE_API_KEY=sk-your-key-from-lxmone-xyz -- npx -y lxmone-mcp-server</code></pre>
+<h3 id="the-node-22-node-24-corporate-local-proxy-gotcha">The Node 22+ / Node 24+ Corporate &amp; Local Proxy Gotcha</h3>
+<p>If your workstation routes outbound HTTPS through a local proxy (for example <code>http://127.0.0.1:7897</code> or a corporate Squid proxy), Node&#x27;s built-in <code>undici</code> <code>fetch()</code> <strong>ignores <code>HTTPS_PROXY</code> by default</strong> unless <code>NODE_USE_ENV_PROXY=1</code> is explicitly enabled! Add both variables inside <code>&quot;env&quot;</code> in your <code>mcp.json</code>:</p>
+<pre><code class="language-json">&quot;env&quot;: {
+  &quot;LXMONE_API_KEY&quot;: &quot;sk-your-key-from-lxmone-xyz&quot;,
+  &quot;NODE_USE_ENV_PROXY&quot;: &quot;1&quot;,
+  &quot;HTTPS_PROXY&quot;: &quot;http://127.0.0.1:7897&quot;
+}</code></pre>
+<p>Without <code>NODE_USE_ENV_PROXY=1</code>, <code>npx -y lxmone-mcp-server</code> will launch fine over stdio and then stall with <code>fetch failed</code> on the first outbound HTTPS request.</p>
+<h3 id="option-c-2-in-1-zero-dependency-agent-skill">Option C: 2-in-1 Zero-Dependency Agent Skill (<code>SKILL.md</code> + CLI)</h3>
+<p>Not every agent runtime speaks MCP <code>stdio</code> (or sometimes you want shell-scriptable calls inside Codex, OpenCode, or CI containers). The exact same GitHub repo bundles <a href="https://github.com/wyun100/lxmone-mcp-server/blob/main/skills/lxmone-multimodal/SKILL.md" rel="noopener noreferrer" target="_blank"><code>skills/lxmone-multimodal/SKILL.md</code></a> plus a zero-dependency Node 18+ CLI helper (<code>scripts/lxmone_cli.mjs</code>):</p>
+<pre><code class="language-bash"># Install as an Agent Skill
+npx skills add wyun100/lxmone-mcp-server
+
+# Or run the zero-dependency CLI directly
+node scripts/lxmone_cli.mjs models --purpose video
+node scripts/lxmone_cli.mjs image --model gpt-image-2 --prompt &quot;Cyberpunk detective 3-view sheet&quot; --size 1536x1024 --out ./hero.png
+node scripts/lxmone_cli.mjs video --model seedance2.5-720s --prompt &quot;Slow 35mm push-in in neon rain&quot; --aspect 9:16 --duration 8 --ref ./hero.png --wait --out ./shot1.mp4</code></pre>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-11/body_02_benchmark_en.png" alt="MCP stdio Server vs Zero-Dependency Agent Skill Comparison via lxmone.xyz" loading="lazy" /><figcaption>MCP stdio Server vs Zero-Dependency Agent Skill Comparison via lxmone.xyz</figcaption></figure>
+<hr />
+<h2 id="3-programmatic-automation-driving-lxmone-mcp-server-from-node-js">3. Programmatic Automation: Driving <code>lxmone-mcp-server</code> from Node.js (<code>mcp_storyboard_runner.mjs</code>)</h2>
+<p>One underrated superpower of shipping a clean <code>stdio</code> MCP server is that <strong>any Node.js script can act as an MCP client</strong> using <code>@modelcontextprotocol/sdk</code>—giving your CI jobs, Slack bots, or local build scripts the exact same schema translation, base64 encoding, and resumable polling that Claude Code uses.</p>
+<p>Install the SDK (<code>npm install @modelcontextprotocol/sdk</code>), export <code>LXMONE_API_KEY</code>, and run this self-contained 85-line script. It spawns <code>npx -y lxmone-mcp-server</code> over stdio, queries the live catalog, generates a <code>gpt-image-2</code> anchor frame to <code>./out/hero_keyframe.png</code>, submits a non-blocking <code>seedance2.5-720s</code> video task, and polls <code>get_video_task</code> until <code>./out/shot1_seedance.mp4</code> lands cleanly on disk:</p>
+<pre><code class="language-javascript">#!/usr/bin/env node
+// mcp_storyboard_runner.mjs — Programmatic MCP client for automated keyframe -&gt; video pipelines
+import fs from &quot;node:fs/promises&quot;;
+import path from &quot;node:path&quot;;
+import { Client } from &quot;@modelcontextprotocol/sdk/client/index.js&quot;;
+import { StdioClientTransport } from &quot;@modelcontextprotocol/sdk/client/stdio.js&quot;;
+
+const API_KEY = process.env.LXMONE_API_KEY;
+if (!API_KEY) {
+  throw new Error(&quot;Set LXMONE_API_KEY before running (get one at https://lxmone.xyz/)&quot;);
+}
+
+function parseToolJson(result) {
+  const textPart = (result.content || []).find((c) =&gt; c.type === &quot;text&quot;);
+  if (!textPart) throw new Error(`Unexpected MCP tool output: ${JSON.stringify(result)}`);
+  return JSON.parse(textPart.text);
+}
+
+async function main() {
+  const outDir = path.resolve(&quot;./out&quot;);
+  await fs.mkdir(outDir, { recursive: true });
+  const keyframePath = path.join(outDir, &quot;hero_keyframe.png&quot;);
+  const videoPath = path.join(outDir, &quot;shot1_seedance.mp4&quot;);
+
+  const transport = new StdioClientTransport({
+    command: &quot;npx&quot;,
+    args: [&quot;-y&quot;, &quot;lxmone-mcp-server&quot;],
+    env: {
+      ...process.env,
+      LXMONE_API_KEY: API_KEY,
+      NODE_USE_ENV_PROXY: process.env.HTTPS_PROXY ? &quot;1&quot; : &quot;0&quot;,
+    },
+  });
+
+  const client = new Client({ name: &quot;storyboard-runner&quot;, version: &quot;1.0.0&quot; });
+  await client.connect(transport);
+
+  try {
+    // 1. Live zero-auth catalog discovery (never hardcode stale model IDs)
+    const catalog = parseToolJson(
+      await client.callTool({
+        name: &quot;list_multimodal_models&quot;,
+        arguments: { purpose: &quot;video&quot;, family: &quot;seedance&quot; },
+      })
+    );
+    console.log(`[catalog] Found ${catalog.count} live Seedance models:`, catalog.models.map((m) =&gt; m.name));
+
+    // 2. Generate a clean 9:16 anchor keyframe directly to local disk
+    const imgRes = parseToolJson(
+      await client.callTool({
+        name: &quot;generate_image&quot;,
+        arguments: {
+          model: &quot;gpt-image-2&quot;,
+          prompt:
+            &quot;9:16 vertical cinematic neo-noir portrait of a detective in a dark navy trench coat standing under neon rain reflections, 35mm anamorphic lens, crisp face detail.&quot;,
+          size: &quot;1024x1536&quot;,
+          save_to_path: keyframePath,
+        },
+      })
+    );
+    console.log(&quot;[image] Saved anchor keyframe -&gt;&quot;, imgRes.saved_path || keyframePath);
+
+    // 3. Non-blocking submit (returns task_id in &lt;2s, auto-injects @image1 + raw base64)
+    const submitted = parseToolJson(
+      await client.callTool({
+        name: &quot;generate_video&quot;,
+        arguments: {
+          model: &quot;seedance2.5-720s&quot;,
+          prompt:
+            &quot;Keep the detective coat and face strictly consistent, slow cinematic 35mm push-in as neon rain streaks down the alley.&quot;,
+          duration: 8,
+          aspect_ratio: &quot;9:16&quot;,
+          resolution: &quot;720p&quot;,
+          reference_images: [keyframePath],
+          wait: false,
+        },
+      })
+    );
+    const taskId = submitted.task_id;
+    console.log(`[video] Submitted non-blocking task_id=${taskId}`);
+
+    // 4. Safe idempotent polling loop (streams finished MP4 straight to disk)
+    for (let attempt = 1; attempt &lt;= 60; attempt++) {
+      await new Promise((r) =&gt; setTimeout(r, 10_000));
+      const polled = parseToolJson(
+        await client.callTool({
+          name: &quot;get_video_task&quot;,
+          arguments: { task_id: taskId, save_to_path: videoPath },
+        })
+      );
+      const status = String(polled.status || &quot;&quot;).toLowerCase();
+      console.log(`[poll #${attempt}] status=${status} progress=${polled.progress ?? &quot;-&quot;}`);
+      if (status === &quot;completed&quot; || status === &quot;succeeded&quot;) {
+        console.log(&quot;[done] Downloaded MP4 -&gt;&quot;, polled.saved_path || videoPath);
+        return;
+      }
+      if (status === &quot;failed&quot; || status === &quot;unverified&quot;) {
+        throw new Error(`Stopped cleanly with status=${status} (do not blindly resubmit task_id=${taskId})`);
+      }
+    }
+    throw new Error(`Timed out waiting for task_id=${taskId}; inspect later with get_video_task.`);
+  } finally {
+    await client.close();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});</code></pre>
+<hr />
+<h2 id="4-pairing-mcp-with-comfyui-visual-storyboard-workflows">4. Pairing MCP With ComfyUI &amp; Visual Storyboard Workflows</h2>
+<p>Many teams use <code>lxmone-mcp-server</code> inside Claude Code / Cursor for scriptable creative iteration, and then hand winning prompts over to visual artists:</p>
+<ul><li><strong>For ComfyUI artists (zero local GPU VRAM)</strong>: Install our companion node pack from the <strong>ComfyUI Official Registry</strong> via <code>comfy node install comfyui-wanyou-api</code> (<a href="https://github.com/wyun100/ComfyUI-WanYou-API" rel="noopener noreferrer" target="_blank">github.com/wyun100/ComfyUI-WanYou-API</a>), which ships 4 drag-and-drop studio JSON workflows (including the 21-node e-commerce detail suite and 17-node 3-model short-drama director pipeline).</li><li><strong>For non-technical directors who want a browser infinite canvas</strong>: Try <a href="https://wyyl.pro/" rel="noopener noreferrer" target="_blank">wyyl.pro</a> to arrange keyframes and multi-model video branches visually without installing Node or Python.</li></ul>
+<hr />
+<h2 id="source-code-directories">Source Code &amp; Directories (MIT Licensed)</h2>
+<ul><li><strong>MCP Server + Agent Skill</strong>: <a href="https://github.com/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">github.com/wyun100/lxmone-mcp-server</a> · <a href="https://www.npmjs.com/package/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">npm package</a> · Official MCP Registry ID: <code>io.github.wyun100/lxmone-mcp-server</code> · <a href="https://glama.ai/mcp/servers/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">Glama Directory</a></li><li><strong>ComfyUI Custom Nodes &amp; Workflows</strong>: <a href="https://github.com/wyun100/ComfyUI-WanYou-API" rel="noopener noreferrer" target="_blank">github.com/wyun100/ComfyUI-WanYou-API</a> · <a href="https://registry.comfy.org/nodes/comfyui-wanyou-api" rel="noopener noreferrer" target="_blank">ComfyUI Official Registry</a></li><li><strong>Unified Multimodal Gateway &amp; Live Catalog</strong>: <a href="https://lxmone.xyz/" rel="noopener noreferrer" target="_blank">lxmone.xyz</a> · <a href="https://lxmone.xyz/docs/" rel="noopener noreferrer" target="_blank">API Documentation</a> · Zero-auth catalog endpoint: <code>https://lxmone.xyz/api/v1/docs/model-catalog</code></li></ul>
+<p>Open a GitHub Issue or PR if you want another video model protocol or MCP client example added!</p>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap">MIT Licensed open-source developer cookbook maintained by <a href="https://github.com/wyun100" target="_blank" rel="noopener noreferrer">wyun100</a>. Gateway docs: <a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">lxmone.xyz</a> · Visual infinite canvas: <a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">wyyl.pro</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS Feed</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>
