@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Solving Face &amp; Outfit Drift in Multi-Shot AI Short Dramas: A 3-Model Relay (Seedance 2.5 -&gt; Wan 3.0 -&gt; MiniMax H3)</title>
+      <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/multi-shot-ai-short-drama-continuity-seedance-wan-minimax/</link>
+      <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/multi-shot-ai-short-drama-continuity-seedance-wan-minimax/</guid>
+      <pubDate>Sat, 12 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Why single-model multi-shot video pipelines drift, and how PyAV last-frame RGB tensor chaining across Seedance 2.5, Wan 3.0 &amp; MiniMax H3 fixes it.</description>
+    </item>
+    <item>
       <title>Generate AI Videos Inside Claude Code, Cursor &amp; Cline with One Open-Source MCP Server</title>
       <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/generate-ai-videos-from-claude-code-and-cursor-with-mcp/</link>
       <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/generate-ai-videos-from-claude-code-and-cursor-with-mcp/</guid>

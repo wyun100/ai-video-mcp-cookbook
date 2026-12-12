@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Solving Face &amp; Outfit Drift in Multi-Shot AI Short Dramas: A 3-Model Relay (Seedance 2.5 -&gt; Wan 3.0 -&gt; MiniMax H3) | AI Video &amp; Multimodal MCP Engineering Cookbook</title>
+  <meta name="description" content="Why single-model multi-shot video pipelines drift, and how PyAV last-frame RGB tensor chaining across Seedance 2.5, Wan 3.0 &amp; MiniMax H3 fixes it." />
+  <link rel="canonical" href="https://wyun100.github.io/ai-video-mcp-cookbook/posts/multi-shot-ai-short-drama-continuity-seedance-wan-minimax/" />
+  <link rel="alternate" type="application/rss+xml" title="AI Video &amp; Multimodal MCP Engineering Cookbook" href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Solving Face &amp; Outfit Drift in Multi-Shot AI Short Dramas: A 3-Model Relay (Seedance 2.5 -&gt; Wan 3.0 -&gt; MiniMax H3)" />
+  <meta property="og:description" content="Why single-model multi-shot video pipelines drift, and how PyAV last-frame RGB tensor chaining across Seedance 2.5, Wan 3.0 &amp; MiniMax H3 fixes it." />
+  <meta property="og:url" content="https://wyun100.github.io/ai-video-mcp-cookbook/posts/multi-shot-ai-short-drama-continuity-seedance-wan-minimax/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-12/cover_devto_1000x420_en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Solving Face &amp; Outfit Drift in Multi-Shot AI Short Dramas: A 3-Model Relay (Seedance 2.5 -&gt; Wan 3.0 -&gt; MiniMax H3)" />
+  <meta name="twitter:description" content="Why single-model multi-shot video pipelines drift, and how PyAV last-frame RGB tensor chaining across Seedance 2.5, Wan 3.0 &amp; MiniMax H3 fixes it." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-12/cover_devto_1000x420_en.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Solving Face & Outfit Drift in Multi-Shot AI Short Dramas: A 3-Model Relay (Seedance 2.5 -> Wan 3.0 -> MiniMax H3)", "description": "Why single-model multi-shot video pipelines drift, and how PyAV last-frame RGB tensor chaining across Seedance 2.5, Wan 3.0 & MiniMax H3 fixes it.", "image": ["https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-12/cover_devto_1000x420_en.png"], "datePublished": "2026-12-12T08:00:00Z", "dateModified": "2026-12-12T08:00:00Z", "author": {"@type": "Person", "name": "wyun100", "url": "https://github.com/wyun100"}, "publisher": {"@type": "Organization", "name": "lxmone.xyz", "url": "https://lxmone.xyz/"}, "mainEntityOfPage": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/multi-shot-ai-short-drama-continuity-seedance-wan-minimax/"}</script>
+  <style>:root {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #182242;
+  --text: #e7ecf7;
+  --muted: #9aa7c7;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --border: #243055;
+  --code-bg: #090e1a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+header.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+.brand { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -0.01em; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #fff; }
+.nav-links a.nav-cta {
+  background: var(--accent);
+  color: #0b1020;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 7px;
+}
+.nav-links a.nav-cta:hover { color: #0b1020; opacity: 0.92; text-decoration: none; }
+.post-cta-box {
+  margin-top: 34px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+}
+.post-cta-box h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; }
+.post-cta-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #fff;
+}
+.cta-btn.primary { background: var(--accent); color: #0b1020; border-color: transparent; }
+.cta-btn:hover { opacity: 0.92; text-decoration: none; }
+main { padding: 36px 0 64px; }
+.hero {
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  margin-bottom: 30px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.15s ease;
+}
+.post-card:hover { border-color: var(--accent); }
+.post-card img.card-cover { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+.post-card-body { padding: 20px 24px; }
+.post-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+.post-card h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; }
+.post-card p { margin: 0 0 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+article.post-article h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 14px; }
+article.post-article h2 { font-size: 1.45rem; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+article.post-article h3 { font-size: 1.15rem; margin: 24px 0 8px; color: #fff; }
+.article-cover { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 16px 0 26px; display: block; }
+figure.post-figure { margin: 24px 0; text-align: center; }
+figure.post-figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+figure.post-figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent-2);
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: #fff; font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 42px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}</style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">API Docs</a><a class="nav-cta" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Get API Key</a><a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">AI Canvas</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
+  <main class="wrap">
+    <article class="post-article">
+      <div class="post-meta">2026-12-12 · 9 min read · 1992 words</div>
+      <h1>Solving Face &amp; Outfit Drift in Multi-Shot AI Short Dramas: A 3-Model Relay (Seedance 2.5 -&gt; Wan 3.0 -&gt; MiniMax H3)</h1>
+      <div class="tags"><span class="tag">#ai</span><span class="tag">#video</span><span class="tag">#comfyui</span><span class="tag">#tutorial</span></div>
+      <img class="article-cover" src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-12/cover_devto_1000x420_en.png" alt="Solving Face &amp; Outfit Drift in Multi-Shot AI Short Dramas: A 3-Model Relay (Seedance 2.5 -&gt; Wan 3.0 -&gt; MiniMax H3)" />
+      <p>Generating one impressive 8-second AI video clip is easy. Generating three consecutive 8-second shots of the same two characters in the same rainy alley—without their coat collars mutating, the lighting flipping from cyan to tungsten, or a jarring posture reset at every cut—is where most multi-shot AI short-drama pipelines break down.</p>
+<p>The standard beginner approach is to feed the same static character sheet into three independent video jobs on a single model. That fails for two structural reasons:</p>
+<ol><li><strong>Spatial and lighting resets between shots</strong>: Static character turnarounds tell the video model what a character looks like, not where their shoulders, hair, wet reflections, and camera horizon ended at frame 192 of Shot 1. By Shot 2, the background geometry and exposure drift noticeably.</li><li><strong>Single-model capability ceilings</strong>: The video model that holds two faces and outfits rock-steady during a slow dramatic standoff (<code>seedance2.5-720s</code>) is not always the model you want for a chaotic handheld sprint turn (<code>wan3.0-video</code>), nor the one that locks an exact closing close-up frame with lip-synced dialogue (<code>minimax-h3-8s</code>).</li></ol>
+<p>The fix is a <strong>3-model specialist relay anchored by decoded last-frame RGB tensors</strong>: cast the scene once via multi-image fusion, generate Shot 1 on the strongest identity-locking model, extract its exact final RGB frame in pure Python, pass that frame directly into Shot 2&#x27;s opening anchor, and converge Shot 2&#x27;s tail frame into a pre-generated hero close-up on Shot 3.</p>
+<p>Here is the exact wire-protocol architecture, pure-Python frame handoff, and runnable script behind our open-source 17-node ComfyUI workflow (<code>ComfyUI-WanYou-API</code> <code>v0.1.4</code>, now active on the official ComfyUI Registry).</p>
+<hr />
+<h2 id="1-the-4-zone-relay-topology-why-frame-handoff-beats-prompt-repetition">1. The 4-Zone Relay Topology: Why Frame Handoff Beats Prompt Repetition</h2>
+<p>Repeating <code>&quot;young female detective in deep navy high-collar trench coat, short black hair&quot;</code> across ten prompts still leaves the video diffusion backbone free to re-sample collar buttons, coat length, and rain specular density on every clip. Wiring the <strong>actual decoded final frame</strong> (<code>last_frame</code>) of Shot <code>N</code> into the <code>reference_image</code> input of Shot <code>N+1</code> turns continuity from a prompt-engineering gamble into a hard pixel boundary condition.</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-12/body_01_workflow_en.png" alt="Last-Frame RGB Tensor Relay Across 3 Video Models (ComfyUI v0.1.4)" loading="lazy" /><figcaption>Last-Frame RGB Tensor Relay Across 3 Video Models (ComfyUI v0.1.4)</figcaption></figure>
+<p>In <a href="https://github.com/wyun100/ComfyUI-WanYou-API/blob/main/examples_en/studio_short_drama_director_pipeline.json" rel="noopener noreferrer" target="_blank"><code>studio_short_drama_director_pipeline.json</code></a> (17 nodes, 18 links, 4 groups, zero third-party custom node dependencies), the graph splits cleanly into four stages:</p>
+<ol><li><strong>Casting Desk (<code>POST /v1/images/generations</code> + <code>POST /v1/images/edits</code>)</strong>: Generate three clean source plates—Asset A (Lead Detective 3-view sheet via <code>gpt-image-2</code>), Asset B (Antagonist sheet via <code>gpt-image-2</code>), and Asset C (empty rainy neon cobblestone alley via <code>seedream-5.0-pro</code>)—then fuse all three in one multipart edit call into a single two-shot opening anchor keyframe.</li><li><strong>Shot 1 — Identity-Locked Standoff (<code>seedance2.5-720s</code>)</strong>: Feed the two-shot anchor frame into Seedance 2.5 to render a slow, stable push-in standoff. Because Seedance 2.5 excels at preserving multi-subject faces and wardrobe geometry, it establishes ground-truth motion lighting for both characters.</li><li><strong>Shot 2 — High-Dynamics Pursuit (<code>wan3.0-video</code>)</strong>: Wire Shot 1&#x27;s decoded <code>last_frame</code> tensor directly into Shot 2&#x27;s <code>reference_image</code>. Wan 3.0 picks up at the exact pose, wetness, and color temperature where Shot 1 ended, executing a sharp pivot and handheld chase down the alley.</li><li><strong>Shot 3 — Dual-Boundary Convergence + Synced Dialogue (<code>minimax-h3-8s</code>)</strong>: Wire Shot 2&#x27;s <code>last_frame</code> into <code>reference_image</code> (opening frame) and wire a dedicated <code>gpt-image-2</code> closing hero close-up into <code>last_frame_image</code> (closing frame). MiniMax H3 smoothly decelerates the chase directly into the locked close-up while generating synchronized lip movement and cobblestone rain foley.</li></ol>
+<hr />
+<h2 id="2-wire-protocol-matrix-one-unified-endpoint-three-incompatible-image-encodings">2. Wire-Protocol Matrix: One Unified Endpoint, Three Incompatible Image Encodings</h2>
+<p>Even when all three video families sit behind one unified gateway (<code>POST https://lxmone.xyz/v1/videos</code>, documented at <a href="https://lxmone.xyz/docs/" rel="noopener noreferrer" target="_blank">lxmone.xyz/docs/</a>), each model family expects a slightly different payload encoding for inline reference frames. Getting these three details wrong is the fastest way to hit <code>400 Bad Request</code> in production:</p>
+<div class="table-wrap"><table><thead><tr><th>Shot Role</th><th>Model ID</th><th>Endpoint</th><th>Inline Frame Wire Format</th><th>Critical Schema Quirks</th></tr></thead><tbody><tr><td><strong>Shot 1 (Identity Lock)</strong></td><td><code>seedance2.5-720s</code></td><td><code>POST /v1/videos</code></td><td><code>assets: [{ type: &quot;image&quot;, data_base64: &quot;&lt;RAW_B64&gt;&quot; }]</code></td><td><strong>Rejects</strong> <code>data:image/jpeg;base64,</code> prefixes! Must strip data-URI header and ensure prompt contains <code>@image1</code>.</td></tr><tr><td><strong>Shot 2 (Chase Motion)</strong></td><td><code>wan3.0-video</code></td><td><code>POST /v1/videos</code></td><td><code>image_url: &quot;data:image/jpeg;base64,&lt;RAW_B64&gt;&quot;</code></td><td>Accepts full JPEG data URI directly; uses <code>duration</code> (<code>4</code>–<code>30</code>s) and <code>aspect_ratio</code>.</td></tr><tr><td><strong>Shot 3 (Dual Boundary + Speech)</strong></td><td><code>minimax-h3-8s</code></td><td><code>POST /v1/videos</code></td><td><code>image_url</code> (start) + <code>last_frame_image</code> (end) as data URIs</td><td>Uses <code>seconds</code> (<code>2</code>–<code>8</code>s) alongside <code>first_frame</code> / <code>last_frame_image</code> for deterministic end-frame landing + native audio.</td></tr><tr><td><strong>Anchor &amp; Closing Plates</strong></td><td><code>gpt-image-2</code> / <code>seedream-5.0-pro</code></td><td><code>POST /v1/images/edits</code></td><td><code>multipart/form-data</code> (<code>image[]</code> files)</td><td>Preserves face/coat details across 1–3 input plates (<code>1024x1536</code> vertical or <code>1536x1024</code> sheet).</td></tr></tbody></table></div>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-12/body_02_benchmark_en.png" alt="Single-Model Prompting vs 3-Model PyAV Last-Frame Tensor Relay" loading="lazy" /><figcaption>Single-Model Prompting vs 3-Model PyAV Last-Frame Tensor Relay</figcaption></figure>
+<hr />
+<h2 id="3-pure-python-last-frame-extraction">3. Pure-Python Last-Frame Extraction (And Why We Dropped <code>ffmpeg</code> Subprocesses in <code>v0.1.4</code>)</h2>
+<p>In our earlier <code>ComfyUI-WanYou-API</code> releases (<code>0.1.0</code>–<code>0.1.3</code>), extracting the final frame from a downloaded MP4 fell back to calling <code>ffmpeg</code> via Python&#x27;s <code>subprocess.run</code>. That immediately triggered ComfyUI Official Registry&#x27;s static security scanner (<code>any-code-execute</code> + <code>any-folder-access</code>) and flagged the package.</p>
+<p>In <strong><code>v0.1.4</code></strong> (which passed automated checks and is now <code>NodeVersionStatusActive</code> on the official Comfy Registry), we eliminated <code>subprocess</code>, <code>shutil</code>, and <code>tempfile</code> completely and implemented a pure-Python decoding chain inside <a href="https://github.com/wyun100/ComfyUI-WanYou-API/blob/main/nodes.py" rel="noopener noreferrer" target="_blank"><code>nodes.py</code></a> (<code>PyAV</code> -&gt; <code>OpenCV</code> -&gt; <code>imageio.v3</code>):</p>
+<pre><code class="language-python">def _extract_preview_frames(video_path: str, max_frames: int = 16):
+    &quot;&quot;&quot;Extract evenly sampled preview frames + exact final frame in pure Python.&quot;&quot;&quot;
+    try:
+        import av  # Ships with standard ComfyUI environments
+
+        decoded = []
+        with av.open(video_path) as container:
+            stream = next((s for s in container.streams if s.type == &quot;video&quot;), None)
+            if stream is not None:
+                for frame in container.decode(stream):
+                    decoded.append(frame.to_image().convert(&quot;RGB&quot;))
+        if decoded:
+            total = len(decoded)
+            indices = sorted(set(int(i) for i in np.linspace(0, max(0, total - 1), min(max_frames, total))))
+            return [decoded[idx] for idx in indices], decoded[-1]
+    except Exception:
+        pass
+    # Fallback to cv2.VideoCapture, then imageio.v3.imiter...</code></pre>
+<p>The returned <code>decoded[-1]</code> PIL image is normalized to <code>float32</code> in <code>[0.0, 1.0]</code> with shape <code>[1, H, W, 3]</code> (<code>_pil_list_to_tensor</code>) and emitted on the <code>last_frame</code> output pin of <code>WanYouVideoGenerate</code>. Because ComfyUI treats every <code>IMAGE</code> wire as <code>[B, H, W, 3]</code>, you can drag one cable from Shot 1&#x27;s <code>last_frame</code> straight into Shot 2&#x27;s <code>reference_image</code>—with zero intermediate disk juggling and zero external shell binaries.</p>
+<hr />
+<h2 id="4-three-production-gotchas-we-hit-while-building-the-relay">4. Three Production Gotchas We Hit While Building the Relay</h2>
+<p>Before running this in a batch pipeline, watch out for three subtle edge cases:</p>
+<ol><li><strong>The 1-Frame Duplicate Boundary Stutter</strong>: When Shot 2 starts from the exact final frame of Shot 1, naively concatenating <code>shot1.mp4 + shot2.mp4 + shot3.mp4</code> duplicates the boundary frame twice (<code>frame_192_of_shot1 == frame_0_of_shot2</code>), causing a subtle 40–80ms micro-freeze at every cut. When stitching final MP4s offline, trim the first frame of every downstream clip (<code>trim=start_frame=1,setpts=PTS-STARTPTS</code>) before concatenating.</li><li><strong>Never Auto-Retry <code>POST /v1/videos</code> on Read Timeouts</strong>: Submitting a video job allocates cloud GPU credits immediately. If your HTTP client times out waiting for the response or hits a transient socket drop, auto-retrying <code>POST</code> creates duplicate orphan renders and double-bills your balance. Always separate non-blocking submission (<code>POST /v1/videos</code> -&gt; persist <code>task_id</code>) from idempotent polling (<code>GET /v1/videos/{task_id}</code>, honoring <code>429 Retry-After</code> and treating <code>409</code> as a transient lock).</li><li><strong>Keep API Keys Out of Shared Workflow JSONs</strong>: Never embed your <code>sk-...</code> key inside a <code>.json</code> workflow you plan to share on GitHub or Hugging Face. In <code>ComfyUI-WanYou-API v0.1.4</code>, save your key on a single line in <code>ComfyUI/user/lxmone_api_key.txt</code> (zero environment-variable scanning, zero secret leakage in exported graphs).</li></ol>
+<hr />
+<h2 id="5-runnable-python-script-3-model-last-frame-relay-over-one-api">5. Runnable Python Script: 3-Model Last-Frame Relay Over One API</h2>
+<p>If you prefer orchestrating the same 3-model relay from CI or a backend service without opening ComfyUI, the standalone Python 3.10+ script below runs the entire 3-shot chain (<code>seedance2.5-720s</code> -&gt; <code>wan3.0-video</code> -&gt; <code>minimax-h3-8s</code>), extracts each shot&#x27;s closing RGB frame with <code>av</code> (PyAV) + <code>Pillow</code>, and saves resumable local checkpoints:</p>
+<pre><code class="language-python">#!/usr/bin/env python3
+&quot;&quot;&quot;3-Model AI Short-Drama Continuity Relay: Seedance 2.5 -&gt; Wan 3.0 -&gt; MiniMax H3.
+
+Dependencies: pip install requests pillow av
+Set LXMONE_API_KEY=&quot;sk-...&quot; (create a pay-as-you-go key at https://lxmone.xyz/register)
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import base64
+import io
+import os
+import time
+from pathlib import Path
+from typing import Any, Dict
+
+import av
+import requests
+from PIL import Image
+
+API_BASE = &quot;https://lxmone.xyz/v1&quot;
+API_KEY = os.environ[&quot;LXMONE_API_KEY&quot;].strip()
+OUT_DIR = Path(&quot;./relay_outputs&quot;)
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def pil_to_raw_b64(img: Image.Image, quality: int = 92) -&gt; str:
+    buf = io.BytesIO()
+    img.convert(&quot;RGB&quot;).save(buf, format=&quot;JPEG&quot;, quality=quality)
+    return base64.b64encode(buf.getvalue()).decode(&quot;ascii&quot;)
+
+
+def extract_last_frame(mp4_path: Path) -&gt; Image.Image:
+    &quot;&quot;&quot;Decode exact closing RGB frame in pure Python (no subprocess).&quot;&quot;&quot;
+    last_img: Image.Image | None = None
+    with av.open(str(mp4_path)) as container:
+        stream = next(s for s in container.streams if s.type == &quot;video&quot;)
+        for frame in container.decode(stream):
+            last_img = frame.to_image().convert(&quot;RGB&quot;)
+    if last_img is None:
+        raise RuntimeError(f&quot;No decodable video frames found in {mp4_path}&quot;)
+    return last_img
+
+
+def submit_and_download(payload: Dict[str, Any], out_mp4: Path) -&gt; Path:
+    if out_mp4.is_file() and out_mp4.stat().st_size &gt; 10_000:
+        print(f&quot;[SKIP] Cached clip found: {out_mp4}&quot;)
+        return out_mp4
+
+    headers = {&quot;Authorization&quot;: f&quot;Bearer {API_KEY}&quot;, &quot;Content-Type&quot;: &quot;application/json&quot;}
+    # Single non-retried POST to prevent accidental double-billing
+    resp = requests.post(f&quot;{API_BASE}/videos&quot;, headers=headers, json=payload, timeout=60)
+    resp.raise_for_status()
+    body = resp.json()
+    task_id = body.get(&quot;id&quot;) or (body.get(&quot;data&quot;) or {}).get(&quot;id&quot;)
+    if not task_id:
+        raise RuntimeError(f&quot;Missing task_id in response: {body}&quot;)
+    print(f&quot;[SUBMITTED] {payload[&#x27;model&#x27;]} -&gt; task_id={task_id}&quot;)
+
+    deadline = time.time() + 600
+    while time.time() &lt; deadline:
+        poll = requests.get(f&quot;{API_BASE}/videos/{task_id}&quot;, headers=headers, timeout=30)
+        if poll.status_code == 429:
+            wait = int(poll.headers.get(&quot;Retry-After&quot;, &quot;8&quot;))
+            time.sleep(min(wait, 20))
+            continue
+        if poll.status_code == 409:
+            time.sleep(6)
+            continue
+        poll.raise_for_status()
+        state = poll.json()
+        data = state.get(&quot;data&quot;) if isinstance(state.get(&quot;data&quot;), dict) else state
+        status = str(data.get(&quot;status&quot;, &quot;&quot;)).lower()
+
+        if status in {&quot;completed&quot;, &quot;succeeded&quot;, &quot;success&quot;}:
+            video_url = data.get(&quot;video_url&quot;) or (data.get(&quot;output&quot;) or {}).get(&quot;video_url&quot;)
+            if video_url:
+                media = requests.get(video_url, timeout=120)
+            else:
+                media = requests.get(f&quot;{API_BASE}/videos/{task_id}/content&quot;, headers=headers, timeout=120)
+            media.raise_for_status()
+            out_mp4.write_bytes(media.content)
+            print(f&quot;[DONE] Saved {out_mp4} ({len(media.content) // 1024} KB)&quot;)
+            return out_mp4
+
+        if status in {&quot;failed&quot;, &quot;error&quot;, &quot;canceled&quot;}:
+            raise RuntimeError(f&quot;Task {task_id} failed: {data}&quot;)
+        time.sleep(8)
+
+    raise TimeoutError(f&quot;Task {task_id} still running; resume polling without re-submitting.&quot;)
+
+
+def run_three_model_relay(anchor_frame_path: Path, closing_closeup_path: Path) -&gt; None:
+    anchor_b64 = pil_to_raw_b64(Image.open(anchor_frame_path))
+    closing_uri = f&quot;data:image/jpeg;base64,{pil_to_raw_b64(Image.open(closing_closeup_path))}&quot;
+
+    # Shot 1: Seedance 2.5 (raw base64 inside assets[] + explicit @image1 prompt tag)
+    shot1_mp4 = submit_and_download(
+        {
+            &quot;model&quot;: &quot;seedance2.5-720s&quot;,
+            &quot;prompt&quot;: (
+                &quot;Using @image1 as reference, keep both characters&#x27; faces and exact navy trench coat &quot;
+                &quot;and black wool overcoat consistent. Rain splashes across wet cobblestones during a &quot;
+                &quot;slow dramatic push-in standoff.&quot;
+            ),
+            &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+            &quot;duration&quot;: 8,
+            &quot;assets&quot;: [{&quot;type&quot;: &quot;image&quot;, &quot;data_base64&quot;: anchor_b64}],
+        },
+        OUT_DIR / &quot;shot_01_seedance_standoff.mp4&quot;,
+    )
+
+    # Extract exact tail frame of Shot 1 -&gt; encode as data URI for Wan 3.0
+    shot1_tail = extract_last_frame(shot1_mp4)
+    shot1_tail.save(OUT_DIR / &quot;shot_01_tail.jpg&quot;, quality=95)
+    shot1_tail_uri = f&quot;data:image/jpeg;base64,{pil_to_raw_b64(shot1_tail)}&quot;
+
+    # Shot 2: Alibaba Wan 3.0 (high-dynamics pursuit turn)
+    shot2_mp4 = submit_and_download(
+        {
+            &quot;model&quot;: &quot;wan3.0-video&quot;,
+            &quot;prompt&quot;: (
+                &quot;Seamlessly continue the exact outfits and rainy neon alley from the opening frame. &quot;
+                &quot;The antagonist pivots abruptly and sprints deeper into the alley; the detective &quot;
+                &quot;accelerates into pursuit, trench coat flaring dynamically, intense handheld tracking.&quot;
+            ),
+            &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+            &quot;duration&quot;: 8,
+            &quot;image_url&quot;: shot1_tail_uri,
+        },
+        OUT_DIR / &quot;shot_02_wan_chase.mp4&quot;,
+    )
+
+    # Extract exact tail frame of Shot 2 -&gt; dual-boundary MiniMax H3 finale with synced speech
+    shot2_tail = extract_last_frame(shot2_mp4)
+    shot2_tail.save(OUT_DIR / &quot;shot_02_tail.jpg&quot;, quality=95)
+    shot2_tail_uri = f&quot;data:image/jpeg;base64,{pil_to_raw_b64(shot2_tail)}&quot;
+
+    submit_and_download(
+        {
+            &quot;model&quot;: &quot;minimax-h3-8s&quot;,
+            &quot;prompt&quot;: (
+                &quot;Decelerate smoothly from the opening chase frame into the exact closing close-up as &quot;
+                &quot;the detective halts beneath a neon sign and speaks with synchronized lip movement: &quot;
+                &quot;&#x27;There is nowhere left to run. We settle this tonight.&#x27; Crisp rain on cobblestones &quot;
+                &quot;and distant low thunder.&quot;
+            ),
+            &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+            &quot;seconds&quot;: 8,
+            &quot;image_url&quot;: shot2_tail_uri,
+            &quot;last_frame_image&quot;: closing_uri,
+        },
+        OUT_DIR / &quot;shot_03_minimax_finale.mp4&quot;,
+    )
+
+
+if __name__ == &quot;__main__&quot;:
+    run_three_model_relay(Path(&quot;two_shot_anchor.jpg&quot;), Path(&quot;detective_closing_closeup.jpg&quot;))</code></pre>
+<hr />
+<h2 id="6-try-the-pre-built-17-node-comfyui-workflow-or-mcp-server">6. Try the Pre-Built 17-Node ComfyUI Workflow or MCP Server</h2>
+<p>All node code, workflow graphs, and protocol adapters described above are MIT open-source:</p>
+<ul><li><strong>ComfyUI Official Registry (<code>v0.1.4</code>, <code>NodeVersionStatusActive</code>)</strong>:</li></ul>
+<pre><code class="language-bash">  comfy node install comfyui-wanyou-api</code></pre>
+<ul><li>GitHub Source: <a href="https://github.com/wyun100/ComfyUI-WanYou-API" rel="noopener noreferrer" target="_blank">https://github.com/wyun100/ComfyUI-WanYou-API</a></li><li>1-Click Pure-English 4-Workflow ZIP (<code>v0.1.4</code>, includes the 17-node 3-model short-drama relay + 21-node e-commerce detail suite): <a href="https://github.com/wyun100/ComfyUI-WanYou-API/releases/download/v0.1.4/ComfyUI-WanYou-4-Studio-Workflows.zip" rel="noopener noreferrer" target="_blank">Download <code>ComfyUI-WanYou-4-Studio-Workflows.zip</code></a></li><li><strong>MCP Server + Agent Skill for Claude Code / Cursor / Cline</strong>:</li></ul>
+<pre><code class="language-bash">  npx -y lxmone-mcp-server</code></pre>
+<ul><li>GitHub Source: <a href="https://github.com/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">https://github.com/wyun100/lxmone-mcp-server</a></li><li><strong>API Specification &amp; Pay-as-You-Go Key</strong>: Read the full protocol docs at <a href="https://lxmone.xyz/docs/" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/docs/</a> or create a pay-as-you-go account (Alipay CNY or on-chain USDT/USDC, zero monthly subscription) at <a href="https://lxmone.xyz/register" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/register</a>. If you prefer arranging keyframes and shot nodes visually in a browser instead of local ComfyUI, you can also explore <a href="https://wyyl.pro/" rel="noopener noreferrer" target="_blank">wyyl.pro</a>.</li></ul>
+      <section class="post-cta-box">
+        <h3>Run These Workflows Yourself (Zero Local VRAM)</h3>
+        <p>Pay-as-you-go unified multimodal gateway supporting Alipay (CNY) and on-chain USDT / USDC (USD) with zero monthly subscription. All MCP &amp; ComfyUI nodes are MIT open-source.</p>
+        <div class="cta-actions">
+          <a class="cta-btn primary" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Create Account &amp; Get API Key</a>
+          <a class="cta-btn" href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">Read English API Docs</a>
+          <a class="cta-btn" href="https://github.com/wyun100/ComfyUI-WanYou-API/releases/download/v0.1.4/ComfyUI-WanYou-4-Studio-Workflows.zip" target="_blank" rel="noopener noreferrer">Download 4 Pure-English ComfyUI Workflows (ZIP)</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap">MIT Licensed open-source developer cookbook maintained by <a href="https://github.com/wyun100" target="_blank" rel="noopener noreferrer">wyun100</a>. Gateway docs: <a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">lxmone.xyz</a> · Visual infinite canvas: <a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">wyyl.pro</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS Feed</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>
