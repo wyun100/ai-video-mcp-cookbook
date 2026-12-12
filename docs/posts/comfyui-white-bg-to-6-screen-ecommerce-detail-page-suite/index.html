@@ -57,9 +57,39 @@ header.site-header {
   padding: 14px 0;
 }
 .brand { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -0.01em; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.9rem; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.9rem; }
 .nav-links a { color: var(--muted); }
 .nav-links a:hover { color: #fff; }
+.nav-links a.nav-cta {
+  background: var(--accent);
+  color: #0b1020;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 7px;
+}
+.nav-links a.nav-cta:hover { color: #0b1020; opacity: 0.92; text-decoration: none; }
+.post-cta-box {
+  margin-top: 34px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+}
+.post-cta-box h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; }
+.post-cta-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #fff;
+}
+.cta-btn.primary { background: var(--accent); color: #0b1020; border-color: transparent; }
+.cta-btn:hover { opacity: 0.92; text-decoration: none; }
 main { padding: 36px 0 64px; }
 .hero {
   background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
@@ -147,7 +177,7 @@ footer.site-footer {
 }</style>
 </head>
 <body>
-  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">API Docs</a><a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">AI Canvas</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
+  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">API Docs</a><a class="nav-cta" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Get API Key</a><a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">AI Canvas</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
   <main class="wrap">
     <article class="post-article">
       <div class="post-meta">2026-12-10 · 11 min read · 2425 words · <a href="https://dev.to/wyun100/1-white-bg-product-photo-to-a-6-screen-e-commerce-detail-suite-in-comfyui-21-node-zero-vram-331l" target="_blank" rel="noopener noreferrer">Discuss on DEV.to</a></div>
@@ -315,6 +345,15 @@ if __name__ == &quot;__main__&quot;:
 <h2 id="source-code-live-documentation">Source Code &amp; Live Documentation (MIT Licensed)</h2>
 <ul><li><strong>ComfyUI Custom Nodes &amp; 21-Node Detail Suite JSON</strong>: <a href="https://github.com/wyun100/ComfyUI-WanYou-API" rel="noopener noreferrer" target="_blank">github.com/wyun100/ComfyUI-WanYou-API</a> · <a href="https://registry.comfy.org/nodes/comfyui-wanyou-api" rel="noopener noreferrer" target="_blank">ComfyUI Official Registry</a></li><li><strong>MCP Server + Agent Skill (<code>npx -y lxmone-mcp-server</code>)</strong>: <a href="https://github.com/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">github.com/wyun100/lxmone-mcp-server</a> · <a href="https://www.npmjs.com/package/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">npm package</a> · <a href="https://glama.ai/mcp/servers/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">Glama Directory</a></li><li><strong>Unified Multimodal Gateway &amp; Live Catalog</strong>: <a href="https://lxmone.xyz/" rel="noopener noreferrer" target="_blank">lxmone.xyz</a> · <a href="https://lxmone.xyz/docs/" rel="noopener noreferrer" target="_blank">API Documentation</a></li><li><strong>Want a zero-install browser infinite canvas for visual e-commerce &amp; video teams?</strong> Try <a href="https://wyyl.pro/" rel="noopener noreferrer" target="_blank">wyyl.pro</a>.</li></ul>
 <p>Let us know in GitHub Issues which vertical (beauty, apparel, consumer electronics, or furniture) you would like templated next!</p>
+      <section class="post-cta-box">
+        <h3>Run These Workflows Yourself (Zero Local VRAM)</h3>
+        <p>Pay-as-you-go unified multimodal gateway supporting Alipay (CNY) and on-chain USDT / USDC (USD) with zero monthly subscription. All MCP &amp; ComfyUI nodes are MIT open-source.</p>
+        <div class="cta-actions">
+          <a class="cta-btn primary" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Create Account &amp; Get API Key</a>
+          <a class="cta-btn" href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">Read English API Docs</a>
+          <a class="cta-btn" href="https://github.com/wyun100/ComfyUI-WanYou-API/releases/download/v0.1.4/ComfyUI-WanYou-4-Studio-Workflows.zip" target="_blank" rel="noopener noreferrer">Download 4 Pure-English ComfyUI Workflows (ZIP)</a>
+        </div>
+      </section>
     </article>
   </main>
   <footer class="site-footer"><div class="wrap">MIT Licensed open-source developer cookbook maintained by <a href="https://github.com/wyun100" target="_blank" rel="noopener noreferrer">wyun100</a>. Gateway docs: <a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">lxmone.xyz</a> · Visual infinite canvas: <a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">wyyl.pro</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS Feed</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml">Sitemap</a></div></footer>
