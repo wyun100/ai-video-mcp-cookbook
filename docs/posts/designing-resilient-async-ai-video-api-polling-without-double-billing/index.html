@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Designing Resilient Async AI Video API Clients: Handling 429/409, Protocol A/B Routing, and Zero Double-Billing | AI Video &amp; Multimodal MCP Engineering Cookbook</title>
+  <meta name="description" content="Async AI video client patterns: non-retried POST submit, idempotent GET polling, 429/409 handling, Protocol A/B routing, and /content fallback." />
+  <link rel="canonical" href="https://wyun100.github.io/ai-video-mcp-cookbook/posts/designing-resilient-async-ai-video-api-polling-without-double-billing/" />
+  <link rel="alternate" type="application/rss+xml" title="AI Video &amp; Multimodal MCP Engineering Cookbook" href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Designing Resilient Async AI Video API Clients: Handling 429/409, Protocol A/B Routing, and Zero Double-Billing" />
+  <meta property="og:description" content="Async AI video client patterns: non-retried POST submit, idempotent GET polling, 429/409 handling, Protocol A/B routing, and /content fallback." />
+  <meta property="og:url" content="https://wyun100.github.io/ai-video-mcp-cookbook/posts/designing-resilient-async-ai-video-api-polling-without-double-billing/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-13/cover_devto_1000x420_en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Designing Resilient Async AI Video API Clients: Handling 429/409, Protocol A/B Routing, and Zero Double-Billing" />
+  <meta name="twitter:description" content="Async AI video client patterns: non-retried POST submit, idempotent GET polling, 429/409 handling, Protocol A/B routing, and /content fallback." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-13/cover_devto_1000x420_en.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Designing Resilient Async AI Video API Clients: Handling 429/409, Protocol A/B Routing, and Zero Double-Billing", "description": "Async AI video client patterns: non-retried POST submit, idempotent GET polling, 429/409 handling, Protocol A/B routing, and /content fallback.", "image": ["https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-13/cover_devto_1000x420_en.png"], "datePublished": "2026-12-13T08:00:00Z", "dateModified": "2026-12-13T08:00:00Z", "author": {"@type": "Person", "name": "wyun100", "url": "https://github.com/wyun100"}, "publisher": {"@type": "Organization", "name": "lxmone.xyz", "url": "https://lxmone.xyz/"}, "mainEntityOfPage": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/designing-resilient-async-ai-video-api-polling-without-double-billing/"}</script>
+  <style>:root {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #182242;
+  --text: #e7ecf7;
+  --muted: #9aa7c7;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --border: #243055;
+  --code-bg: #090e1a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+header.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+.brand { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -0.01em; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #fff; }
+.nav-links a.nav-cta {
+  background: var(--accent);
+  color: #0b1020;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 7px;
+}
+.nav-links a.nav-cta:hover { color: #0b1020; opacity: 0.92; text-decoration: none; }
+.post-cta-box {
+  margin-top: 34px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+}
+.post-cta-box h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; }
+.post-cta-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #fff;
+}
+.cta-btn.primary { background: var(--accent); color: #0b1020; border-color: transparent; }
+.cta-btn:hover { opacity: 0.92; text-decoration: none; }
+main { padding: 36px 0 64px; }
+.hero {
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  margin-bottom: 30px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.15s ease;
+}
+.post-card:hover { border-color: var(--accent); }
+.post-card img.card-cover { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+.post-card-body { padding: 20px 24px; }
+.post-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+.post-card h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; }
+.post-card p { margin: 0 0 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+article.post-article h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 14px; }
+article.post-article h2 { font-size: 1.45rem; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+article.post-article h3 { font-size: 1.15rem; margin: 24px 0 8px; color: #fff; }
+.article-cover { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 16px 0 26px; display: block; }
+figure.post-figure { margin: 24px 0; text-align: center; }
+figure.post-figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+figure.post-figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent-2);
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: #fff; font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 42px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}</style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">API Docs</a><a class="nav-cta" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Get API Key</a><a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">AI Canvas</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
+  <main class="wrap">
+    <article class="post-article">
+      <div class="post-meta">2026-12-13 · 9 min read · 2007 words</div>
+      <h1>Designing Resilient Async AI Video API Clients: Handling 429/409, Protocol A/B Routing, and Zero Double-Billing</h1>
+      <div class="tags"><span class="tag">#api</span><span class="tag">#typescript</span><span class="tag">#python</span><span class="tag">#ai</span></div>
+      <figure class="post-figure"><img class="article-cover" src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-13/cover_devto_1000x420_en.png" alt="Designing Resilient Async AI Video API Clients: Handling 429/409, Protocol A/B Routing, and Zero Double-Billing" /><figcaption>Designing Resilient Async AI Video API Clients: Handling 429/409, Protocol A/B Routing, and Zero Double-Billing</figcaption></figure>
+      <p>If you treat an AI video generation endpoint like a standard LLM chat completion endpoint, your client will eventually double-bill your account.</p>
+<p>With text models (<code>POST /v1/chat/completions</code>), a 15-second read timeout followed by an automatic HTTP retry is mostly harmless. With cloud video models (<code>Seedance 2.5</code>, <code>Alibaba Wan 3.0</code>, <code>MiniMax H3</code>, <code>Kling 4.0</code>, <code>Grok Imagine Video 1.5</code>), a single 8-second 720p render reserves GPU compute the instant the <code>POST</code> body is accepted and stays in flight for 45 to 240 seconds. Wrap that <code>POST</code> in <code>axios-retry</code>, <code>urllib3.Retry</code>, Python <code>tenacity</code>, or an MCP host with a 60-second stdio timeout, and one transient network hiccup quietly spawns two or three identical renders in parallel—charging your balance every single time.</p>
+<p>While building and maintaining two open-source clients against the same unified multimodal gateway—<a href="https://github.com/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank"><strong>lxmone-mcp-server</strong></a> in TypeScript and <a href="https://github.com/wyun100/ComfyUI-WanYou-API" rel="noopener noreferrer" target="_blank"><strong>ComfyUI-WanYou-API</strong></a> (<code>v0.1.4</code>) in Python—we ran into every failure mode of long-running video APIs: silent <code>POST</code> retries, incompatible Protocol A/B schemas, transient <code>409</code> worker locks, <code>429 Retry-After</code> storms, <code>unverified</code> reconciliation states, and expired signed CDN URLs.</p>
+<p>This post documents the exact state machine and crash-safe journaling pattern we use in production so your video jobs stay resumable across crashes with zero duplicate spend.</p>
+<hr />
+<h2 id="1-the-cardinal-rule-at-most-once-post-infinitely-retriable-get">1. The Cardinal Rule: At-Most-Once <code>POST</code>, Infinitely Retriable <code>GET</code></h2>
+<p>Every resilient video client splits generation into two strictly isolated phases separated by durable local state:</p>
+<ol><li><strong>Phase A — At-Most-Once Submission (<code>retries = 0</code>)</strong>: Validate parameters against the live model catalog before making any network call, fire exactly one <code>POST</code> request, extract <code>task_id</code>, and immediately flush <code>{ job_key, task_id, model, created_at }</code> to a local append-only journal (<code>.video_tasks.jsonl</code>) or database row.</li><li><strong>Phase B — Idempotent Polling (<code>GET /v1/videos/{task_id}</code>)</strong>: Read <code>task_id</code> from the journal and poll until terminal state. <code>GET</code> requests never allocate GPU compute and never bill credits—meaning your process can crash, reboot, hit a CI timeout, or lose Wi-Fi ten times and simply resume from <code>task_id</code>.</li></ol>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-13/body_01_workflow_en.png" alt="Crash-Safe Async Video State Machine &amp; Protocol A/B Router (lxmone.xyz/v1)" /><figcaption>Crash-Safe Async Video State Machine &amp; Protocol A/B Router (lxmone.xyz/v1)</figcaption></figure>
+<p>In <code>lxmone-mcp-server</code> (<code>src/client.ts</code>), this is why <code>generate_video</code> defaults to <code>wait: false</code> and returns <code>task_id</code> in under two seconds, while <code>get_video_task</code> handles polling separately. Inside ComfyUI, <code>ComfyUI-WanYou-API</code> exposes a dedicated <code>WanYouVideoQuery</code> node so artists can paste an existing <code>task_id</code> after a restart and pull the completed MP4 without ever re-running <code>WanYouVideoGenerate</code>.</p>
+<hr />
+<h2 id="2-protocol-a-vs-protocol-b-the-polling-http-state-machine">2. Protocol A vs. Protocol B &amp; The Polling HTTP State Machine</h2>
+<p>Even behind a unified base URL (<code>https://lxmone.xyz/v1</code>, documented at <a href="https://lxmone.xyz/docs/" rel="noopener noreferrer" target="_blank">lxmone.xyz/docs/</a>), upstream video families still diverge across two submission endpoints and four distinct polling edge cases. Hardcoding a single <code>if (resp.status !== 200) throw</code> breaks real batch runs within hours:</p>
+<div class="table-wrap"><table><thead><tr><th>Scenario / Model Family</th><th>Wire Endpoint &amp; Payload Shape</th><th>Exact Client Action</th><th>Why Naive Clients Break</th></tr></thead><tbody><tr><td><strong>Protocol A: Seedance 2.5</strong> (<code>seedance2.5-720s</code> / <code>480s</code>)</td><td><code>POST /v1/videos</code> with <code>assets: [{ category: &quot;image&quot;, data_base64: &quot;&lt;RAW_B64&gt;&quot; }]</code>, <code>size: &quot;9:16&quot;</code>, <code>duration</code></td><td>Strip <code>data:image/jpeg;base64,</code> prefix and verify <code>@image1</code> appears in <code>prompt</code> before sending.</td><td>Passing a data-URI prefix or omitting <code>@image1</code> returns <code>400 Bad Request</code> immediately.</td></tr><tr><td><strong>Protocol A: Wan 3.0 &amp; MiniMax H3</strong> (<code>wan3.0-video</code>, <code>minimax-h3-8s</code>)</td><td><code>POST /v1/videos</code> with <code>image_url</code> data URI (and <code>last_frame_image</code> + <code>seconds</code> on MiniMax H3)</td><td>Encode local image as <code>data:image/jpeg;base64,...</code> or pass public HTTPS URL.</td><td>Sending <code>duration</code> where a model expects <code>seconds</code> silently defaults clip length.</td></tr><tr><td><strong>Protocol A: URL-Only Models</strong> (<code>kling-4.0</code>, <code>seedance2.5d</code>)</td><td><code>POST /v1/videos</code> with <code>referenceImages: [&quot;https://...&quot;]</code>, <code>ratio</code>, <code>resolution</code></td><td>Fail fast client-side if user passes local bytes without public HTTPS URLs.</td><td>Submitting raw base64 wastes upload bandwidth before failing upstream schema checks.</td></tr><tr><td><strong>Protocol B: Grok Video</strong> (<code>grok-imagine-video-1.5-fast</code> / <code>lite</code>)</td><td><code>POST /v1/videos/generations</code> with pixel <code>size</code> (<code>720x1280</code>), <code>seconds</code>, <code>reference_images: [{ url, role }]</code></td><td>Map <code>9:16 -&gt; 720x1280</code>, <code>16:9 -&gt; 1280x720</code>, and set <code>role: &quot;first_frame&quot;</code> on <code>-lite</code>.</td><td>Posting to <code>/v1/videos</code> or sending aspect ratio <code>&quot;9:16&quot;</code> as <code>size</code> fails validation.</td></tr><tr><td><strong>Poll HTTP <code>429</code> / <code>409</code></strong></td><td><code>GET /v1/videos/{task_id}</code></td><td>On <code>429</code>, sleep <code>max(5, Retry-After)</code> seconds. On <code>409</code>, treat as transient worker lock and sleep normal poll interval.</td><td>Throwing on <code>409</code> or <code>429</code> abandons a healthy render that finishes 30 seconds later.</td></tr><tr><td><strong>Status <code>unverified</code></strong></td><td><code>GET /v1/videos/{task_id}</code> JSON body</td><td>Stop polling and surface <code>task_id</code> for inspection—<strong>never</strong> auto-resubmit!</td><td>Billing reconciliation may still be settling; re-submitting causes 2x charges.</td></tr></tbody></table></div>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-13/body_02_benchmark_en.png" alt="Naive HTTP Retry Wrappers vs Crash-Safe Journaled Async Video Polling" /><figcaption>Naive HTTP Retry Wrappers vs Crash-Safe Journaled Async Video Polling</figcaption></figure>
+<hr />
+<h2 id="3-media-delivery-fallback-credential-leak-prevention">3. Media Delivery Fallback &amp; Credential-Leak Prevention</h2>
+<p>Once <code>GET /v1/videos/{task_id}</code> returns <code>status: &quot;completed&quot;</code> (or <code>&quot;succeeded&quot;</code>), downloading the MP4 has two subtle traps we fixed across both repositories:</p>
+<ol><li><strong>Two-Tier Download Fallback (<code>direct_url</code> -&gt; <code>/v1/videos/{id}/content</code>)</strong>: Extract <code>metadata.direct_url</code>, <code>video_url</code>, or <code>url</code> from the task JSON first. If that third-party signed CDN URL returns <code>403</code> (expired signature), <code>404</code>, or an empty body (<code>&lt;= 1024</code> bytes), immediately fall back to the gateway&#x27;s authenticated binary proxy <code>GET https://lxmone.xyz/v1/videos/{task_id}/content</code> with <code>Authorization: Bearer &lt;key&gt;</code>.</li><li><strong>Never Forward <code>Authorization</code> Headers to External Media Hosts (and Guard Against SSRF)</strong>: When downloading <code>metadata.direct_url</code>, send an unauthenticated request—never attach your <code>Bearer sk-...</code> header to an external storage host. In <code>ComfyUI-WanYou-API v0.1.4</code>, we also added <code>validate_public_https_url()</code> (strict port-443 HTTPS + <code>ipaddress.is_global</code> DNS resolution check + <code>allow_redirects=False</code>) so a malformed or redirected media URL can never probe loopback or private LAN addresses.</li></ol>
+<hr />
+<h2 id="4-copy-pasteable-typescript-reference-client">4. Copy-Pasteable TypeScript Reference Client (Node 18+, Zero Dependencies)</h2>
+<p>Save the following script as <code>resumable_video_runner.mts</code> and run it directly with Node 22+ (<code>node resumable_video_runner.mts</code>) or <code>tsx</code>. It persists every <code>task_id</code> to <code>.video_tasks.jsonl</code> keyed by a deterministic <code>jobKey</code>, routes Protocol A and Protocol B payloads automatically, honors <code>429 Retry-After</code> and <code>409</code> locks, and streams completed MP4s through the two-tier CDN/content fallback:</p>
+<pre><code class="language-typescript">import { appendFile, mkdir, readFile, writeFile } from &quot;node:fs/promises&quot;;
+import path from &quot;node:path&quot;;
+
+const API_BASE = &quot;https://lxmone.xyz/v1&quot;;
+const API_KEY = (process.env.LXMONE_API_KEY || &quot;&quot;).trim();
+const JOURNAL_FILE = path.resolve(&quot;./.video_tasks.jsonl&quot;);
+
+if (!API_KEY) {
+  throw new Error(&quot;Set LXMONE_API_KEY first (create a pay-as-you-go key at https://lxmone.xyz/register)&quot;);
+}
+
+interface JournalEntry {
+  jobKey: string;
+  taskId: string;
+  model: string;
+  createdAt: string;
+}
+
+interface VideoJobSpec {
+  jobKey: string;
+  model: string;
+  prompt: string;
+  durationSec: number;
+  aspectRatio: &quot;16:9&quot; | &quot;9:16&quot; | &quot;1:1&quot;;
+  referenceImagePath?: string;
+  referenceImageUrl?: string;
+  outputMp4Path: string;
+}
+
+const GROK_SIZE_MAP: Record&lt;string, string&gt; = {
+  &quot;16:9&quot;: &quot;1280x720&quot;,
+  &quot;9:16&quot;: &quot;720x1280&quot;,
+  &quot;1:1&quot;: &quot;720x720&quot;,
+};
+
+async function loadJournal(): Promise&lt;Map&lt;string, JournalEntry&gt;&gt; {
+  const map = new Map&lt;string, JournalEntry&gt;();
+  try {
+    const raw = await readFile(JOURNAL_FILE, &quot;utf8&quot;);
+    for (const line of raw.split(&quot;\n&quot;)) {
+      if (!line.trim()) continue;
+      const entry = JSON.parse(line) as JournalEntry;
+      if (entry.jobKey &amp;&amp; entry.taskId) map.set(entry.jobKey, entry);
+    }
+  } catch {
+    // First run: journal does not exist yet
+  }
+  return map;
+}
+
+async function recordJournal(entry: JournalEntry): Promise&lt;void&gt; {
+  await appendFile(JOURNAL_FILE, `${JSON.stringify(entry)}\n`, &quot;utf8&quot;);
+}
+
+async function buildProtocolPayload(spec: VideoJobSpec): Promise&lt;{ endpoint: string; payload: Record&lt;string, unknown&gt; }&gt; {
+  const lower = spec.model.toLowerCase();
+
+  // Protocol B: Grok Imagine Video (/v1/videos/generations)
+  if (lower.startsWith(&quot;grok-imagine-video&quot;)) {
+    if (spec.referenceImagePath &amp;&amp; !spec.referenceImageUrl) {
+      throw new Error(`${spec.model} requires a public HTTPS referenceImageUrl (no inline base64).`);
+    }
+    const payload: Record&lt;string, unknown&gt; = {
+      model: spec.model,
+      prompt: spec.prompt,
+      seconds: Math.max(4, Math.min(15, spec.durationSec)),
+      size: GROK_SIZE_MAP[spec.aspectRatio] || &quot;1280x720&quot;,
+      aspect_ratio: spec.aspectRatio,
+    };
+    if (spec.referenceImageUrl) {
+      payload.reference_images = [
+        { url: spec.referenceImageUrl, role: lower.includes(&quot;lite&quot;) ? &quot;first_frame&quot; : &quot;reference_image&quot; },
+      ];
+    }
+    return { endpoint: &quot;/videos/generations&quot;, payload };
+  }
+
+  // Protocol A: Seedance 2.5 Native Assets (raw base64 + mandatory @image1 tag)
+  if (lower.startsWith(&quot;seedance2.5-&quot;) &amp;&amp; !lower.endsWith(&quot;d&quot;)) {
+    const assets: Array&lt;Record&lt;string, string&gt;&gt; = [];
+    if (spec.referenceImagePath) {
+      const rawB64 = (await readFile(spec.referenceImagePath)).toString(&quot;base64&quot;);
+      assets.push({ category: &quot;image&quot;, data_base64: rawB64 });
+    } else if (spec.referenceImageUrl) {
+      assets.push({ category: &quot;image&quot;, url: spec.referenceImageUrl });
+    } else {
+      throw new Error(`${spec.model} requires at least one reference image.`);
+    }
+    const prompt = /@image1\b/i.test(spec.prompt) ? spec.prompt : `Using @image1 as reference, ${spec.prompt}`;
+    return {
+      endpoint: &quot;/videos&quot;,
+      payload: { model: spec.model, prompt, duration: spec.durationSec, size: spec.aspectRatio, assets },
+    };
+  }
+
+  // Protocol A: Wan 3.0 / MiniMax H3 (data URI or HTTPS image_url)
+  const payload: Record&lt;string, unknown&gt; = {
+    model: spec.model,
+    prompt: spec.prompt,
+    aspect_ratio: spec.aspectRatio,
+  };
+  if (lower.startsWith(&quot;minimax-h3&quot;)) {
+    payload.seconds = spec.durationSec;
+  } else {
+    payload.duration = spec.durationSec;
+  }
+  if (spec.referenceImagePath) {
+    const rawB64 = (await readFile(spec.referenceImagePath)).toString(&quot;base64&quot;);
+    payload.image_url = `data:image/jpeg;base64,${rawB64}`;
+  } else if (spec.referenceImageUrl) {
+    payload.image_url = spec.referenceImageUrl;
+  }
+  return { endpoint: &quot;/videos&quot;, payload };
+}
+
+async function submitAtMostOnce(spec: VideoJobSpec): Promise&lt;string&gt; {
+  const journal = await loadJournal();
+  const existing = journal.get(spec.jobKey);
+  if (existing) {
+    console.log(`[RESUME] Found existing task_id=${existing.taskId} for jobKey=${spec.jobKey}`);
+    return existing.taskId;
+  }
+
+  const { endpoint, payload } = await buildProtocolPayload(spec);
+  // Zero automatic retries on POST to guarantee zero duplicate billing
+  const resp = await fetch(`${API_BASE}${endpoint}`, {
+    method: &quot;POST&quot;,
+    headers: { Authorization: `Bearer ${API_KEY}`, &quot;Content-Type&quot;: &quot;application/json&quot; },
+    body: JSON.stringify(payload),
+  });
+  if (!resp.ok) {
+    throw new Error(`POST ${endpoint} failed (HTTP ${resp.status}): ${(await resp.text()).slice(0, 400)}`);
+  }
+  const body = (await resp.json()) as Record&lt;string, unknown&gt;;
+  const data = (body.data as Record&lt;string, unknown&gt; | undefined) || body;
+  const taskId = String(body.id || body.task_id || data.id || data.task_id || &quot;&quot;).trim();
+  if (!taskId) throw new Error(`Missing task_id in submit response: ${JSON.stringify(body).slice(0, 300)}`);
+
+  await recordJournal({ jobKey: spec.jobKey, taskId, model: spec.model, createdAt: new Date().toISOString() });
+  console.log(`[SUBMITTED] jobKey=${spec.jobKey} -&gt; task_id=${taskId} via ${endpoint}`);
+  return taskId;
+}
+
+async function pollAndDownload(taskId: string, outPath: string, maxWaitSec = 600): Promise&lt;string&gt; {
+  const deadline = Date.now() + maxWaitSec * 1000;
+
+  while (Date.now() &lt; deadline) {
+    const poll = await fetch(`${API_BASE}/videos/${encodeURIComponent(taskId)}`, {
+      headers: { Authorization: `Bearer ${API_KEY}` },
+    });
+
+    if (poll.status === 429) {
+      const retryAfter = Number(poll.headers.get(&quot;Retry-After&quot;) || &quot;15&quot;);
+      await new Promise((r) =&gt; setTimeout(r, Math.max(5, retryAfter) * 1000));
+      continue;
+    }
+    if (poll.status === 409) {
+      // Transient worker lock; back off cleanly instead of failing
+      await new Promise((r) =&gt; setTimeout(r, 10_000));
+      continue;
+    }
+    if (!poll.ok) {
+      throw new Error(`GET /videos/${taskId} failed (HTTP ${poll.status}): ${(await poll.text()).slice(0, 400)}`);
+    }
+
+    const raw = (await poll.json()) as Record&lt;string, unknown&gt;;
+    const task = (raw.data as Record&lt;string, unknown&gt; | undefined) || raw;
+    const status = String(task.status || &quot;&quot;).toLowerCase();
+
+    if (status === &quot;completed&quot; || status === &quot;succeeded&quot;) {
+      const meta = (task.metadata as Record&lt;string, unknown&gt; | undefined) || {};
+      const directUrl = String(meta.direct_url || task.video_url || task.url || &quot;&quot;).trim();
+      let bytes: Buffer | null = null;
+
+      // Tier 1: Direct CDN download WITHOUT forwarding Authorization header
+      if (directUrl.startsWith(&quot;https://&quot;) &amp;&amp; !directUrl.endsWith(&quot;/content&quot;)) {
+        try {
+          const cdn = await fetch(directUrl);
+          if (cdn.ok) {
+            const ab = await cdn.arrayBuffer();
+            if (ab.byteLength &gt; 1024) bytes = Buffer.from(ab);
+          }
+        } catch {
+          // Fall through to Tier 2 authenticated proxy
+        }
+      }
+
+      // Tier 2: Authenticated /v1/videos/{task_id}/content binary stream fallback
+      if (!bytes) {
+        const proxy = await fetch(`${API_BASE}/videos/${encodeURIComponent(taskId)}/content`, {
+          headers: { Authorization: `Bearer ${API_KEY}` },
+        });
+        if (!proxy.ok) throw new Error(`Fallback /content failed (HTTP ${proxy.status})`);
+        bytes = Buffer.from(await proxy.arrayBuffer());
+      }
+
+      const resolved = path.resolve(outPath);
+      await mkdir(path.dirname(resolved), { recursive: true });
+      await writeFile(resolved, bytes);
+      console.log(`[SAVED] ${resolved} (${Math.round(bytes.byteLength / 1024)} KB)`);
+      return resolved;
+    }
+
+    if (status === &quot;unverified&quot;) {
+      throw new Error(`Task ${taskId} returned &#x27;unverified&#x27;. Inspect dashboard before manually re-submitting.`);
+    }
+    if (status === &quot;failed&quot; || status === &quot;error&quot;) {
+      throw new Error(`Task ${taskId} failed: ${JSON.stringify(task).slice(0, 400)}`);
+    }
+
+    await new Promise((r) =&gt; setTimeout(r, 10_000));
+  }
+
+  throw new Error(`Timed out waiting for ${taskId}; re-run the script to resume polling without re-submitting.`);
+}
+
+async function main(): Promise&lt;void&gt; {
+  const job: VideoJobSpec = {
+    jobKey: &quot;ep01_shot01_rainy_alley_v1&quot;,
+    model: &quot;wan3.0-video&quot;,
+    prompt: &quot;Smooth handheld dolly push-in along a rain-slicked neon cobblestone alley at night, cinematic film grain.&quot;,
+    durationSec: 8,
+    aspectRatio: &quot;9:16&quot;,
+    outputMp4Path: &quot;./renders/ep01_shot01.mp4&quot;,
+  };
+  const taskId = await submitAtMostOnce(job);
+  await pollAndDownload(taskId, job.outputMp4Path);
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});</code></pre>
+<hr />
+<h2 id="5-production-clients-already-implementing-this-pattern">5. Production Clients Already Implementing This Pattern (MIT Open Source)</h2>
+<p>You do not have to hand-roll this state machine from scratch if you are working inside Claude Code, Cursor, Cline, or ComfyUI:</p>
+<ul><li><strong>MCP Server + Zero-Dependency Agent Skill (<code>npx -y lxmone-mcp-server</code>)</strong>:</li><li>GitHub Source: <a href="https://github.com/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">https://github.com/wyun100/lxmone-mcp-server</a></li><li>Splits <code>generate_video</code> (<code>wait: false</code>) from <code>get_video_task</code> (<code>save_to_path</code>) so 60-second MCP stdio timeouts never trigger duplicate video renders.</li><li><strong>ComfyUI Official Registry Nodes (<code>comfy node install comfyui-wanyou-api</code>, <code>v0.1.4</code> Active)</strong>:</li><li>GitHub Source: <a href="https://github.com/wyun100/ComfyUI-WanYou-API" rel="noopener noreferrer" target="_blank">https://github.com/wyun100/ComfyUI-WanYou-API</a></li><li>Includes the dedicated <code>WanYouVideoQuery</code> resumable polling node plus <a href="https://github.com/wyun100/ComfyUI-WanYou-API/releases/download/v0.1.4/ComfyUI-WanYou-4-Studio-Workflows.zip" rel="noopener noreferrer" target="_blank">4 pure-English studio workflows in one ZIP (<code>v0.1.4</code>)</a>.</li><li><strong>API Docs &amp; Pay-as-You-Go Key</strong>: Full endpoint schemas and live model status live at <a href="https://lxmone.xyz/docs/" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/docs/</a>. Create a pay-as-you-go account at <a href="https://lxmone.xyz/register" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/register</a> (zero monthly subscription; Alipay starting from 10 CNY or on-chain USDT/USDC on BSC/Base/Arbitrum/Polygon starting from $2). If you prefer arranging multi-shot storyboards visually in a browser, you can also explore <a href="https://wyyl.pro/" rel="noopener noreferrer" target="_blank">wyyl.pro</a>.</li></ul>
+      <section class="post-cta-box">
+        <h3>Run These Workflows Yourself (Zero Local VRAM)</h3>
+        <p>Pay-as-you-go unified multimodal gateway supporting Alipay (CNY) and on-chain USDT / USDC (USD) with zero monthly subscription. All MCP &amp; ComfyUI nodes are MIT open-source.</p>
+        <div class="cta-actions">
+          <a class="cta-btn primary" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Create Account &amp; Get API Key</a>
+          <a class="cta-btn" href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">Read English API Docs</a>
+          <a class="cta-btn" href="https://github.com/wyun100/ComfyUI-WanYou-API/releases/download/v0.1.4/ComfyUI-WanYou-4-Studio-Workflows.zip" target="_blank" rel="noopener noreferrer">Download 4 Pure-English ComfyUI Workflows (ZIP)</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap">MIT Licensed open-source developer cookbook maintained by <a href="https://github.com/wyun100" target="_blank" rel="noopener noreferrer">wyun100</a>. Gateway docs: <a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">lxmone.xyz</a> · Visual infinite canvas: <a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">wyyl.pro</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS Feed</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>
