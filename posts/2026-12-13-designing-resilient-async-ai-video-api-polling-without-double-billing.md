@@ -15,7 +15,7 @@ Every resilient video client splits generation into two strictly isolated phases
 1. **Phase A — At-Most-Once Submission (`retries = 0`)**: Validate parameters against the live model catalog before making any network call, fire exactly one `POST` request, extract `task_id`, and immediately flush `{ job_key, task_id, model, created_at }` to a local append-only journal (`.video_tasks.jsonl`) or database row.
 2. **Phase B — Idempotent Polling (`GET /v1/videos/{task_id}`)**: Read `task_id` from the journal and poll until terminal state. `GET` requests never allocate GPU compute and never bill credits—meaning your process can crash, reboot, hit a CI timeout, or lose Wi-Fi ten times and simply resume from `task_id`.
 
-![Crash-Safe Async Video State Machine & Protocol A/B Router (lxmone.xyz/v1)](https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-13/body_01_workflow_en.png)
+![Crash-Safe Async Video State Machine & Protocol A/B Router (lxmone.xyz/v1)](https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-13/body_01_workflow_v2_en.png)
 
 In `lxmone-mcp-server` (`src/client.ts`), this is why `generate_video` defaults to `wait: false` and returns `task_id` in under two seconds, while `get_video_task` handles polling separately. Inside ComfyUI, `ComfyUI-WanYou-API` exposes a dedicated `WanYouVideoQuery` node so artists can paste an existing `task_id` after a restart and pull the completed MP4 without ever re-running `WanYouVideoGenerate`.
 
@@ -34,7 +34,7 @@ Even behind a unified base URL (`https://lxmone.xyz/v1`, documented at [lxmone.x
 | **Poll HTTP `429` / `409`** | `GET /v1/videos/{task_id}` | On `429`, sleep `max(5, Retry-After)` seconds. On `409`, treat as transient worker lock and sleep normal poll interval. | Throwing on `409` or `429` abandons a healthy render that finishes 30 seconds later. |
 | **Status `unverified`** | `GET /v1/videos/{task_id}` JSON body | Stop polling and surface `task_id` for inspection—**never** auto-resubmit! | Billing reconciliation may still be settling; re-submitting causes 2x charges. |
 
-![Naive HTTP Retry Wrappers vs Crash-Safe Journaled Async Video Polling](https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-13/body_02_benchmark_en.png)
+![Naive HTTP Retry Wrappers vs Crash-Safe Journaled Async Video Polling](https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-13/body_02_benchmark_v2_en.png)
 
 ---
 
