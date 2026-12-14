@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Run Seedance 2.5, Wan 3.0 &amp; Kling 4.0 Inside ComfyUI on a Zero-GPU Laptop (MacBook &amp; 8GB Windows Guide) | AI Video &amp; Multimodal MCP Engineering Cookbook</title>
+  <meta name="description" content="Run Seedance 2.5, Wan 3.0, MiniMax H3 &amp; Kling 4.0 inside ComfyUI --cpu mode on a MacBook or 8GB laptop with 0 MB VRAM and zero 35GB weight downloads." />
+  <link rel="canonical" href="https://wyun100.github.io/ai-video-mcp-cookbook/posts/run-seedance-wan-kling-in-comfyui-on-an-8gb-laptop/" />
+  <link rel="alternate" type="application/rss+xml" title="AI Video &amp; Multimodal MCP Engineering Cookbook" href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Run Seedance 2.5, Wan 3.0 &amp; Kling 4.0 Inside ComfyUI on a Zero-GPU Laptop (MacBook &amp; 8GB Windows Guide)" />
+  <meta property="og:description" content="Run Seedance 2.5, Wan 3.0, MiniMax H3 &amp; Kling 4.0 inside ComfyUI --cpu mode on a MacBook or 8GB laptop with 0 MB VRAM and zero 35GB weight downloads." />
+  <meta property="og:url" content="https://wyun100.github.io/ai-video-mcp-cookbook/posts/run-seedance-wan-kling-in-comfyui-on-an-8gb-laptop/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-14/cover_devto_1000x420_en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Run Seedance 2.5, Wan 3.0 &amp; Kling 4.0 Inside ComfyUI on a Zero-GPU Laptop (MacBook &amp; 8GB Windows Guide)" />
+  <meta name="twitter:description" content="Run Seedance 2.5, Wan 3.0, MiniMax H3 &amp; Kling 4.0 inside ComfyUI --cpu mode on a MacBook or 8GB laptop with 0 MB VRAM and zero 35GB weight downloads." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-14/cover_devto_1000x420_en.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to Run Seedance 2.5, Wan 3.0 & Kling 4.0 Inside ComfyUI on a Zero-GPU Laptop (MacBook & 8GB Windows Guide)", "description": "Run Seedance 2.5, Wan 3.0, MiniMax H3 & Kling 4.0 inside ComfyUI --cpu mode on a MacBook or 8GB laptop with 0 MB VRAM and zero 35GB weight downloads.", "image": ["https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-14/cover_devto_1000x420_en.png"], "datePublished": "2026-12-14T08:00:00Z", "dateModified": "2026-12-14T08:00:00Z", "author": {"@type": "Person", "name": "wyun100", "url": "https://github.com/wyun100"}, "publisher": {"@type": "Organization", "name": "lxmone.xyz", "url": "https://lxmone.xyz/"}, "mainEntityOfPage": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/run-seedance-wan-kling-in-comfyui-on-an-8gb-laptop/"}</script>
+  <style>:root {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #182242;
+  --text: #e7ecf7;
+  --muted: #9aa7c7;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --border: #243055;
+  --code-bg: #090e1a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+header.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+.brand { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -0.01em; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #fff; }
+.nav-links a.nav-cta {
+  background: var(--accent);
+  color: #0b1020;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 7px;
+}
+.nav-links a.nav-cta:hover { color: #0b1020; opacity: 0.92; text-decoration: none; }
+.post-cta-box {
+  margin-top: 34px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+}
+.post-cta-box h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; }
+.post-cta-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #fff;
+}
+.cta-btn.primary { background: var(--accent); color: #0b1020; border-color: transparent; }
+.cta-btn:hover { opacity: 0.92; text-decoration: none; }
+main { padding: 36px 0 64px; }
+.hero {
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  margin-bottom: 30px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.15s ease;
+}
+.post-card:hover { border-color: var(--accent); }
+.post-card img.card-cover { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+.post-card-body { padding: 20px 24px; }
+.post-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+.post-card h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; }
+.post-card p { margin: 0 0 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+article.post-article h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 14px; }
+article.post-article h2 { font-size: 1.45rem; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+article.post-article h3 { font-size: 1.15rem; margin: 24px 0 8px; color: #fff; }
+.article-cover { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 16px 0 26px; display: block; }
+figure.post-figure { margin: 24px 0; text-align: center; }
+figure.post-figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+figure.post-figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent-2);
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: #fff; font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 42px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}</style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">API Docs</a><a class="nav-cta" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Get API Key</a><a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">AI Canvas</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
+  <main class="wrap">
+    <article class="post-article">
+      <div class="post-meta">2026-12-14 · 7 min read · 1492 words</div>
+      <h1>How to Run Seedance 2.5, Wan 3.0 &amp; Kling 4.0 Inside ComfyUI on a Zero-GPU Laptop (MacBook &amp; 8GB Windows Guide)</h1>
+      <div class="tags"><span class="tag">#comfyui</span><span class="tag">#ai</span><span class="tag">#productivity</span><span class="tag">#tutorial</span></div>
+      <figure class="post-figure"><img class="article-cover" src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-14/cover_devto_1000x420_en.png" alt="How to Run Seedance 2.5, Wan 3.0 &amp; Kling 4.0 Inside ComfyUI on a Zero-GPU Laptop (MacBook &amp; 8GB Windows Guide)" /><figcaption>How to Run Seedance 2.5, Wan 3.0 &amp; Kling 4.0 Inside ComfyUI on a Zero-GPU Laptop (MacBook &amp; 8GB Windows Guide)</figcaption></figure>
+      <p>Try opening a modern local AI video workflow in ComfyUI on a MacBook Air or an 8GB Windows laptop, and you hit three brick walls before generating a single frame:</p>
+<ol><li><strong>Disk bloat</strong>: One 14B video diffusion model plus its T5 text encoder and 3D VAE easily swallows 35 GB to 58 GB of laptop SSD space.</li><li><strong>VRAM &amp; kernel walls</strong>: Even heavily quantized Q4/GGUF checkpoints hit <code>torch.cuda.OutOfMemoryError</code> at 720p on 8GB mobile GPUs, while Apple Silicon macOS users run straight into missing CUDA-only <code>flash-attn</code> and <code>sageattention</code> wheels.</li><li><strong>Thermal &amp; multi-model deadlock</strong>: Waiting 25 minutes for one 5-second clip while laptop fans spin at 6,000 RPM kills creative iteration—and chaining two different video models in the same ComfyUI graph triggers the OS OOM killer when weights swap.</li></ol>
+<p>Yet ComfyUI&#x27;s real superpower was never local tensor multiplication—it is the <strong>node graph itself</strong>: visual asset staging (<code>LoadImage</code>), batch contact sheets (<code>ImageBatch</code>, <code>PreviewImage</code>), deterministic multi-shot wiring (<code>last_frame -&gt; reference_image</code>), and reproducible <code>.json</code> pipelines.</p>
+<p>When you boot ComfyUI in <code>--cpu</code> mode and replace local KSampler video weights with lightweight cloud API nodes (<code>ComfyUI-WanYou-API</code> <code>v0.1.4</code>, active on the official ComfyUI Registry), your laptop uses <strong>0 MB of CUDA VRAM</strong> and <strong>under 650 MB of regular system RAM</strong> while driving <strong>Seedance 2.5</strong>, <strong>Alibaba Wan 3.0</strong>, <strong>MiniMax H3</strong>, <strong>Kling 4.0</strong>, and <strong>GPT-Image-2</strong> inside the exact same ComfyUI canvas.</p>
+<hr />
+<h2 id="1-how-a-zero-gpu-cpu-comfyui-video-graph-actually-works">1. How a Zero-GPU <code>--cpu</code> ComfyUI Video Graph Actually Works</h2>
+<p>Every built-in ComfyUI image node (<code>LoadImage</code>, <code>ImageScale</code>, <code>ImageBatch</code>, <code>SaveImage</code>, <code>PreviewImage</code>) passes plain <code>[B, H, W, 3]</code> <code>float32</code> tensors. At <code>1280x720</code>, one RGB frame takes roughly <code>11 MB</code> of regular CPU RAM—meaning even a 16-frame preview batch uses only <code>~176 MB</code> of memory with zero GPU involvement.</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-14/body_01_workflow_en.png" alt="Three Studio AI Video Models Running Inside One Zero-GPU ComfyUI Graph" /><figcaption>Three Studio AI Video Models Running Inside One Zero-GPU ComfyUI Graph</figcaption></figure>
+<p>Inside <a href="https://github.com/wyun100/ComfyUI-WanYou-API" rel="noopener noreferrer" target="_blank"><strong>ComfyUI-WanYou-API</strong></a> (<code>v0.1.4</code>), the 4 nodes sit directly inside ComfyUI&#x27;s native graph engine:</p>
+<ul><li><strong><code>WanYouModelCatalog</code></strong>: Queries <code>GET https://lxmone.xyz/api/v1/docs/model-catalog</code> (zero auth, 60-second cache) so your model dropdowns stay synced with all 39+ live video and 22+ image models.</li><li><strong><code>WanYouImageGenerate</code></strong>: Sends 0–3 CPU <code>IMAGE</code> tensors to <code>gpt-image-2</code> or <code>seedream-5.0-pro</code> (multipart <code>/v1/images/edits</code> or <code>/v1/images/generations</code>) and returns a ready-to-wire ComfyUI <code>IMAGE</code> tensor.</li><li><strong><code>WanYouVideoGenerate</code></strong>: Encodes your CPU <code>reference_image</code> (and optional <code>last_frame_image</code>) on the fly, adapts the wire format per model family (raw base64 + <code>@image1</code> for Seedance 2.5, data URI for Wan 3.0, <code>first_frame</code> + <code>last_frame</code> + <code>generate_audio: true</code> for MiniMax H3), downloads the finished MP4 to <code>ComfyUI/output/wanyou_videos/</code>, and decodes <code>preview_frames</code> + <code>last_frame</code> in pure Python via <code>PyAV</code> (with <code>OpenCV</code> and <code>imageio.v3</code> fallbacks—zero <code>ffmpeg</code> subprocess calls).</li><li><strong><code>WanYouVideoQuery</code></strong>: Resumes polling and downloads any existing <code>task_id</code> without re-submitting—critical for laptop users whose Wi-Fi drops or whose MacBook lid closes mid-render.</li></ul>
+<hr />
+<h2 id="2-local-14b-video-diffusion-vs-zero-vram-cloud-nodes-on-an-8gb-laptop">2. Local 14B Video Diffusion vs. Zero-VRAM Cloud Nodes on an 8GB Laptop</h2>
+<p>If you already own a dual-RTX-4090 or H100 workstation and want unrestricted local LoRA training, local sampling makes sense. For everyone working on a MacBook, a thin-and-light ultrabook, or a 6GB–8GB laptop GPU, the trade-off looks radically different:</p>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Local 14B Video Graph (8GB/12GB Laptop)</th><th>Zero-VRAM Cloud Nodes (<code>ComfyUI-WanYou-API v0.1.4</code>)</th></tr></thead><tbody><tr><td><strong>SSD Footprint</strong></td><td>34 GB – 58 GB per model family (checkpoint + T5 + VAE)</td><td><strong>52 KB</strong> Python pack (<code>0 GB</code> local weights)</td></tr><tr><td><strong>GPU Requirement</strong></td><td>16–24 GB NVIDIA CUDA VRAM (<code>OOM</code> at 720p on 8GB)</td><td><strong>0 MB VRAM</strong> (<code>python main.py --cpu</code> on Mac M1–M4, Intel/AMD iGPU, 8GB PCs)</td></tr><tr><td><strong>8s 720p Render Time</strong></td><td>18–35 minutes per clip + heavy thermal throttling</td><td><strong>45–95 seconds</strong> on cloud GPUs while your laptop stays silent</td></tr><tr><td><strong>Multi-Model Chaining</strong></td><td>Swapping models reloads 28 GB weights and crashes RAM</td><td>Wire <code>GPT-Image-2</code> -&gt; <code>Seedance 2.5</code> -&gt; <code>Wan 3.0</code> -&gt; <code>MiniMax H3</code> in one graph</td></tr><tr><td><strong>Native Synced Audio</strong></td><td>Requires external TTS + Wav2Lip + manual Foley muxing</td><td>Built-in synchronized speech &amp; foley via <code>minimax-h3-8s</code> / <code>15s</code> / <code>30s</code></td></tr><tr><td><strong>Comfy Registry Status</strong></td><td>Often requires manual <code>git clone</code> + C++ wheel compilation</td><td><strong><code>NodeVersionStatusActive</code></strong> (<code>Passed automated checks</code>, <code>comfy node install</code>)</td></tr></tbody></table></div>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-14/body_02_benchmark_en.png" alt="Local 14B Video Diffusion (8GB Laptop) vs. Zero-VRAM Cloud Nodes" /><figcaption>Local 14B Video Diffusion (8GB Laptop) vs. Zero-VRAM Cloud Nodes</figcaption></figure>
+<hr />
+<h2 id="3-step-by-step-zero-gpu-setup">3. Step-by-Step Zero-GPU Setup (macOS Apple Silicon, 8GB Windows &amp; Linux Mini-PC)</h2>
+<p>You can go from a fresh laptop to running a 17-node multi-model short-drama workflow or a 21-node e-commerce suite in under three minutes—without touching CUDA toolkits or downloading a single gigabyte of model weights.</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-14/body_03_detail_en.png" alt="Zero-GPU Laptop Memory Budget &amp; 3-Platform Setup Blueprint" /><figcaption>Zero-GPU Laptop Memory Budget &amp; 3-Platform Setup Blueprint</figcaption></figure>
+<h3 id="step-1-install-the-official-comfy-registry-node-pack">Step 1: Install the Official Comfy Registry Node Pack (<code>v0.1.4</code>)</h3>
+<p>Using the official Comfy CLI:</p>
+<pre><code class="language-bash">comfy node install comfyui-wanyou-api</code></pre>
+<p>Or inside an existing ComfyUI installation without Comfy CLI:</p>
+<pre><code class="language-bash">cd ComfyUI/custom_nodes
+git clone https://github.com/wyun100/ComfyUI-WanYou-API.git
+cd ComfyUI-WanYou-API
+pip install -r requirements.txt</code></pre>
+<h3 id="step-2-launch-comfyui-in-cpu-mode">Step 2: Launch ComfyUI in <code>--cpu</code> Mode (Zero CUDA Drivers Needed)</h3>
+<p>On a MacBook (M1/M2/M3/M4), Intel Iris laptop, or 8GB Windows ultrabook, boot ComfyUI cleanly in CPU mode so PyTorch never tries to allocate GPU memory or compile CUDA extensions:</p>
+<pre><code class="language-bash">cd ComfyUI
+python main.py --cpu --listen 127.0.0.1 --port 8188</code></pre>
+<h3 id="step-3-save-your-api-key-safely-outside-exported-json-workflows">Step 3: Save Your API Key Safely Outside Exported <code>.json</code> Workflows</h3>
+<p>Create a pay-as-you-go account and API key (<code>sk-...</code>) at <a href="https://lxmone.xyz/register" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/register</a> (zero monthly subscription; supports Alipay from 10 CNY or on-chain USDT/USDC on BSC/Base/Arbitrum/Polygon starting from $2; full model pricing and specs at <a href="https://lxmone.xyz/docs/" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/docs/</a>).</p>
+<p>In <code>ComfyUI-WanYou-API v0.1.4</code>, save your key as a single line inside:</p>
+<pre><code class="language-text">ComfyUI/user/lxmone_api_key.txt</code></pre>
+<p>Why a dedicated file inside <code>ComfyUI/user/</code> instead of pasting into every node?</p>
+<ol><li>Your exported <code>.json</code> workflows stay <strong>100% secret-free</strong> when you share them on GitHub or with teammates.</li><li><code>v0.1.4</code> reads strictly from <code>ComfyUI/user/lxmone_api_key.txt</code> (or the node&#x27;s explicit <code>api_key</code> field) with zero <code>os.environ</code> scanning—one of the key security hardenings that passed Comfy Registry&#x27;s automated security checks.</li></ol>
+<h3 id="step-4-drag-and-drop-any-pure-english-workflow-json">Step 4: Drag and Drop Any Pure-English Workflow JSON</h3>
+<p>Download the ready-to-drag pure-English bundle (<a href="https://github.com/wyun100/ComfyUI-WanYou-API/releases/download/v0.1.4/ComfyUI-WanYou-4-Studio-Workflows.zip" rel="noopener noreferrer" target="_blank"><strong>ComfyUI-WanYou-4-Studio-Workflows.zip</strong></a>, zero third-party node dependencies):</p>
+<ol><li><code>short_drama_two_shot_workflow.json</code> (<strong>4 nodes</strong>): 30-second smoke test chaining Shot 1 <code>last_frame</code> into Shot 2.</li><li><code>studio_short_drama_director_pipeline.json</code> (<strong>17 nodes · 4 groups</strong>): 3-image identity fusion -&gt; Seedance 2.5 -&gt; Wan 3.0 -&gt; MiniMax H3 synced dialogue finale.</li><li><code>ecommerce_one_to_three_video_pipeline.json</code> (<strong>16 nodes · 4 groups</strong>): 1 white-background product photo + 1 model photo -&gt; 3 parallel 9:16 vertical videos.</li><li><code>ecommerce_white_bg_detail_page_suite.json</code> (<strong>21 nodes · 4 groups</strong>): 1 product photo -&gt; 6 aligned <code>1024x1536</code> detail screens + consistency QA wall.</li></ol>
+<hr />
+<h2 id="4-cost-smart-laptop-prototyping-preflight-verification-script">4. Cost-Smart Laptop Prototyping + Preflight Verification Script</h2>
+<p>On a pay-as-you-go budget, never start prompt iteration at 1080p/2K. Use a two-tier ComfyUI cadence:</p>
+<ul><li><strong>Drafting pass</strong>: Set <code>model = seedance2.5-480s</code> (<code>duration = 5</code>) to verify camera blocking, character pose, and framing at minimum cost.</li><li><strong>Hero pass</strong>: Once the framing and seed prompt lock in, switch the exact same node dropdown to <code>seedance2.5-720s</code>, <code>wan3.0-video</code>, <code>minimax-h3-8s</code>, or <code>kling-4.0</code>—and if your laptop sleeps mid-render, copy the printed <code>task_id</code> into <code>WanYouVideoQuery</code> to retrieve the finished MP4 with zero re-billing.</li></ul>
+<p>Run this lightweight Python preflight script (<code>check_zero_gpu_setup.py</code>) on your MacBook or Windows laptop to verify that <code>Pillow</code>, <code>PyAV</code> (<code>av</code>), live keyless catalog access, and your <code>lxmone_api_key.txt</code> file are all ready before starting ComfyUI:</p>
+<pre><code class="language-python">#!/usr/bin/env python3
+&quot;&quot;&quot;Preflight check for running ComfyUI-WanYou-API v0.1.4 on a zero-GPU laptop.&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import importlib
+import sys
+from pathlib import Path
+
+import requests
+
+CATALOG_URL = &quot;https://lxmone.xyz/api/v1/docs/model-catalog&quot;
+
+
+def check_decoder_chain() -&gt; str:
+    for mod in (&quot;av&quot;, &quot;cv2&quot;, &quot;imageio.v3&quot;):
+        try:
+            importlib.import_module(mod)
+            return mod
+        except ImportError:
+            continue
+    return &quot;NONE (install PyAV: pip install av)&quot;
+
+
+def main() -&gt; None:
+    print(f&quot;Python runtime     : {sys.version.split()[0]}&quot;)
+    print(f&quot;Video decoder ready: {check_decoder_chain()} (pure Python, zero subprocess)&quot;)
+
+    # 1. Zero-auth live model catalog check (same endpoint used by WanYouModelCatalog)
+    resp = requests.get(CATALOG_URL, timeout=15, headers={&quot;Accept&quot;: &quot;application/json&quot;})
+    resp.raise_for_status()
+    payload = resp.json()
+    data = payload.get(&quot;data&quot;) if isinstance(payload.get(&quot;data&quot;), dict) else payload
+    models = [m for m in (data.get(&quot;models&quot;) or []) if m.get(&quot;available&quot;) is True]
+    video_models = [m[&quot;name&quot;] for m in models if m.get(&quot;purpose&quot;) == &quot;video&quot;]
+    image_models = [m[&quot;name&quot;] for m in models if m.get(&quot;purpose&quot;) == &quot;image&quot;]
+    print(f&quot;Live catalog sync  : OK ({len(video_models)} video models, {len(image_models)} image models)&quot;)
+    print(f&quot;Featured video IDs : {&#x27;, &#x27;.join(video_models[:6])}&quot;)
+
+    # 2. Check optional local key file location
+    key_candidates = [
+        Path(&quot;ComfyUI/user/lxmone_api_key.txt&quot;),
+        Path(&quot;user/lxmone_api_key.txt&quot;),
+    ]
+    found = [p for p in key_candidates if p.is_file() and p.read_text(encoding=&quot;utf-8&quot;).strip()]
+    if found:
+        print(f&quot;API key file       : Found at {found[0]} (ready for secret-free .json workflows)&quot;)
+    else:
+        print(&quot;API key file       : Not found yet. Create a key at https://lxmone.xyz/register&quot;)
+        print(&quot;                     and save it on one line in ComfyUI/user/lxmone_api_key.txt&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+<hr />
+<h2 id="5-open-source-resources-browser-alternative">5. Open-Source Resources &amp; Browser Alternative</h2>
+<ul><li><strong>ComfyUI Official Registry (<code>v0.1.4</code>, Active)</strong>: <code>comfy node install comfyui-wanyou-api</code> · <a href="https://github.com/wyun100/ComfyUI-WanYou-API" rel="noopener noreferrer" target="_blank">GitHub Source (MIT)</a> · <a href="https://github.com/wyun100/ComfyUI-WanYou-API/releases/download/v0.1.4/ComfyUI-WanYou-4-Studio-Workflows.zip" rel="noopener noreferrer" target="_blank">Pure-English 4-Workflow ZIP (<code>v0.1.4</code>)</a></li><li><strong>Prefer Generating Videos from Claude Code, Cursor, or Cline?</strong>: Run <code>npx -y lxmone-mcp-server</code> (<a href="https://github.com/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">GitHub Source</a>)</li><li><strong>API Docs &amp; Pay-as-You-Go Key</strong>: Read the English/Chinese API specs at <a href="https://lxmone.xyz/docs/" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/docs/</a> or create an account at <a href="https://lxmone.xyz/register" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/register</a> (Alipay from 10 CNY or on-chain USDT/USDC from $2, zero monthly subscription).</li><li><strong>Zero-Install Browser Canvas</strong>: If you do not even want Python or ComfyUI installed locally, you can arrange multi-shot AI video storyboards directly in your browser at <a href="https://wyyl.pro/" rel="noopener noreferrer" target="_blank">wyyl.pro</a>.</li></ul>
+      <section class="post-cta-box">
+        <h3>Run These Workflows Yourself (Zero Local VRAM)</h3>
+        <p>Pay-as-you-go unified multimodal gateway supporting Alipay (CNY) and on-chain USDT / USDC (USD) with zero monthly subscription. All MCP &amp; ComfyUI nodes are MIT open-source.</p>
+        <div class="cta-actions">
+          <a class="cta-btn primary" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Create Account &amp; Get API Key</a>
+          <a class="cta-btn" href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">Read English API Docs</a>
+          <a class="cta-btn" href="https://github.com/wyun100/ComfyUI-WanYou-API/releases/download/v0.1.4/ComfyUI-WanYou-4-Studio-Workflows.zip" target="_blank" rel="noopener noreferrer">Download 4 Pure-English ComfyUI Workflows (ZIP)</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap">MIT Licensed open-source developer cookbook maintained by <a href="https://github.com/wyun100" target="_blank" rel="noopener noreferrer">wyun100</a>. Gateway docs: <a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">lxmone.xyz</a> · Visual infinite canvas: <a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">wyyl.pro</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS Feed</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>

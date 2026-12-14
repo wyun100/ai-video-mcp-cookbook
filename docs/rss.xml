@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>How to Run Seedance 2.5, Wan 3.0 &amp; Kling 4.0 Inside ComfyUI on a Zero-GPU Laptop (MacBook &amp; 8GB Windows Guide)</title>
+      <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/run-seedance-wan-kling-in-comfyui-on-an-8gb-laptop/</link>
+      <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/run-seedance-wan-kling-in-comfyui-on-an-8gb-laptop/</guid>
+      <pubDate>Mon, 14 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Run Seedance 2.5, Wan 3.0, MiniMax H3 &amp; Kling 4.0 inside ComfyUI --cpu mode on a MacBook or 8GB laptop with 0 MB VRAM and zero 35GB weight downloads.</description>
+    </item>
+    <item>
       <title>Designing Resilient Async AI Video API Clients: Handling 429/409, Protocol A/B Routing, and Zero Double-Billing</title>
       <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/designing-resilient-async-ai-video-api-polling-without-double-billing/</link>
       <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/designing-resilient-async-ai-video-api-polling-without-double-billing/</guid>
