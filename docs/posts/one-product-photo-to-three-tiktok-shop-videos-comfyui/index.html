@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Turn 1 Product Photo Into 3 Vertical TikTok Shop &amp; Reels Ad Videos in Parallel with ComfyUI (16-Node Open-Source Workflow) | AI Video &amp; Multimodal MCP Engineering Cookbook</title>
+  <meta name="description" content="16-node ComfyUI workflow (in ComfyUI-Manager): 1 product photo -&gt; 3 parallel 9:16 ad videos with GPT-Image-2, Seedance 2.5/2.0, Wan 3.0 &amp; MiniMax H3." />
+  <link rel="canonical" href="https://wyun100.github.io/ai-video-mcp-cookbook/posts/one-product-photo-to-three-tiktok-shop-videos-comfyui/" />
+  <link rel="alternate" type="application/rss+xml" title="AI Video &amp; Multimodal MCP Engineering Cookbook" href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Turn 1 Product Photo Into 3 Vertical TikTok Shop &amp; Reels Ad Videos in Parallel with ComfyUI (16-Node Open-Source Workflow)" />
+  <meta property="og:description" content="16-node ComfyUI workflow (in ComfyUI-Manager): 1 product photo -&gt; 3 parallel 9:16 ad videos with GPT-Image-2, Seedance 2.5/2.0, Wan 3.0 &amp; MiniMax H3." />
+  <meta property="og:url" content="https://wyun100.github.io/ai-video-mcp-cookbook/posts/one-product-photo-to-three-tiktok-shop-videos-comfyui/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-15/cover_devto_1000x420_en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Turn 1 Product Photo Into 3 Vertical TikTok Shop &amp; Reels Ad Videos in Parallel with ComfyUI (16-Node Open-Source Workflow)" />
+  <meta name="twitter:description" content="16-node ComfyUI workflow (in ComfyUI-Manager): 1 product photo -&gt; 3 parallel 9:16 ad videos with GPT-Image-2, Seedance 2.5/2.0, Wan 3.0 &amp; MiniMax H3." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-15/cover_devto_1000x420_en.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Turn 1 Product Photo Into 3 Vertical TikTok Shop & Reels Ad Videos in Parallel with ComfyUI (16-Node Open-Source Workflow)", "description": "16-node ComfyUI workflow (in ComfyUI-Manager): 1 product photo -> 3 parallel 9:16 ad videos with GPT-Image-2, Seedance 2.5/2.0, Wan 3.0 & MiniMax H3.", "image": ["https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-15/cover_devto_1000x420_en.png"], "datePublished": "2026-12-15T08:00:00Z", "dateModified": "2026-12-15T08:00:00Z", "author": {"@type": "Person", "name": "wyun100", "url": "https://github.com/wyun100"}, "publisher": {"@type": "Organization", "name": "lxmone.xyz", "url": "https://lxmone.xyz/"}, "mainEntityOfPage": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/one-product-photo-to-three-tiktok-shop-videos-comfyui/"}</script>
+  <style>:root {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #182242;
+  --text: #e7ecf7;
+  --muted: #9aa7c7;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --border: #243055;
+  --code-bg: #090e1a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+header.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+.brand { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -0.01em; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #fff; }
+.nav-links a.nav-cta {
+  background: var(--accent);
+  color: #0b1020;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 7px;
+}
+.nav-links a.nav-cta:hover { color: #0b1020; opacity: 0.92; text-decoration: none; }
+.post-cta-box {
+  margin-top: 34px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+}
+.post-cta-box h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; }
+.post-cta-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #fff;
+}
+.cta-btn.primary { background: var(--accent); color: #0b1020; border-color: transparent; }
+.cta-btn:hover { opacity: 0.92; text-decoration: none; }
+main { padding: 36px 0 64px; }
+.hero {
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  margin-bottom: 30px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.15s ease;
+}
+.post-card:hover { border-color: var(--accent); }
+.post-card img.card-cover { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+.post-card-body { padding: 20px 24px; }
+.post-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+.post-card h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; }
+.post-card p { margin: 0 0 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+article.post-article h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 14px; }
+article.post-article h2 { font-size: 1.45rem; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+article.post-article h3 { font-size: 1.15rem; margin: 24px 0 8px; color: #fff; }
+.article-cover { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 16px 0 26px; display: block; }
+figure.post-figure { margin: 24px 0; text-align: center; }
+figure.post-figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+figure.post-figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent-2);
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: #fff; font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 42px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}</style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">API Docs</a><a class="nav-cta" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Get API Key</a><a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">AI Canvas</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
+  <main class="wrap">
+    <article class="post-article">
+      <div class="post-meta">2026-12-15 · 10 min read · 2293 words</div>
+      <h1>Turn 1 Product Photo Into 3 Vertical TikTok Shop &amp; Reels Ad Videos in Parallel with ComfyUI (16-Node Open-Source Workflow)</h1>
+      <div class="tags"><span class="tag">#comfyui</span><span class="tag">#ai</span><span class="tag">#marketing</span><span class="tag">#opensource</span></div>
+      <figure class="post-figure"><img class="article-cover" src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-15/cover_devto_1000x420_en.png" alt="Turn 1 Product Photo Into 3 Vertical TikTok Shop &amp; Reels Ad Videos in Parallel with ComfyUI (16-Node Open-Source Workflow)" /><figcaption>Turn 1 Product Photo Into 3 Vertical TikTok Shop &amp; Reels Ad Videos in Parallel with ComfyUI (16-Node Open-Source Workflow)</figcaption></figure>
+      <p>Feed a raw white-background product photo straight into a single image-to-video model and ask for a TikTok Shop commercial, and you run into three predictable production failures within the first five renders:</p>
+<ol><li><strong>SKU geometry and colorway drift</strong>: Asking a video diffusion model to simultaneously invent human hands, reconstruct a sunlit kitchen, and preserve an exact bottle silhouette causes warped droppers, melted proportions, and shifting specular colors by frame 24.</li><li><strong>The &quot;floating cutout&quot; lighting wall</strong>: Dropping an unlit white-background PNG into a lifestyle video prompt leaves harsh synthetic edges because the video model never computed bounced environmental reflections or contact shadows on the product first.</li><li><strong>The single-model specialization ceiling</strong>: The model that locks a fashion model&#x27;s face and hand grip during a 3-second scroll-stopping hook is rarely the same model that delivers rock-solid macro orbital glass physics or native synchronized ambient foley audio.</li></ol>
+<p>Performance creative teams solve this by <strong>splitting commercial production into two decoupled stages</strong>: lock the SKU geometry and lighting in <strong>three <code>1024x1536</code> portrait keyframes</strong> using multipart image-editing models (<code>gpt-image-2</code> and <code>seedream-5.0-pro</code>), then fan those three verified plates out in parallel across <strong>three specialized video models</strong> (<code>seedance2.5-720s</code> / <code>seedance-2.0-fast</code>, <code>wan3.0-video</code>, and <code>minimax-h3-8s</code>).</p>
+<p>With <a href="https://github.com/wyun100/ComfyUI-WanYou-API" rel="noopener noreferrer" target="_blank"><strong>ComfyUI-WanYou-API</strong></a> (<code>v0.1.5</code>) now <strong>officially merged into ComfyUI-Manager</strong> (as well as active on the Official ComfyUI Registry), you can install the node pack in one click inside ComfyUI&#x27;s GUI, drag in the open-source 16-node workflow <code>ecommerce_one_to_three_video_pipeline.json</code>, and render all three 9:16 commercial tracks from one product photo and one model photo—using <strong>0 MB of local CUDA VRAM</strong>.</p>
+<hr />
+<h2 id="1-anatomy-of-the-16-node-1-to-3-parallel-comfyui-workflow">1. Anatomy of the 16-Node 1-to-3 Parallel ComfyUI Workflow</h2>
+<p>Instead of forcing one prompt to do three different jobs, <code>examples_en/ecommerce_one_to_three_video_pipeline.json</code> splits the canvas into <strong>4 functional groups across 16 nodes</strong> with zero third-party custom node dependencies (only core ComfyUI nodes + <code>ComfyUI-WanYou-API</code>):</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-15/body_01_workflow_en.png" alt="16-Node Parallel 9:16 Commercial Video Factory: 3 Specialized Model Tracks" /><figcaption>16-Node Parallel 9:16 Commercial Video Factory: 3 Specialized Model Tracks</figcaption></figure>
+<h3 id="group-1-white-bg-product-model-inputs">Group 1 — White-Bg Product &amp; Model Inputs (Nodes 1–3)</h3>
+<ul><li><strong>Node 2 (<code>LoadImage</code>)</strong>: Loads your clean <code>product_white_bg.png</code> SKU photo.</li><li><strong>Node 3 (<code>LoadImage</code>)</strong>: Loads <code>model_reference.png</code> (a real brand talent photo or approved studio model portrait).</li></ul>
+<h3 id="group-2-parallel-3-camera-commercial-keyframes">Group 2 — Parallel 3-Camera Commercial Keyframes (Nodes 4–6)</h3>
+<p>Before touching a single video second, three <code>WanYouImageGenerate</code> nodes synthesize exact <code>1024x1536</code> (<code>9:16</code>-ready) plates via <code>POST /v1/images/edits</code> (<code>multipart/form-data</code>):</p>
+<ul><li><strong>Node 4 (<code>Cam A Keyframe - Model Handheld Hook</code>, <code>gpt-image-2</code>)</strong>: Fuses <code>image_1</code> (product) + <code>image_2</code> (model) into a bright studio medium close-up with the model holding the exact SKU toward the camera.</li><li><strong>Node 5 (<code>Cam B Keyframe - Macro Texture Hero</code>, <code>seedream-5.0-pro</code>)</strong>: Takes <code>image_1</code> (product only) and places it onto a dark rippled stone plinth with studio rim highlights and water droplets—eliminating any white-background cutout look.</li><li><strong>Node 6 (<code>Cam C Keyframe - Sunlit Lifestyle Scene</code>, <code>gpt-image-2</code>)</strong>: Fuses <code>image_1</code> (product) + <code>image_2</code> (model) beside a sunlit French cafe window with warm afternoon bokeh and natural shadows baked directly onto the product.</li></ul>
+<h3 id="group-3-parallel-3-track-9-16-video-fan-out">Group 3 — Parallel 3-Track 9:16 Video Fan-Out (Nodes 7–9)</h3>
+<p>Each <code>WanYouVideoGenerate</code> node receives its locked <code>1024x1536</code> plate as <code>reference_image</code> and dispatches to the engine tuned for that shot role:</p>
+<ul><li><strong>Node 7 (<code>Video A</code>, <code>seedance2.5-720s</code> or <code>seedance-2.0-fast</code>)</strong>: Renders the <strong>3-second opening hook</strong> (<code>9:16</code>, <code>720p</code>, <code>8s</code>). Seedance&#x27;s native <code>@image1</code> reference mechanism keeps both the model&#x27;s facial identity and the handheld SKU silhouette tight while the talent lifts and tilts the product.</li><li><strong>Node 8 (<code>Video B</code>, <code>wan3.0-video</code>)</strong>: Renders the <strong>macro orbital push-in</strong> (<code>9:16</code>, <code>720p</code>, <code>8s</code>). Alibaba Wan 3.0 excels at smooth mechanical camera arcs, specular light glides, and droplet highlights without bending hard glass or metal edges.</li><li><strong>Node 9 (<code>Video C</code>, <code>minimax-h3-8s</code>)</strong>: Renders the <strong>sunlit lifestyle shot with native synchronized audio</strong> (<code>9:16</code>, <code>720p</code>, <code>8s</code>, <code>generate_audio: true</code>), outputting authentic afternoon ambient foley alongside gentle hair and foliage motion.</li></ul>
+<h3 id="group-4-keyframe-archive-3-track-preview-wall">Group 4 — Keyframe Archive &amp; 3-Track Preview Wall (Nodes 10–16)</h3>
+<ul><li><strong>Nodes 10–12 (<code>SaveImage</code>)</strong>: Archive the three verified keyframes (<code>wanyou_ecom/01_hook_kf</code>, <code>02_macro_kf</code>, <code>03_scene_kf</code>) so you can reuse them as static TikTok/Meta carousel ads or thumbnail covers.</li><li><strong>Nodes 13–15 (<code>PreviewImage</code>)</strong>: Display evenly sampled frames decoded via pure-Python <code>PyAV</code> from each downloaded MP4 (<code>ComfyUI/output/wanyou_videos/</code>).</li><li><strong>Node 16 (<code>WanYouModelCatalog</code>)</strong>: Queries <code>GET https://lxmone.xyz/api/v1/docs/model-catalog</code> (zero auth, 60-second cache) so your model list stays synced whenever new models launch or older tiers retire.</li></ul>
+<hr />
+<h2 id="2-wire-protocol-matrix-real-api-traps-to-avoid">2. Wire-Protocol Matrix &amp; Real API Traps to Avoid</h2>
+<p>Most custom e-commerce automation scripts fail not on prompt quality, but on subtle wire-protocol mismatches across image editing and video engines. Here is the exact live contract verified against <a href="https://lxmone.xyz/docs/" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/docs/</a>:</p>
+<div class="table-wrap"><table><thead><tr><th>Stage &amp; Role</th><th>Live Model ID</th><th>Endpoint &amp; Wire Format</th><th>Reference Payload Field</th><th>Common Integration Trap</th></tr></thead><tbody><tr><td><strong>Cam A &amp; C Keyframes</strong></td><td><code>gpt-image-2</code> / <code>gpt-image-2.6</code></td><td><code>POST /v1/images/edits</code> (<code>multipart/form-data</code>)</td><td><code>image[]</code> (up to 3 binary PNG/JPEG parts)</td><td>Sending JSON image URLs to <code>/v1/images/generations</code> silently ignores source photos</td></tr><tr><td><strong>Cam B Macro Plate</strong></td><td><code>seedream-5.0-pro</code></td><td><code>POST /v1/images/edits</code> (<code>multipart/form-data</code>)</td><td><code>image[]</code> (supports multi-ref studio edits)</td><td>Passing local filesystem paths inside JSON fails server-side; upload bytes via multipart</td></tr><tr><td><strong>Track A Hero Hook</strong></td><td><code>seedance2.5-720s</code> / <code>480s</code></td><td><code>POST /v1/videos</code> (<code>JSON</code>)</td><td><code>assets: [{&quot;category&quot;:&quot;image&quot;,&quot;data_base64&quot;:&quot;...&quot;}]</code> + <code>size: &quot;9:16&quot;</code></td><td>Omitting <code>@image1</code> in prompt or leaving <code>data:image/jpeg;base64,</code> prefix causes HTTP 400</td></tr><tr><td><strong>Track A Fast Drafts</strong></td><td><code>seedance-2.0-fast</code> / <code>seedance-2.0</code></td><td><code>POST /v1/videos</code> (<code>JSON</code>)</td><td><code>reference_images</code> (up to 9 refs), <code>duration: 4..15</code></td><td>Exceeding <code>15s</code> max duration on <code>seedance-2.0*</code> triggers validation errors</td></tr><tr><td><strong>Track B Macro Orbit</strong></td><td><code>wan3.0-video</code></td><td><code>POST /v1/videos</code> (<code>JSON</code>)</td><td><code>reference_images: [&quot;data:image/jpeg;base64,...&quot;]</code>, <code>duration</code>, <code>aspect_ratio</code></td><td>Confusing <code>size</code> (<code>9:16</code>) with <code>aspect_ratio</code> drops vertical framing</td></tr><tr><td><strong>Track C Lifestyle + SFX</strong></td><td><code>minimax-h3-8s</code> / <code>15s</code></td><td><code>POST /v1/videos</code> (<code>JSON</code>)</td><td><code>reference_images</code> (or <code>first_frame</code> + <code>last_frame</code>), <code>seconds</code>, <code>generate_audio: true</code></td><td>Sending <code>duration</code> instead of <code>seconds</code> on H3 tier models causes parameter rejection</td></tr></tbody></table></div>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-15/body_02_benchmark_en.png" alt="Single-Model Image-to-Video vs. 3-Model Split Ad Pipeline" /><figcaption>Single-Model Image-to-Video vs. 3-Model Split Ad Pipeline</figcaption></figure>
+<h3 id="three-production-gotchas-caught-in-testing">Three Production Gotchas Caught in Testing</h3>
+<ol><li><strong>Never send reference edits to <code>/v1/images/generations</code></strong>: Text-to-image uses JSON <code>POST /v1/images/generations</code>, whereas SKU-preserving edits and model+product fusion must hit <code>POST /v1/images/edits</code> using <code>multipart/form-data</code> with field <code>image[]</code> (and singular <code>image</code> only when calling <code>gpt-image-2a</code> with a single source file).</li><li><strong>Always strip data-URI headers for Seedance 2.5 <code>assets</code></strong>: Models in the native-assets group (<code>seedance2.5-480s</code>, <code>seedance2.5-720s</code>, <code>seedance2.5-720c</code>) expect raw base64 inside <code>assets[].data_base64</code> with <code>@image1</code> explicitly referenced in <code>prompt</code>. Passing a <code>data:image/jpeg;base64,</code> prefix causes upstream rejection.</li><li><strong>Never auto-retry <code>POST /v1/videos</code> on client read timeouts</strong>: A slow gateway response can still queue a GPU render on the server. Write <code>{job_key, task_id, model}</code> to a local JSONL journal immediately after <code>POST</code> succeeds, and resume polling on <code>GET /v1/videos/{task_id}</code> (falling back to Bearer <code>GET /v1/videos/{task_id}/content</code> if a signed CDN link expires).</li></ol>
+<hr />
+<h2 id="3-two-tier-ad-testing-cadence-1-click-comfyui-manager-setup">3. Two-Tier Ad Testing Cadence &amp; 1-Click ComfyUI-Manager Setup</h2>
+<p>Paid media buyers rarely ship the first prompt—they test hooks before scaling resolution. A two-tier cadence cuts wasted render spend dramatically:</p>
+<ul><li><strong>Tier 1 (Creative Blocking Pass)</strong>: Lock all 3 keyframes first (cheaper to re-roll an image than an 8-second video!). Then run Track A on <code>seedance-2.0-fast</code> or <code>seedance2.5-480s</code> (<code>duration = 5</code>) to verify hand motion, product tilt, and pacing in under a minute.</li><li><strong>Tier 2 (Paid Ad Winner Pass)</strong>: Once the framing passes creative review, switch Track A to <code>seedance2.5-720s</code> (or <code>seedance-2.0</code> up to 1080p), keep Track B on <code>wan3.0-video</code>, and render Track C on <code>minimax-h3-8s</code> with synced ambient sound.</li></ul>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-15/body_03_detail_en.png" alt="Two-Tier Ad Testing Cost Blueprint &amp; 1-Click ComfyUI-Manager Setup" /><figcaption>Two-Tier Ad Testing Cost Blueprint &amp; 1-Click ComfyUI-Manager Setup</figcaption></figure>
+<h3 id="installing-in-under-2-minutes">Installing in Under 2 Minutes (Official ComfyUI-Manager)</h3>
+<p>Because <code>ComfyUI-WanYou-API</code> (<code>v0.1.5</code>) is now officially merged into <strong>ComfyUI-Manager</strong>, you no longer need manual <code>git clone</code> steps:</p>
+<ol><li>Open <strong>ComfyUI</strong> -&gt; click <strong>Manager</strong> -&gt; <strong>Custom Nodes Manager</strong> -&gt; search <strong><code>WanYou</code></strong> -&gt; click <strong>Install</strong> and restart ComfyUI. <em>(Or via CLI: <code>comfy node install comfyui-wanyou-api</code>.)</em></li><li>Create a pay-as-you-go account and API key (<code>sk-...</code>) at <a href="https://lxmone.xyz/register" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/register</a> — zero monthly subscription; supports Alipay starting from 10 CNY or on-chain USDT/USDC (BSC, Base, Arbitrum, Polygon) starting from $2. Full live pricing and protocol specs are published at <a href="https://lxmone.xyz/docs/" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/docs/</a>.</li><li>Save your key on a single line in <code>ComfyUI/user/lxmone_api_key.txt</code> so exported <code>.json</code> workflows remain 100% secret-free.</li><li>Download <a href="https://github.com/wyun100/ComfyUI-WanYou-API/releases/download/v0.1.4/ComfyUI-WanYou-4-Studio-Workflows.zip" rel="noopener noreferrer" target="_blank"><strong>ComfyUI-WanYou-4-Studio-Workflows.zip</strong></a> and drag <code>ecommerce_one_to_three_video_pipeline.json</code> onto the ComfyUI canvas.</li></ol>
+<hr />
+<h2 id="4-headless-parallel-python-batch-runner">4. Headless Parallel Python Batch Runner (CI / Agency Automation)</h2>
+<p>If you process 20+ SKUs a week and want headless batch execution outside the ComfyUI GUI, save this self-contained Python 3 script (<code>run_1_to_3_ecom_batch.py</code>). It executes the exact same two-stage 1-to-3 pipeline in parallel with crash-safe <code>.ecom_video_tasks.jsonl</code> journaling, <code>429 Retry-After</code> handling, and <code>/content</code> download fallback:</p>
+<pre><code class="language-python">#!/usr/bin/env python3
+&quot;&quot;&quot;1 white-bg product photo + 1 model photo -&gt; 3 parallel 9:16 TikTok/Reels videos.&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import os
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+from typing import Any, Dict, List, Tuple
+
+import requests
+
+BASE_URL = &quot;https://lxmone.xyz/v1&quot;
+JOURNAL_PATH = Path(&quot;.ecom_video_tasks.jsonl&quot;)
+
+
+def load_journal() -&gt; Dict[str, Dict[str, Any]]:
+    records: Dict[str, Dict[str, Any]] = {}
+    if not JOURNAL_PATH.is_file():
+        return records
+    for line in JOURNAL_PATH.read_text(encoding=&quot;utf-8&quot;).splitlines():
+        if line.strip():
+            item = json.loads(line)
+            records[item[&quot;job_key&quot;]] = item
+    return records
+
+
+def save_journal(job_key: str, task_id: str, model: str) -&gt; None:
+    with JOURNAL_PATH.open(&quot;a&quot;, encoding=&quot;utf-8&quot;) as fh:
+        fh.write(json.dumps({&quot;job_key&quot;: job_key, &quot;task_id&quot;: task_id, &quot;model&quot;: model}) + &quot;\n&quot;)
+
+
+def multipart_edit_keyframe(
+    api_key: str,
+    model: str,
+    prompt: str,
+    source_files: List[Path],
+    out_path: Path,
+) -&gt; Path:
+    &quot;&quot;&quot;Stage 1: Lock SKU geometry via multipart POST /v1/images/edits at 1024x1536.&quot;&quot;&quot;
+    files = []
+    handles = []
+    try:
+        for idx, p in enumerate(source_files[:3]):
+            fh = p.open(&quot;rb&quot;)
+            handles.append(fh)
+            files.append((&quot;image[]&quot;, (f&quot;src_{idx + 1}{p.suffix or &#x27;.png&#x27;}&quot;, fh, &quot;image/png&quot;)))
+        resp = requests.post(
+            f&quot;{BASE_URL}/images/edits&quot;,
+            headers={&quot;Authorization&quot;: f&quot;Bearer {api_key}&quot;},
+            data={&quot;model&quot;: model, &quot;prompt&quot;: prompt, &quot;size&quot;: &quot;1024x1536&quot;, &quot;n&quot;: &quot;1&quot;},
+            files=files,
+            timeout=180,
+        )
+        resp.raise_for_status()
+    finally:
+        for fh in handles:
+            fh.close()
+
+    item = resp.json()[&quot;data&quot;][0]
+    if item.get(&quot;b64_json&quot;):
+        out_path.write_bytes(base64.b64decode(item[&quot;b64_json&quot;]))
+    else:
+        dl = requests.get(item[&quot;url&quot;], timeout=120)
+        dl.raise_for_status()
+        out_path.write_bytes(dl.content)
+    return out_path
+
+
+def submit_or_resume_video(
+    api_key: str,
+    job_key: str,
+    payload: Dict[str, Any],
+    out_mp4: Path,
+    journal: Dict[str, Dict[str, Any]],
+) -&gt; Tuple[str, Path]:
+    &quot;&quot;&quot;Stage 2: Non-retried POST /v1/videos + crash-safe GET polling + /content fallback.&quot;&quot;&quot;
+    headers = {&quot;Authorization&quot;: f&quot;Bearer {api_key}&quot;, &quot;Content-Type&quot;: &quot;application/json&quot;}
+    if job_key in journal:
+        task_id = journal[job_key][&quot;task_id&quot;]
+    else:
+        created = requests.post(f&quot;{BASE_URL}/videos&quot;, headers=headers, json=payload, timeout=120)
+        created.raise_for_status()
+        body = created.json()
+        task_id = body.get(&quot;id&quot;) or body.get(&quot;task_id&quot;) or body[&quot;data&quot;][&quot;id&quot;]
+        save_journal(job_key, task_id, payload[&quot;model&quot;])
+
+    deadline = time.time() + 1200
+    while time.time() &lt; deadline:
+        poll = requests.get(
+            f&quot;{BASE_URL}/videos/{task_id}&quot;,
+            headers={&quot;Authorization&quot;: f&quot;Bearer {api_key}&quot;},
+            timeout=60,
+        )
+        if poll.status_code == 429:
+            time.sleep(max(5, int(poll.headers.get(&quot;Retry-After&quot;, &quot;15&quot;))))
+            continue
+        if poll.status_code == 409:
+            time.sleep(10)
+            continue
+        poll.raise_for_status()
+        data = poll.json()
+        status = str(data.get(&quot;status&quot;, &quot;&quot;)).lower()
+
+        if status in (&quot;completed&quot;, &quot;succeeded&quot;):
+            direct = (data.get(&quot;metadata&quot;) or {}).get(&quot;direct_url&quot;) or data.get(&quot;video_url&quot;) or &quot;&quot;
+            if direct.startswith(&quot;https://&quot;) and not direct.endswith(&quot;/content&quot;):
+                r = requests.get(direct, timeout=300)
+                if r.ok and len(r.content) &gt; 1024:
+                    out_mp4.write_bytes(r.content)
+                    return task_id, out_mp4
+            r = requests.get(
+                f&quot;{BASE_URL}/videos/{task_id}/content&quot;,
+                headers={&quot;Authorization&quot;: f&quot;Bearer {api_key}&quot;},
+                timeout=300,
+            )
+            r.raise_for_status()
+            out_mp4.write_bytes(r.content)
+            return task_id, out_mp4
+
+        if status in (&quot;failed&quot;, &quot;unverified&quot;):
+            raise RuntimeError(f&quot;Track {job_key} ({task_id}) halted with status={status}: {data}&quot;)
+        time.sleep(10)
+
+    raise TimeoutError(f&quot;Timed out polling {task_id}; re-run script to resume without re-billing.&quot;)
+
+
+def main() -&gt; None:
+    parser = argparse.ArgumentParser(description=&quot;1 SKU photo -&gt; 3 parallel 9:16 commercial videos&quot;)
+    parser.add_argument(&quot;--product&quot;, type=Path, required=True, help=&quot;White-background SKU image&quot;)
+    parser.add_argument(&quot;--model-ref&quot;, type=Path, required=True, help=&quot;Model portrait reference image&quot;)
+    parser.add_argument(&quot;--outdir&quot;, type=Path, default=Path(&quot;./ecom_batch_out&quot;))
+    parser.add_argument(&quot;--draft&quot;, action=&quot;store_true&quot;, help=&quot;Use seedance-2.0-fast 5s for fast Hook blocking&quot;)
+    args = parser.parse_args()
+
+    api_key = os.environ.get(&quot;LXMONE_API_KEY&quot;, &quot;&quot;).strip()
+    if not api_key:
+        raise SystemExit(&quot;Set LXMONE_API_KEY first (get one at https://lxmone.xyz/register)&quot;)
+    args.outdir.mkdir(parents=True, exist_ok=True)
+    journal = load_journal()
+
+    # Stage 1: Generate 3 locked 1024x1536 keyframes in parallel
+    kf_specs = [
+        (&quot;01_hook_kf.png&quot;, &quot;gpt-image-2&quot;, [args.product, args.model_ref],
+         &quot;Preserve exact shape and colorway of image 1. Model from image 2 smiles holding product toward lens in a bright modern studio, crisp vertical 9:16 commercial hero frame.&quot;),
+        (&quot;02_macro_kf.png&quot;, &quot;seedream-5.0-pro&quot;, [args.product],
+         &quot;Reproduce every material detail of image 1 on dark rippled stone with crystal water droplets and golden rim studio lighting, vertical 9:16 luxury commercial photography.&quot;),
+        (&quot;03_lifestyle_kf.png&quot;, &quot;gpt-image-2&quot;, [args.product, args.model_ref],
+         &quot;Preserve product design from image 1 while model from image 2 uses the product beside a sunlit cafe window in warm afternoon light, authentic editorial lifestyle frame.&quot;),
+    ]
+    keyframes: Dict[str, Path] = {}
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        futs = {
+            pool.submit(multipart_edit_keyframe, api_key, m, pr, srcs, args.outdir / fname): fname
+            for fname, m, srcs, pr in kf_specs
+        }
+        for fut in as_completed(futs):
+            fname = futs[fut]
+            keyframes[fname] = fut.result()
+            print(f&quot;[OK] Keyframe ready: {keyframes[fname]}&quot;)
+
+    # Encode locked plates for Stage 2
+    b64_hook = base64.b64encode(keyframes[&quot;01_hook_kf.png&quot;].read_bytes()).decode(&quot;ascii&quot;)
+    uri_macro = &quot;data:image/png;base64,&quot; + base64.b64encode(keyframes[&quot;02_macro_kf.png&quot;].read_bytes()).decode(&quot;ascii&quot;)
+    uri_life = &quot;data:image/png;base64,&quot; + base64.b64encode(keyframes[&quot;03_lifestyle_kf.png&quot;].read_bytes()).decode(&quot;ascii&quot;)
+
+    hook_payload: Dict[str, Any] = (
+        {
+            &quot;model&quot;: &quot;seedance-2.0-fast&quot;,
+            &quot;prompt&quot;: &quot;The model gently lifts and tilts the product toward the camera with a warm smile, crisp studio lighting.&quot;,
+            &quot;duration&quot;: 5,
+            &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+            &quot;resolution&quot;: &quot;480p&quot;,
+            &quot;reference_images&quot;: [f&quot;data:image/png;base64,{b64_hook}&quot;],
+        }
+        if args.draft
+        else {
+            &quot;model&quot;: &quot;seedance2.5-720s&quot;,
+            &quot;prompt&quot;: &quot;Using @image1 as reference, preserve product appearance and model identity. Model gently lifts and tilts the product toward the lens with a natural smile.&quot;,
+            &quot;duration&quot;: 8,
+            &quot;size&quot;: &quot;9:16&quot;,
+            &quot;assets&quot;: [{&quot;category&quot;: &quot;image&quot;, &quot;data_base64&quot;: b64_hook}],
+        }
+    )
+
+    video_jobs = [
+        (&quot;track_a_hook&quot;, hook_payload, args.outdir / &quot;01_hook.mp4&quot;),
+        (
+            &quot;track_b_macro&quot;,
+            {
+                &quot;model&quot;: &quot;wan3.0-video&quot;,
+                &quot;prompt&quot;: &quot;Smooth macro orbital push-in around the reference product, specular highlights gliding cleanly across glass and droplets, zero geometry warping.&quot;,
+                &quot;duration&quot;: 8,
+                &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+                &quot;resolution&quot;: &quot;720p&quot;,
+                &quot;reference_images&quot;: [uri_macro],
+            },
+            args.outdir / &quot;02_macro.mp4&quot;,
+        ),
+        (
+            &quot;track_c_lifestyle&quot;,
+            {
+                &quot;model&quot;: &quot;minimax-h3-8s&quot;,
+                &quot;prompt&quot;: &quot;Model naturally uses the product beside the sunlit cafe window with gentle breeze and warm afternoon ambient cafe soundscape.&quot;,
+                &quot;seconds&quot;: 8,
+                &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+                &quot;resolution&quot;: &quot;720p&quot;,
+                &quot;generate_audio&quot;: True,
+                &quot;reference_images&quot;: [uri_life],
+            },
+            args.outdir / &quot;03_lifestyle.mp4&quot;,
+        ),
+    ]
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        futs = {
+            pool.submit(submit_or_resume_video, api_key, jk, pl, out, journal): jk
+            for jk, pl, out in video_jobs
+        }
+        for fut in as_completed(futs):
+            tid, mp4_path = fut.result()
+            print(f&quot;[OK] Rendered {futs[fut]} ({tid}) -&gt; {mp4_path}&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+<h3 id="prefer-agent-driven-or-visual-canvas-production">Prefer Agent-Driven or Visual Canvas Production?</h3>
+<ul><li><strong>Claude Code / Cursor / Codex</strong>: Run <code>npx -y lxmone-mcp-server</code> (<a href="https://github.com/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">GitHub</a>) or install the zero-dependency Agent Skill (<code>npx skills add wyun100/lxmone-mcp-server --skill lxmone-multimodal</code>) to trigger live model discovery, multipart keyframe edits, and video polling directly from chat.</li><li><strong>Browser Infinite Canvas</strong>: If your team wants collaborative storyboarding and batch media review without managing local ComfyUI installs, see <a href="https://wyyl.pro/" rel="noopener noreferrer" target="_blank">https://wyyl.pro/</a>.</li><li><strong>Get Started</strong>: Grab a pay-as-you-go API key at <a href="https://lxmone.xyz/register" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/register</a> and browse live model capabilities at <a href="https://lxmone.xyz/docs/" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/docs/</a>.</li></ul>
+      <section class="post-cta-box">
+        <h3>Run These Workflows Yourself (Zero Local VRAM)</h3>
+        <p>Pay-as-you-go unified multimodal gateway supporting Alipay (CNY) and on-chain USDT / USDC (USD) with zero monthly subscription. All MCP &amp; ComfyUI nodes are MIT open-source.</p>
+        <div class="cta-actions">
+          <a class="cta-btn primary" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Create Account &amp; Get API Key</a>
+          <a class="cta-btn" href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">Read English API Docs</a>
+          <a class="cta-btn" href="https://github.com/wyun100/ComfyUI-WanYou-API/releases/download/v0.1.4/ComfyUI-WanYou-4-Studio-Workflows.zip" target="_blank" rel="noopener noreferrer">Download 4 Pure-English ComfyUI Workflows (ZIP)</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap">MIT Licensed open-source developer cookbook maintained by <a href="https://github.com/wyun100" target="_blank" rel="noopener noreferrer">wyun100</a>. Gateway docs: <a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">lxmone.xyz</a> · Visual infinite canvas: <a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">wyyl.pro</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS Feed</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>
