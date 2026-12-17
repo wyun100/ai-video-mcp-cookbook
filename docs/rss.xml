@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>How to Build a Self-Updating Multi-Model AI Video Provider Layer in Python &amp; TypeScript (Lessons From 3 Merged Open-Source PRs)</title>
+      <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/self-updating-multi-model-ai-video-provider-python-typescript/</link>
+      <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/self-updating-multi-model-ai-video-provider-python-typescript/</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Zero-rot AI video adapter patterns: live /api/v1/docs/model-catalog sync, Seedance 2.5/2.0 + Wan 3.0 + MiniMax H3 routing, receipt resume, and SSRF-safe CDN downloads.</description>
+    </item>
+    <item>
       <title>Turn 1 Product Photo Into 3 Vertical TikTok Shop &amp; Reels Ad Videos in Parallel with ComfyUI (16-Node Open-Source Workflow)</title>
       <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/one-product-photo-to-three-tiktok-shop-videos-comfyui/</link>
       <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/one-product-photo-to-three-tiktok-shop-videos-comfyui/</guid>

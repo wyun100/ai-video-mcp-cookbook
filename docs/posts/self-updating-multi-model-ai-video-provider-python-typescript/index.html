@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Build a Self-Updating Multi-Model AI Video Provider Layer in Python &amp; TypeScript (Lessons From 3 Merged Open-Source PRs) | AI Video &amp; Multimodal MCP Engineering Cookbook</title>
+  <meta name="description" content="Zero-rot AI video adapter patterns: live /api/v1/docs/model-catalog sync, Seedance 2.5/2.0 + Wan 3.0 + MiniMax H3 routing, receipt resume, and SSRF-safe CDN downloads." />
+  <link rel="canonical" href="https://wyun100.github.io/ai-video-mcp-cookbook/posts/self-updating-multi-model-ai-video-provider-python-typescript/" />
+  <link rel="alternate" type="application/rss+xml" title="AI Video &amp; Multimodal MCP Engineering Cookbook" href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Build a Self-Updating Multi-Model AI Video Provider Layer in Python &amp; TypeScript (Lessons From 3 Merged Open-Source PRs)" />
+  <meta property="og:description" content="Zero-rot AI video adapter patterns: live /api/v1/docs/model-catalog sync, Seedance 2.5/2.0 + Wan 3.0 + MiniMax H3 routing, receipt resume, and SSRF-safe CDN downloads." />
+  <meta property="og:url" content="https://wyun100.github.io/ai-video-mcp-cookbook/posts/self-updating-multi-model-ai-video-provider-python-typescript/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-17/cover_devto_1000x420_en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Build a Self-Updating Multi-Model AI Video Provider Layer in Python &amp; TypeScript (Lessons From 3 Merged Open-Source PRs)" />
+  <meta name="twitter:description" content="Zero-rot AI video adapter patterns: live /api/v1/docs/model-catalog sync, Seedance 2.5/2.0 + Wan 3.0 + MiniMax H3 routing, receipt resume, and SSRF-safe CDN downloads." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-17/cover_devto_1000x420_en.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to Build a Self-Updating Multi-Model AI Video Provider Layer in Python & TypeScript (Lessons From 3 Merged Open-Source PRs)", "description": "Zero-rot AI video adapter patterns: live /api/v1/docs/model-catalog sync, Seedance 2.5/2.0 + Wan 3.0 + MiniMax H3 routing, receipt resume, and SSRF-safe CDN downloads.", "image": ["https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-17/cover_devto_1000x420_en.png"], "datePublished": "2026-12-17T08:00:00Z", "dateModified": "2026-12-17T08:00:00Z", "author": {"@type": "Person", "name": "wyun100", "url": "https://github.com/wyun100"}, "publisher": {"@type": "Organization", "name": "lxmone.xyz", "url": "https://lxmone.xyz/"}, "mainEntityOfPage": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/self-updating-multi-model-ai-video-provider-python-typescript/"}</script>
+  <style>:root {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #182242;
+  --text: #e7ecf7;
+  --muted: #9aa7c7;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --border: #243055;
+  --code-bg: #090e1a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+header.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+.brand { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -0.01em; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #fff; }
+.nav-links a.nav-cta {
+  background: var(--accent);
+  color: #0b1020;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 7px;
+}
+.nav-links a.nav-cta:hover { color: #0b1020; opacity: 0.92; text-decoration: none; }
+.post-cta-box {
+  margin-top: 34px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+}
+.post-cta-box h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; }
+.post-cta-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #fff;
+}
+.cta-btn.primary { background: var(--accent); color: #0b1020; border-color: transparent; }
+.cta-btn:hover { opacity: 0.92; text-decoration: none; }
+main { padding: 36px 0 64px; }
+.hero {
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  margin-bottom: 30px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.15s ease;
+}
+.post-card:hover { border-color: var(--accent); }
+.post-card img.card-cover { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+.post-card-body { padding: 20px 24px; }
+.post-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+.post-card h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; }
+.post-card p { margin: 0 0 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+article.post-article h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 14px; }
+article.post-article h2 { font-size: 1.45rem; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+article.post-article h3 { font-size: 1.15rem; margin: 24px 0 8px; color: #fff; }
+.article-cover { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 16px 0 26px; display: block; }
+figure.post-figure { margin: 24px 0; text-align: center; }
+figure.post-figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+figure.post-figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent-2);
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: #fff; font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 42px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}</style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">API Docs</a><a class="nav-cta" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Get API Key</a><a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">AI Canvas</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
+  <main class="wrap">
+    <article class="post-article">
+      <div class="post-meta">2026-12-17 · 8 min read · 1789 words</div>
+      <h1>How to Build a Self-Updating Multi-Model AI Video Provider Layer in Python &amp; TypeScript (Lessons From 3 Merged Open-Source PRs)</h1>
+      <div class="tags"><span class="tag">#ai</span><span class="tag">#opensource</span><span class="tag">#python</span><span class="tag">#typescript</span></div>
+      <figure class="post-figure"><img class="article-cover" src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-17/cover_devto_1000x420_en.png" alt="How to Build a Self-Updating Multi-Model AI Video Provider Layer in Python &amp; TypeScript (Lessons From 3 Merged Open-Source PRs)" /><figcaption>How to Build a Self-Updating Multi-Model AI Video Provider Layer in Python &amp; TypeScript (Lessons From 3 Merged Open-Source PRs)</figcaption></figure>
+      <p>If you have ever maintained an open-source AI video tool, you already know the most frustrating maintenance loop in generative media: <strong>your hardcoded model list rots every two weeks.</strong></p>
+<p>A new Seedance 2.5 tier drops, an older video checkpoint gets paused for upstream capacity maintenance, or a new high-concurrency route switches from <code>/v1/videos</code> to <code>/v1/videos/generations</code> with <code>duration_seconds</code> instead of <code>duration</code>. Suddenly, every user running your app hits <code>400 Bad Request</code> or <code>404 Model Not Found</code>, and maintainers are stuck cutting hotfix releases just to edit a JSON dropdown.</p>
+<p>Over the past week, while integrating an opt-in multi-model video and image provider layer across real open-source ecosystems — including merged PRs in <strong><a href="https://github.com/Comfy-Org/ComfyUI-Manager/pull/3680" rel="noopener noreferrer" target="_blank">Comfy-Org/ComfyUI-Manager#3680</a></strong>, <strong><a href="https://github.com/xuanyustudio/LocalMiniDrama/pull/102" rel="noopener noreferrer" target="_blank">xuanyustudio/LocalMiniDrama#102</a></strong> (Node.js + Vue short-drama studio), and <strong><a href="https://github.com/myccarl/ai-shortVideo-pipeline/pull/21" rel="noopener noreferrer" target="_blank">myccarl/ai-shortVideo-pipeline#21</a></strong> (Python FastAPI + L3 visual capability registry) — four concrete engineering patterns kept surfacing during code review.</p>
+<p>This guide documents the exact <strong>Python (<code>httpx</code>) and TypeScript (<code>fetch</code> + <code>FormData</code>) architecture</strong> that solved all four problems cleanly, without breaking existing defaults or shipping brittle hardcoded model arrays.</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-17/body_01_workflow_en.png" alt="4-Stage Multi-Model AI Video Provider Blueprint" /><figcaption>4-Stage Multi-Model AI Video Provider Blueprint</figcaption></figure>
+<hr />
+<h2 id="1-never-hardcode-expiring-model-dropdowns-sync-a-zero-auth-live-catalog">1. Never Hardcode Expiring Model Dropdowns — Sync a Zero-Auth Live Catalog</h2>
+<p>The first review question every conscientious maintainer asks when you add a multi-model gateway is: <em>&quot;What happens next month when a model is added or taken offline?&quot;</em></p>
+<p>Hardcoding an immutable array of model strings guarantees silent drift. Instead, expose a lightweight, <strong>zero-authentication catalog fetcher</strong> that queries a public availability endpoint and filters strictly to <code>available === true</code> and the target <code>purpose</code> (<code>video</code>, <code>image</code>, or <code>language</code>).</p>
+<p>On <code>lxmone.xyz</code>, the read-only endpoint <code>GET https://lxmone.xyz/api/v1/docs/model-catalog</code> requires no API key, so UI dropdowns, Studio canvases, and CLI commands like <code>list-models</code> can populate live options before a user even pastes their credentials.</p>
+<h3 id="python">Python (<code>httpx</code> async helper)</h3>
+<pre><code class="language-python">from typing import Any
+from urllib.parse import urlsplit
+import httpx
+
+def catalog_url_from_base(base_url: str = &quot;https://lxmone.xyz/v1&quot;) -&gt; str:
+    parts = urlsplit(base_url.strip().rstrip(&quot;/&quot;))
+    if parts.scheme.lower() != &quot;https&quot; or not parts.hostname or parts.username or parts.password:
+        raise ValueError(f&quot;Expected clean https:// base_url, got: {base_url}&quot;)
+    return f&quot;{parts.scheme}://{parts.netloc}/api/v1/docs/model-catalog&quot;
+
+async def fetch_live_models(
+    *,
+    purpose: str | None = None,
+    base_url: str = &quot;https://lxmone.xyz/v1&quot;,
+    timeout_sec: float = 15.0,
+) -&gt; list[dict[str, Any]]:
+    &quot;&quot;&quot;Return only currently available models; never send Authorization headers.&quot;&quot;&quot;
+    url = catalog_url_from_base(base_url)
+    target_purpose = purpose.strip().lower() if purpose else None
+
+    async with httpx.AsyncClient(timeout=timeout_sec) as client:
+        resp = await client.get(url)
+        resp.raise_for_status()
+        body = resp.json()
+
+    rows = body.get(&quot;data&quot;, {}).get(&quot;models&quot;) if isinstance(body.get(&quot;data&quot;), dict) else (body.get(&quot;models&quot;) or body.get(&quot;data&quot;) or [])
+    active: list[dict[str, Any]] = []
+    for row in rows:
+        if not isinstance(row, dict) or row.get(&quot;available&quot;) is not True:
+            continue
+        if target_purpose and str(row.get(&quot;purpose&quot;, &quot;&quot;)).strip().lower() != target_purpose:
+            continue
+        model_id = row.get(&quot;id&quot;) or row.get(&quot;model&quot;)
+        if isinstance(model_id, str) and model_id.strip():
+            active.append(row)
+    return active</code></pre>
+<h3 id="typescript">TypeScript (Node 22+ native <code>fetch</code> with strict origin check)</h3>
+<pre><code class="language-ts">const OFFICIAL_ORIGINS = new Set([&quot;https://lxmone.xyz&quot;, &quot;https://www.lxmone.xyz&quot;]);
+
+export interface LiveCatalogModel {
+  id: string;
+  purpose: &quot;video&quot; | &quot;image&quot; | &quot;language&quot;;
+  available: boolean;
+  name?: string;
+}
+
+export async function fetchLiveVideoModels(
+  baseUrl = &quot;https://lxmone.xyz/v1&quot;,
+  signal?: AbortSignal,
+): Promise&lt;LiveCatalogModel[]&gt; {
+  const parsed = new URL(baseUrl);
+  if (
+    !OFFICIAL_ORIGINS.has(parsed.origin) ||
+    parsed.pathname.replace(/\/+$/, &quot;&quot;) !== &quot;/v1&quot; ||
+    parsed.username ||
+    parsed.password
+  ) {
+    throw new Error(&quot;Base URL must be an official https://lxmone.xyz/v1 address.&quot;);
+  }
+
+  const res = await fetch(`${parsed.origin}/api/v1/docs/model-catalog`, {
+    method: &quot;GET&quot;,
+    redirect: &quot;error&quot;,
+    signal,
+  });
+  if (!res.ok) throw new Error(`Catalog fetch failed with HTTP ${res.status}`);
+
+  const payload = (await res.json()) as Record&lt;string, unknown&gt;;
+  const dataObj = payload.data as Record&lt;string, unknown&gt; | unknown[] | undefined;
+  const rows = Array.isArray(dataObj)
+    ? dataObj
+    : Array.isArray((dataObj as Record&lt;string, unknown&gt; | undefined)?.models)
+      ? ((dataObj as Record&lt;string, unknown&gt;).models as unknown[])
+      : Array.isArray(payload.models)
+        ? (payload.models as unknown[])
+        : [];
+
+  return rows.filter((item): item is LiveCatalogModel =&gt; {
+    if (!item || typeof item !== &quot;object&quot; || Array.isArray(item)) return false;
+    const row = item as Record&lt;string, unknown&gt;;
+    return (
+      row.available === true &amp;&amp;
+      String(row.purpose ?? &quot;&quot;).toLowerCase() === &quot;video&quot; &amp;&amp;
+      typeof row.id === &quot;string&quot; &amp;&amp;
+      row.id.trim().length &gt; 0
+    );
+  });
+}</code></pre>
+<p>Why this matters in practice: the moment a retired checkpoint flips to <code>&quot;available&quot;: false</code>, your UI stops showing it and your CLI refuses to submit dead jobs — with <strong>zero code changes or hotfix PRs</strong>.</p>
+<hr />
+<h2 id="2-normalize-incompatible-multimodal-video-image-schemas-in-one-pure-router">2. Normalize Incompatible Multimodal Video &amp; Image Schemas in One Pure Router</h2>
+<p>Even behind a unified API gateway, different model families enforce fundamentally different input contracts. Mixing up <code>duration</code> vs <code>seconds</code> vs <code>duration_seconds</code>, or forgetting to strip the <code>data:image/png;base64,</code> prefix for raw base64 <code>assets</code>, causes avoidable <code>422</code> failures.</p>
+<p>Isolate protocol translation into a <strong>pure, side-effect-free builder function</strong> so every variant can be unit-tested in milliseconds without network calls:</p>
+<div class="table-wrap"><table><thead><tr><th>Model Family</th><th>Live Example IDs</th><th>Endpoint</th><th>Key Payload Rules</th></tr></thead><tbody><tr><td><strong>Seedance 2.5 (Native Assets)</strong></td><td><code>seedance2.5-720s</code>, <code>seedance2.5-480s</code>, <code>seedance2.5-720c</code></td><td><code>POST /v1/videos</code></td><td>Requires <code>&gt;=1</code> visual ref in <code>assets: [{&quot;category&quot;: &quot;image&quot;, &quot;data_base64&quot;: raw_b64}]</code> (or <code>&quot;url&quot;</code>), uses <code>size</code> for aspect ratio (<code>&quot;9:16&quot;</code>), auto-ensure <code>@image1</code> in prompt, duration <code>4-15s</code>.</td></tr><tr><td><strong>Seedance 2.0 &amp; Wan 3.0</strong></td><td><code>seedance-2.0-fast</code>, <code>seedance-2.0</code>, <code>wan3.0-video</code></td><td><code>POST /v1/videos</code></td><td>Supports both T2V and I2V (<code>first_frame</code> / <code>last_frame</code> / <code>reference_images</code>), <code>duration</code>, <code>aspect_ratio</code>, <code>resolution</code>.</td></tr><tr><td><strong>MiniMax H3</strong></td><td><code>minimax-h3-8s</code>, <code>minimax-h3-15s</code>, <code>minimax-h3-30s</code></td><td><code>POST /v1/videos</code></td><td>Uses <code>seconds</code> (not <code>duration</code>), <code>aspect_ratio</code>, <code>resolution</code>, and `generate_audio: true</td><td>false` for synchronized foley/ambience.</td></tr><tr><td><strong>Protocol B (High-Concurrency)</strong></td><td><code>seedance-2-0-fast-hc</code>, <code>seedance-2-5-hc</code>, <code>minimax-h3-b</code></td><td><code>POST /v1/videos/generations</code></td><td>Uses <code>duration_seconds</code> while polling the same <code>GET /v1/videos/{task_id}</code> status path.</td></tr><tr><td><strong>Image Generation &amp; Editing</strong></td><td><code>gpt-image-2</code>, <code>seedream-5.0-pro</code>, <code>nano-banana-3</code></td><td><code>POST /v1/images/generations</code> &amp; <code>/v1/images/edits</code></td><td>JSON body when zero references; <strong>automatically switch to <code>multipart/form-data</code></strong> with <code>image[]</code> binary files whenever character or product references are attached.</td></tr></tbody></table></div>
+<h3 id="pure-protocol-builder">Pure Protocol Builder (Python)</h3>
+<pre><code class="language-python">import base64
+import re
+from typing import Any
+
+PROTOCOL_B_EXACT = {&quot;minimax-h3-b&quot;, &quot;minimax-h3-c&quot;}
+AT_IMAGE_RE = re.compile(r&quot;@image\d+\b&quot;, re.IGNORECASE)
+
+def build_video_request(
+    *,
+    base_url: str,
+    model_id: str,
+    prompt: str,
+    duration: int,
+    aspect_ratio: str = &quot;9:16&quot;,
+    resolution: str = &quot;720p&quot;,
+    generate_audio: bool = False,
+    image_paths: list[str] | None = None,
+) -&gt; tuple[str, dict[str, Any]]:
+    base = base_url.rstrip(&quot;/&quot;)
+    lower = model_id.strip().lower()
+    paths = image_paths or []
+
+    # 1. Seedance 2.5 native assets (raw base64 + @image1 binding)
+    if lower.startswith((&quot;seedance2.5&quot;, &quot;seedance-2.5&quot;)):
+        if not paths:
+            raise ValueError(f&quot;{model_id} requires at least one reference image&quot;)
+        assets = []
+        for p in paths:
+            with open(p, &quot;rb&quot;) as f:
+                assets.append({&quot;category&quot;: &quot;image&quot;, &quot;data_base64&quot;: base64.b64encode(f.read()).decode(&quot;ascii&quot;)})
+        final_prompt = prompt.strip()
+        if not AT_IMAGE_RE.search(final_prompt):
+            final_prompt = f&quot;@image1 {final_prompt}&quot;
+        return f&quot;{base}/videos&quot;, {
+            &quot;model&quot;: model_id,
+            &quot;prompt&quot;: final_prompt,
+            &quot;duration&quot;: duration,
+            &quot;size&quot;: aspect_ratio,
+            &quot;assets&quot;: assets,
+        }
+
+    def as_data_uri(path: str) -&gt; str:
+        with open(path, &quot;rb&quot;) as f:
+            return &quot;data:image/png;base64,&quot; + base64.b64encode(f.read()).decode(&quot;ascii&quot;)
+
+    # 2. Protocol B (-hc / -b / -c)
+    if lower.endswith(&quot;-hc&quot;) or lower in PROTOCOL_B_EXACT:
+        body: dict[str, Any] = {
+            &quot;model&quot;: model_id,
+            &quot;prompt&quot;: prompt,
+            &quot;duration_seconds&quot;: duration,
+            &quot;aspect_ratio&quot;: aspect_ratio,
+            &quot;resolution&quot;: resolution,
+        }
+        if paths:
+            body[&quot;first_frame&quot;] = as_data_uri(paths[0])
+        return f&quot;{base}/videos/generations&quot;, body
+
+    # 3. MiniMax H3 (seconds + native audio flag)
+    if lower.startswith(&quot;minimax-h3&quot;):
+        body = {
+            &quot;model&quot;: model_id,
+            &quot;prompt&quot;: prompt,
+            &quot;seconds&quot;: duration,
+            &quot;aspect_ratio&quot;: aspect_ratio,
+            &quot;resolution&quot;: resolution,
+            &quot;generate_audio&quot;: generate_audio,
+        }
+        if paths:
+            body[&quot;first_frame&quot;] = as_data_uri(paths[0])
+        return f&quot;{base}/videos&quot;, body
+
+    # 4. Standard /v1/videos (Seedance 2.0, Wan 3.0, etc.)
+    body = {
+        &quot;model&quot;: model_id,
+        &quot;prompt&quot;: prompt,
+        &quot;duration&quot;: duration,
+        &quot;aspect_ratio&quot;: aspect_ratio,
+        &quot;resolution&quot;: resolution,
+    }
+    if paths:
+        body[&quot;first_frame&quot;] = as_data_uri(paths[0])
+        if len(paths) &gt; 1:
+            body[&quot;reference_images&quot;] = [as_data_uri(p) for p in paths[1:]]
+    return f&quot;{base}/videos&quot;, body</code></pre>
+<p>Notice the subtle multipart trap on the image side too: when calling <code>POST /v1/images/edits</code> with <code>FormData</code> (TypeScript) or <code>files=[(&quot;image[]&quot;, ...)]</code> (Python <code>httpx</code>), <strong>never manually set <code>Content-Type: application/json</code></strong> — pass only the <code>Authorization: Bearer ...</code> header so the HTTP client generates the proper <code>multipart/form-data; boundary=...</code> header.</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-17/body_02_benchmark_en.png" alt="Naive Hardcoded Adapter vs Self-Updating Provider Layer" /><figcaption>Naive Hardcoded Adapter vs Self-Updating Provider Layer</figcaption></figure>
+<hr />
+<h2 id="3-receipt-based-resume-eliminate-double-billing-on-network-glitches">3. Receipt-Based Resume: Eliminate Double-Billing on Network Glitches</h2>
+<p>Video generation takes 45 to 240 seconds. If your client receives HTTP 200 with <code>{&quot;id&quot;: &quot;vid_abc123&quot;}</code> and then hits a transient <code>502 Bad Gateway</code> or local Wi-Fi drop during polling, naive retry middleware will re-submit <code>POST /v1/videos</code> — <strong>charging the user twice for the same shot</strong> (and if you have a fallback provider chain, silently switching providers also double-bills!).</p>
+<p>The clean fix we shipped in <code>ai-shortVideo-pipeline</code> and adopted across native video pipelines is a <strong>3-step atomic sidecar receipt</strong>:</p>
+<ol><li><strong>Fingerprint the canonical request</strong> (<code>SHA-256</code> over <code>model</code>, <code>prompt</code>, <code>duration</code>, <code>aspect_ratio</code>, <code>resolution</code>, <code>generate_audio</code>, and sorted reference paths).</li><li><strong>Persist <code>&lt;output_path&gt;.wanyou.json</code> immediately after <code>POST</code> returns <code>task_id</code></strong> (written via <code>.tmp</code> + <code>os.replace</code> so crashes never corrupt JSON): ``<code>json { &quot;provider&quot;: &quot;wanyou&quot;, &quot;model&quot;: &quot;seedance2.5-720s&quot;, &quot;task_id&quot;: &quot;vid_abc123&quot;, &quot;poll_url&quot;: &quot;https://lxmone.xyz/v1/videos/vid_abc123&quot;, &quot;request_fingerprint&quot;: &quot;e3b0c442...&quot;, &quot;status&quot;: &quot;submitted&quot; } </code>``</li><li><strong>Separate pre-submit errors from post-submit errors</strong>: - Validation errors before <code>POST</code> (invalid duration, missing reference image for Seedance 2.5) raise a <code>ProviderSpecError</code> immediately with zero billing. - Any poll/download error <em>after</em> <code>task_id</code> is saved writes <code>last_error</code> to the receipt and raises <code>ProviderPendingError</code>, telling orchestrators <strong>do not fall back to another paid provider</strong>. When the user re-runs the job with the same request fingerprint, the adapter loads the saved <code>task_id</code>, skips <code>POST</code>, and jumps straight back to <code>GET /v1/videos/{task_id}</code>.</li></ol>
+<hr />
+<h2 id="4-enforce-strict-ssrf-bearer-token-boundaries-on-media-downloads">4. Enforce Strict SSRF &amp; Bearer-Token Boundaries on Media Downloads</h2>
+<p>The fourth production pitfall surfaced repeatedly in security-conscious open-source reviews: <strong>video endpoints return either an external signed CDN URL (<code>metadata.direct_url</code>) or an authenticated API stream (<code>/v1/videos/{id}/content</code>).</strong></p>
+<p>Two bugs happen constantly when developers skip download hardening:</p>
+<ul><li><strong>API Key Leakage</strong>: Passing the API client&#x27;s default <code>headers={&quot;Authorization&quot;: &quot;Bearer ...&quot;}</code> to <code>client.get(direct_url)</code> leaks the user&#x27;s API key straight into third-party object-storage access logs.</li><li><strong>SSRF / Corrupt Output</strong>: Blindly following redirects or saving HTML error pages to <code>.mp4</code> breaks downstream <code>ffmpeg</code> concat stages.</li></ul>
+<p>Apply three lightweight invariants on every download:</p>
+<ol><li><strong>Origin-scoped auth</strong>: Attach <code>Authorization: Bearer &lt;key&gt;</code> <strong>only</strong> when the parsed URL&#x27;s <code>(scheme, hostname, port)</code> matches your configured API origin AND its path starts with <code>/v1/videos/</code>. Strip all auth headers on external CDN URLs and on any <code>301/302/307/308</code> redirect hop.</li><li><strong>Public HTTPS host check</strong>: Reject non-<code>https://</code> schemes, embedded URL credentials (<code>user:pass@host</code>), <code>localhost</code>, <code>.local</code>/<code>.internal</code> suffixes, and non-global IP literals (<code>127.0.0.0/8</code>, <code>10.0.0.0/8</code>, <code>169.254.169.254</code>). <em>(Tip for developers running Clash/sing-box proxy tools in fake-IP mode: provide an explicit opt-in boolean flag to allow DNS responses in <code>198.18.0.0/15</code> while still blocking literal private IP URLs.)</em></li><li><strong>Verify MP4 <code>ftyp</code> magic bytes + atomic write</strong>: Before renaming <code>.part</code> to <code>.mp4</code>, verify <code>content[4:8] == b&quot;ftyp&quot;</code> (or scan ISO-BMFF boxes) so a truncated gateway error page never poisons your asset cache.</li></ol>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-17/body_03_detail_en.png" alt="Open-Source Ecosystem &amp; Maintenance Overhead Blueprint" /><figcaption>Open-Source Ecosystem &amp; Maintenance Overhead Blueprint</figcaption></figure>
+<hr />
+<h2 id="putting-it-into-practice-today">Putting It Into Practice Today</h2>
+<p>All four patterns above are open-source and available to inspect, copy, or run directly:</p>
+<ul><li><strong>ComfyUI Official Manager &amp; Registry</strong>: Search <code>WanYou</code> inside ComfyUI-Manager or run <code>comfy node install comfyui-wanyou-api</code> (<a href="https://github.com/wyun100/ComfyUI-WanYou-API" rel="noopener noreferrer" target="_blank">wyun100/ComfyUI-WanYou-API</a>, merged in <code>ComfyUI-Manager#3680</code>).</li><li><strong>MCP Server for Claude Code / Cursor / Cline</strong>: <code>npx -y lxmone-mcp-server</code> (<a href="https://github.com/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">wyun100/lxmone-mcp-server</a>).</li><li><strong>Live Zero-Auth Model Catalog &amp; Docs</strong>: <a href="https://lxmone.xyz/docs" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/docs</a> (<code>GET https://lxmone.xyz/api/v1/docs/model-catalog</code>).</li><li><strong>Pay-As-You-Go API Access</strong>: <a href="https://lxmone.xyz/register" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/register</a> (transparent pay-per-use billing with zero monthly subscription; top up via Alipay from 10 CNY or on-chain USDT/USDC from $2).</li></ul>
+<p><em>Disclosure: I maintain <code>lxmone.xyz</code> as well as the open-source ComfyUI node pack and MCP server referenced above. Every code pattern in this post is 100% opt-in and works as a reusable blueprint for any multi-model async video gateway.</em></p>
+      <section class="post-cta-box">
+        <h3>Run These Workflows Yourself (Zero Local VRAM)</h3>
+        <p>Pay-as-you-go unified multimodal gateway supporting Alipay (CNY) and on-chain USDT / USDC (USD) with zero monthly subscription. All MCP &amp; ComfyUI nodes are MIT open-source.</p>
+        <div class="cta-actions">
+          <a class="cta-btn primary" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Create Account &amp; Get API Key</a>
+          <a class="cta-btn" href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">Read English API Docs</a>
+          <a class="cta-btn" href="https://github.com/wyun100/ComfyUI-WanYou-API/releases/download/v0.1.4/ComfyUI-WanYou-4-Studio-Workflows.zip" target="_blank" rel="noopener noreferrer">Download 4 Pure-English ComfyUI Workflows (ZIP)</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap">MIT Licensed open-source developer cookbook maintained by <a href="https://github.com/wyun100" target="_blank" rel="noopener noreferrer">wyun100</a>. Gateway docs: <a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">lxmone.xyz</a> · Visual infinite canvas: <a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">wyyl.pro</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS Feed</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>
