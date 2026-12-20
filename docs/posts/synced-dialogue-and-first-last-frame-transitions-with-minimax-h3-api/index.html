@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Synced Dialogue, Foley SFX, and Exact First/Last Frame Video Transitions via MiniMax H3 API (Python + ComfyUI Guide) | AI Video &amp; Multimodal MCP Engineering Cookbook</title>
+  <meta name="description" content="Production guide to MiniMax H3 API: exact first_frame + last_frame transitions (48fps, 2-8s), native synced audio &amp; foley, 30s --- two-segment scenes, and ComfyUI/Python code." />
+  <link rel="canonical" href="https://wyun100.github.io/ai-video-mcp-cookbook/posts/synced-dialogue-and-first-last-frame-transitions-with-minimax-h3-api/" />
+  <link rel="alternate" type="application/rss+xml" title="AI Video &amp; Multimodal MCP Engineering Cookbook" href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Synced Dialogue, Foley SFX, and Exact First/Last Frame Video Transitions via MiniMax H3 API (Python + ComfyUI Guide)" />
+  <meta property="og:description" content="Production guide to MiniMax H3 API: exact first_frame + last_frame transitions (48fps, 2-8s), native synced audio &amp; foley, 30s --- two-segment scenes, and ComfyUI/Python code." />
+  <meta property="og:url" content="https://wyun100.github.io/ai-video-mcp-cookbook/posts/synced-dialogue-and-first-last-frame-transitions-with-minimax-h3-api/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-20/cover_devto_1000x420_en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Synced Dialogue, Foley SFX, and Exact First/Last Frame Video Transitions via MiniMax H3 API (Python + ComfyUI Guide)" />
+  <meta name="twitter:description" content="Production guide to MiniMax H3 API: exact first_frame + last_frame transitions (48fps, 2-8s), native synced audio &amp; foley, 30s --- two-segment scenes, and ComfyUI/Python code." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-20/cover_devto_1000x420_en.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Synced Dialogue, Foley SFX, and Exact First/Last Frame Video Transitions via MiniMax H3 API (Python + ComfyUI Guide)", "description": "Production guide to MiniMax H3 API: exact first_frame + last_frame transitions (48fps, 2-8s), native synced audio & foley, 30s --- two-segment scenes, and ComfyUI/Python code.", "image": ["https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-20/cover_devto_1000x420_en.png"], "datePublished": "2026-12-20T08:00:00Z", "dateModified": "2026-12-20T08:00:00Z", "author": {"@type": "Person", "name": "wyun100", "url": "https://github.com/wyun100"}, "publisher": {"@type": "Organization", "name": "lxmone.xyz", "url": "https://lxmone.xyz/"}, "mainEntityOfPage": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/synced-dialogue-and-first-last-frame-transitions-with-minimax-h3-api/"}</script>
+  <style>:root {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #182242;
+  --text: #e7ecf7;
+  --muted: #9aa7c7;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --border: #243055;
+  --code-bg: #090e1a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+header.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+.brand { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -0.01em; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #fff; }
+.nav-links a.nav-cta {
+  background: var(--accent);
+  color: #0b1020;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 7px;
+}
+.nav-links a.nav-cta:hover { color: #0b1020; opacity: 0.92; text-decoration: none; }
+.post-cta-box {
+  margin-top: 34px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+}
+.post-cta-box h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; }
+.post-cta-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #fff;
+}
+.cta-btn.primary { background: var(--accent); color: #0b1020; border-color: transparent; }
+.cta-btn:hover { opacity: 0.92; text-decoration: none; }
+main { padding: 36px 0 64px; }
+.hero {
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  margin-bottom: 30px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.15s ease;
+}
+.post-card:hover { border-color: var(--accent); }
+.post-card img.card-cover { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+.post-card-body { padding: 20px 24px; }
+.post-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+.post-card h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; }
+.post-card p { margin: 0 0 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+article.post-article h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 14px; }
+article.post-article h2 { font-size: 1.45rem; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+article.post-article h3 { font-size: 1.15rem; margin: 24px 0 8px; color: #fff; }
+.article-cover { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 16px 0 26px; display: block; }
+figure.post-figure { margin: 24px 0; text-align: center; }
+figure.post-figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+figure.post-figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent-2);
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: #fff; font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 42px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}</style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">API Docs</a><a class="nav-cta" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Get API Key</a><a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">AI Canvas</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
+  <main class="wrap">
+    <article class="post-article">
+      <div class="post-meta">2026-12-20 · 8 min read · 1676 words</div>
+      <h1>Synced Dialogue, Foley SFX, and Exact First/Last Frame Video Transitions via MiniMax H3 API (Python + ComfyUI Guide)</h1>
+      <div class="tags"><span class="tag">#ai</span><span class="tag">#video</span><span class="tag">#api</span><span class="tag">#tutorial</span></div>
+      <figure class="post-figure"><img class="article-cover" src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-20/cover_devto_1000x420_en.png" alt="Synced Dialogue, Foley SFX, and Exact First/Last Frame Video Transitions via MiniMax H3 API (Python + ComfyUI Guide)" /><figcaption>Synced Dialogue, Foley SFX, and Exact First/Last Frame Video Transitions via MiniMax H3 API (Python + ComfyUI Guide)</figcaption></figure>
+      <p>Silent AI video clips look impressive in a Twitter loop, right up until you drop them into a real timeline.</p>
+<p>Two problems hit every creative engineering team the moment they build multi-shot scenes or commercial edits:</p>
+<ol><li><strong>The A-to-B continuity gap</strong>: Standard image-to-video anchors your opening frame, then wanders wherever diffusion momentum takes it — so the clip ends at the wrong camera angle or lighting state for the next planned cut.</li><li><strong>The post-production sound tax</strong>: Bolting separate TTS tracks, ambient beds, and manually timed foley effects onto silent video introduces 150–400ms audio drift and kills the realism of footsteps, pouring liquid, clinking glass, and spoken lines.</li></ol>
+<p><strong>MiniMax H3</strong> tackles both bottlenecks natively in a single generation pass — synthesizing synchronized audio and video together while exposing dedicated tiers for <strong>exact <code>first_frame</code> + <code>last_frame</code> transitions</strong> (<code>minimax-h3-8s</code> with optional <code>48fps</code> interpolation up to <code>2K</code>), <strong>15-second rich multimodal beats</strong> (<code>minimax-h3-15s</code>), and <strong>seamless 30-second two-act sequences</strong> (<code>minimax-h3-30s</code>).</p>
+<p>In this guide, we walk through the exact live API contracts across all 5 active MiniMax H3 tiers, a copy-paste Python client with receipt-based safe polling, ComfyUI wiring, and when to pair H3 alongside <strong>Seedance 2.5</strong> and <strong>Wan 3.0</strong>.</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-20/body_01_workflow_en.png" alt="3 MiniMax H3 Production Modes and 4-Step Workflow" /><figcaption>3 MiniMax H3 Production Modes and 4-Step Workflow</figcaption></figure>
+<hr />
+<h2 id="1-choosing-the-right-minimax-h3-tier">1. Choosing the Right MiniMax H3 Tier (Live Catalog Specs)</h2>
+<p>One common mistake developers make is treating &quot;MiniMax H3&quot; as a single monolithic model string. In production on <code>lxmone.xyz</code>, MiniMax H3 is exposed as <strong>five active specialized tiers</strong> (verified live via zero-auth <code>GET https://lxmone.xyz/api/v1/docs/model-catalog</code>), each with distinct duration bounds, resolution ceilings, and reference-media limits:</p>
+<div class="table-wrap"><table><thead><tr><th>Live Model ID</th><th>Endpoint</th><th>Duration</th><th>Resolution / Aspect</th><th>Reference Limits</th><th>Best Production Use Case</th></tr></thead><tbody><tr><td><strong><code>minimax-h3-8s</code></strong></td><td><code>POST /v1/videos</code></td><td><code>2–8s</code> (default <code>8s</code>)</td><td><code>480p / 720p / 1080p / 2K</code>, 6 ratios (<code>16:9</code>, <code>9:16</code>, <code>1:1</code>, <code>4:3</code>, <code>3:4</code>, <code>21:9</code>) or custom <code>&lt;=1440px</code></td><td>Up to 8 images, 3 videos, 3 audio clips (<code>&lt;=14</code> total)</td><td><strong>Exact <code>first_frame</code> + <code>last_frame</code> transitions</strong>, <code>sampler_steps</code> (<code>8</code> draft / <code>20</code> final), <code>48fps</code> smooth motion, crisp foley</td></tr><tr><td><strong><code>minimax-h3-15s</code></strong></td><td><code>POST /v1/videos</code></td><td><code>2–15s</code> (default <code>15s</code>)</td><td>Fixed <code>1344x768</code> (<code>16:9</code>) or <code>768x1344</code> (<code>9:16</code>)</td><td>Up to 7 images, 3 videos, 3 audio clips (<code>&lt;=13</code> total)</td><td><strong>Longer spoken dialogue, café/street ambience, product demos</strong> with synced native audio</td></tr><tr><td><strong><code>minimax-h3-30s</code></strong></td><td><code>POST /v1/videos</code></td><td>Fixed <code>30s</code> (<code>15s+15s</code>)</td><td>Fixed <code>1184x672</code> (<code>16:9</code>) or <code>672x1184</code> (<code>9:16</code>)</td><td>Up to 9 images, 3 videos, 3 audio clips (<code>&lt;=15</code> total)</td><td><strong>Continuous two-act mini-scenes</strong> — split the prompt into two 15s halves with a standalone <code>---</code> line</td></tr><tr><td><strong><code>minimax-h3-b</code></strong></td><td><code>POST /v1/videos/generations</code></td><td><code>3–15s</code></td><td><code>480p / 720p / 1080p / 2K</code> (<code>16:9</code>, <code>9:16</code>)</td><td>Requires <code>1–9</code> reference images (I2V only)</td><td>Protocol B multi-image consistency batch jobs</td></tr><tr><td><strong><code>minimax-h3-c</code></strong></td><td><code>POST /v1/videos/generations</code></td><td><code>3–15s</code></td><td><code>480p / 720p / 1080p / 2K</code> (<code>16:9</code>, <code>9:16</code>)</td><td>Requires <code>1–9</code> reference images + up to <code>3</code> audio clips</td><td>Protocol B image + reference audio track synthesis</td></tr></tbody></table></div>
+<p>Two subtle details save hours of debugging:</p>
+<ul><li><strong>Native audio is built directly into <code>minimax-h3-8s</code>, <code>minimax-h3-15s</code>, and <code>minimax-h3-30s</code></strong>: you do not need to bolt on an extra TTS service just to get footsteps, room tone, espresso steam, or spoken dialogue. Describe the soundscape directly inside your prompt (and optionally attach up to 3 reference audio clips for voice/acoustic grounding).</li><li><strong>Per-request transparent billing</strong>: <code>minimax-h3-8s</code>, <code>15s</code>, and <code>30s</code> are billed per successful request, which makes budgeting batch storyboards deterministic before you hit submit.</li></ul>
+<hr />
+<h2 id="2-exact-first-to-last-frame-transitions-with-minimax-h3-8s">2. Exact First-to-Last Frame Transitions with <code>minimax-h3-8s</code></h2>
+<p>When cutting from a dark rain-slicked street exterior (Frame A) into a warm amber jazz club doorway (Frame B), open-ended I2V usually drifts off-axis halfway through the camera move.</p>
+<p>By generating <strong>both anchor plates first</strong> via <code>POST /v1/images/edits</code> (using <code>gpt-image-2</code> or <code>seedream-5.0-pro</code> so the protagonist&#x27;s coat, hair, and proportions stay locked across both plates) and passing them as <code>first_frame</code> and <code>last_frame</code> into <code>minimax-h3-8s</code>, you constrain both endpoints of the latent trajectory.</p>
+<h3 id="two-pass-speed-trick-draft-at-sampler-steps-8-hero-at-sampler-steps-20-48fps">Two-Pass Speed Trick: Draft at <code>sampler_steps=8</code>, Hero at <code>sampler_steps=20</code> + <code>48fps</code></h3>
+<p>Because <code>minimax-h3-8s</code> accepts <code>sampler_steps</code> (<code>8</code> or <code>20</code>) and <code>48fps</code> interpolation, never burn final 2K/20-step passes while you are still tuning camera choreography:</p>
+<ol><li>Run blocking passes with <code>sampler_steps: 8</code> at <code>720p</code> to verify the physical path between <code>first_frame</code> and <code>last_frame</code> plus audio timing.</li><li>Once the motion curve and sound cues land cleanly, flip to <code>sampler_steps: 20</code>, <code>resolution: &quot;1080p&quot;</code>, and <code>fps: 48</code> for buttery slow-motion or smooth dolly transitions.</li></ol>
+<h3 id="complete-python-implementation">Complete Python Implementation (<code>httpx</code> + Receipt-Safe Resume)</h3>
+<pre><code class="language-python">from __future__ import annotations
+
+import base64
+import hashlib
+import json
+import os
+import time
+from pathlib import Path
+from typing import Any
+
+import httpx
+
+BASE_URL = &quot;https://lxmone.xyz/v1&quot;
+API_KEY = os.environ[&quot;LXMONE_API_KEY&quot;]  # https://lxmone.xyz/register
+
+
+def encode_image_data_uri(path: str) -&gt; str:
+    ext = Path(path).suffix.lower()
+    mime = &quot;image/jpeg&quot; if ext in {&quot;.jpg&quot;, &quot;.jpeg&quot;} else &quot;image/webp&quot; if ext == &quot;.webp&quot; else &quot;image/png&quot;
+    b64 = base64.b64encode(Path(path).read_bytes()).decode(&quot;ascii&quot;)
+    return f&quot;data:{mime};base64,{b64}&quot;
+
+
+def run_minimax_h3_transition(
+    *,
+    first_frame_path: str,
+    last_frame_path: str,
+    prompt: str,
+    output_mp4: str,
+    seconds: int = 8,
+    aspect_ratio: str = &quot;16:9&quot;,
+    resolution: str = &quot;1080p&quot;,
+    sampler_steps: int = 20,
+    fps: int = 48,
+) -&gt; Path:
+    &quot;&quot;&quot;Submit a minimax-h3-8s first/last-frame native AV transition with receipt resume.&quot;&quot;&quot;
+    if not (2 &lt;= seconds &lt;= 8):
+        raise ValueError(&quot;minimax-h3-8s supports 2-8 integer seconds&quot;)
+
+    payload: dict[str, Any] = {
+        &quot;model&quot;: &quot;minimax-h3-8s&quot;,
+        &quot;prompt&quot;: prompt,
+        &quot;seconds&quot;: seconds,
+        &quot;aspect_ratio&quot;: aspect_ratio,
+        &quot;resolution&quot;: resolution,
+        &quot;sampler_steps&quot;: sampler_steps,
+        &quot;fps&quot;: fps,
+        &quot;first_frame&quot;: encode_image_data_uri(first_frame_path),
+        &quot;last_frame&quot;: encode_image_data_uri(last_frame_path),
+    }
+
+    fingerprint = hashlib.sha256(
+        json.dumps(
+            {k: v for k, v in payload.items() if k not in {&quot;first_frame&quot;, &quot;last_frame&quot;}}
+            | {&quot;first&quot;: Path(first_frame_path).name, &quot;last&quot;: Path(last_frame_path).name},
+            sort_keys=True,
+        ).encode(&quot;utf-8&quot;)
+    ).hexdigest()
+
+    out_path = Path(output_mp4)
+    receipt_path = Path(f&quot;{output_mp4}.h3_receipt.json&quot;)
+    headers = {&quot;Authorization&quot;: f&quot;Bearer {API_KEY}&quot;, &quot;Content-Type&quot;: &quot;application/json&quot;}
+
+    with httpx.Client(timeout=120.0) as client:
+        task_id: str | None = None
+        if receipt_path.is_file():
+            saved = json.loads(receipt_path.read_text(encoding=&quot;utf-8&quot;))
+            if saved.get(&quot;fingerprint&quot;) == fingerprint and saved.get(&quot;task_id&quot;):
+                task_id = saved[&quot;task_id&quot;]
+
+        if not task_id:
+            resp = client.post(f&quot;{BASE_URL}/videos&quot;, headers=headers, json=payload)
+            resp.raise_for_status()
+            body = resp.json()
+            data = body.get(&quot;data&quot;) if isinstance(body.get(&quot;data&quot;), dict) else body
+            task_id = data.get(&quot;id&quot;) or data.get(&quot;task_id&quot;)
+            if not task_id:
+                raise RuntimeError(f&quot;No task_id in response: {body}&quot;)
+            # Persist task_id immediately so network drops resume polling without double-billing
+            receipt_path.write_text(
+                json.dumps({&quot;task_id&quot;: task_id, &quot;fingerprint&quot;: fingerprint}, indent=2),
+                encoding=&quot;utf-8&quot;,
+            )
+
+        poll_headers = {&quot;Authorization&quot;: f&quot;Bearer {API_KEY}&quot;}
+        while True:
+            st = client.get(f&quot;{BASE_URL}/videos/{task_id}&quot;, headers=poll_headers)
+            st.raise_for_status()
+            sbody = st.json()
+            sdata = sbody.get(&quot;data&quot;) if isinstance(sbody.get(&quot;data&quot;), dict) else sbody
+            status = str(sdata.get(&quot;status&quot;, &quot;&quot;)).lower()
+
+            if status in {&quot;completed&quot;, &quot;succeeded&quot;, &quot;success&quot;}:
+                meta = sdata.get(&quot;metadata&quot;) if isinstance(sdata.get(&quot;metadata&quot;), dict) else {}
+                direct_url = meta.get(&quot;direct_url&quot;) or sdata.get(&quot;video_url&quot;) or sdata.get(&quot;url&quot;)
+                if direct_url:
+                    # Never leak Bearer auth header to external CDN storage hosts
+                    dl = client.get(direct_url, follow_redirects=False)
+                else:
+                    dl = client.get(f&quot;{BASE_URL}/videos/{task_id}/content&quot;, headers=poll_headers)
+                dl.raise_for_status()
+                if dl.content[4:8] != b&quot;ftyp&quot;:
+                    raise RuntimeError(&quot;Downloaded payload is not a valid MP4 container&quot;)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                tmp = out_path.with_suffix(&quot;.mp4.part&quot;)
+                tmp.write_bytes(dl.content)
+                tmp.replace(out_path)
+                receipt_path.unlink(missing_ok=True)
+                return out_path
+
+            if status in {&quot;failed&quot;, &quot;error&quot;, &quot;cancelled&quot;, &quot;canceled&quot;}:
+                receipt_path.unlink(missing_ok=True)
+                raise RuntimeError(f&quot;MiniMax H3 task {task_id} {status}: {sdata.get(&#x27;error&#x27;)}&quot;)
+
+            time.sleep(8)</code></pre>
+<p>Notice how the prompt should explicitly describe <strong>both visual transition and diegetic audio</strong> so the model aligns the soundscape to physical motion:</p>
+<pre><code class="language-text">Smooth 35mm dolly-in following the musician from the wet alley doorway into the warm amber jazz club vestibule. Raindrops tapping on asphalt fade behind the heavy oak door as it clicks shut; warm upright bass and soft muffled saxophone swell inside as golden tungsten light washes across his wool coat.</code></pre>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-20/body_02_benchmark_en.png" alt="MiniMax H3 Live Tier Matrix vs Silent Video Pipelines" /><figcaption>MiniMax H3 Live Tier Matrix vs Silent Video Pipelines</figcaption></figure>
+<hr />
+<h2 id="3-writing-seamless-30-second-two-act-prompts-with-minimax-h3-30s">3. Writing Seamless 30-Second Two-Act Prompts with <code>minimax-h3-30s</code></h2>
+<p>If you need a continuous 30-second commercial story beat or narrative sequence without splicing multiple clips together, <code>minimax-h3-30s</code> renders two seamlessly joined 15-second acts (<code>15s + 15s</code>, <code>1184x672</code> landscape or <code>672x1184</code> vertical) in a single request.</p>
+<p>The syntax rule from the live contract is simple but strict: <strong>separate Act 1 and Act 2 with a standalone <code>---</code> line</strong>, and explicitly keep your subject and audio cues continuous across the seam:</p>
+<pre><code class="language-python">two_act_prompt = &quot;&quot;&quot;Act 1 (0-15s): Wide anamorphic establishing shot of a solitary cliffside lighthouse at late golden hour. Heavy Atlantic waves crash rhythmically against wet basalt rocks below while wind hums steadily across the grass. Camera glides smoothly forward toward the lantern room.
+---
+Act 2 (15-30s): Seamless push through the glass gallery as twilight clouds deepen to obsidian blue. A heavy brass switch clicks loudly; the Fresnel lens ignites with a warm golden hum and sweeps a bright amber beam across the dark ocean horizon.&quot;&quot;&quot;
+
+payload_30s = {
+    &quot;model&quot;: &quot;minimax-h3-30s&quot;,
+    &quot;prompt&quot;: two_act_prompt,
+    &quot;seconds&quot;: 30,
+    &quot;aspect_ratio&quot;: &quot;16:9&quot;,
+}</code></pre>
+<h3 id="prompting-tips-that-prevent-audio-motion-smear">Prompting Tips That Prevent Audio &amp; Motion Smear</h3>
+<ul><li><strong>Separate foreground foley from background room tone</strong>: naming one crisp transient sound (<em>&quot;brass switch clicks&quot;</em>, <em>&quot;milk pitcher taps oak counter&quot;</em>) plus one continuous bed (<em>&quot;soft espresso machine hiss&quot;</em>, <em>&quot;distant surf&quot;</em>) yields noticeably cleaner separation than vague labels like <em>&quot;cinematic audio&quot;</em>.</li><li><strong>Keep spoken dialogue concise</strong>: for <code>minimax-h3-8s</code>, cap dialogue at ~12–16 English words (about 2 words/second) so pacing stays natural and never clips before the end frame.</li><li><strong>Pair H3 with specialized engines on multi-model pipelines</strong>: use <strong><code>seedance2.5-720s</code></strong> when strict multi-reference character sheets (<code>@image1</code> + <code>@image2</code>) dominate the shot, <strong><code>wan3.0-video</code></strong> for slow-motion macro product physics, and <strong><code>minimax-h3-8s</code> / <code>15s</code> / <code>30s</code></strong> whenever frame-locked transitions, dialogue, or synchronized foley carry the cut.</li></ul>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-20/body_03_detail_en.png" alt="MiniMax H3 Live Capabilities &amp; Integration Paths" /><figcaption>MiniMax H3 Live Capabilities &amp; Integration Paths</figcaption></figure>
+<hr />
+<h2 id="4-running-minimax-h3-inside-comfyui-ai-coding-agents">4. Running MiniMax H3 Inside ComfyUI &amp; AI Coding Agents</h2>
+<p>You do not have to maintain custom glue scripts to use MiniMax H3 inside visual workflows or coding agents:</p>
+<ul><li><strong>ComfyUI (Official ComfyUI-Manager &amp; Registry <code>v0.2.0</code>)</strong>: Search <strong><code>WanYou</code></strong> inside ComfyUI-Manager or run <code>comfy node install comfyui-wanyou-api</code> (<a href="https://github.com/wyun100/ComfyUI-WanYou-API" rel="noopener noreferrer" target="_blank">wyun100/ComfyUI-WanYou-API</a>). Wire your start and end <code>LoadImage</code> nodes into the WanYou Video node and select <code>minimax-h3-8s</code> or <code>minimax-h3-15s</code> — zero local GPU VRAM required.</li><li><strong>Claude Code / Cursor / Cline (MCP Server)</strong>: Run <code>npx -y lxmone-mcp-server</code> (<a href="https://github.com/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">wyun100/lxmone-mcp-server</a>, now indexed on <strong>TensorBlock MCP Index</strong>). The server queries <code>GET /api/v1/docs/model-catalog</code> dynamically so every active H3 tier, Seedance 2.5 variant, and Wan 3.0 endpoint stays synced automatically.</li><li><strong>Live API Docs &amp; Model Catalog</strong>: <a href="https://lxmone.xyz/docs" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/docs</a></li><li><strong>Pay-As-You-Go API Key</strong>: <a href="https://lxmone.xyz/register" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/register</a> (transparent pay-per-use billing with zero monthly subscription; top up via Alipay from 10 CNY or on-chain USDT/USDC from $2).</li></ul>
+<p><em>Disclosure: I maintain <code>lxmone.xyz</code>, <code>ComfyUI-WanYou-API</code>, and <code>lxmone-mcp-server</code>. All request payloads, duration bounds, and reference ceilings above were verified directly against the live zero-auth <code>/api/v1/docs/model-catalog</code> endpoint.</em></p>
+      <section class="post-cta-box">
+        <h3>Run These Workflows Yourself (Zero Local VRAM)</h3>
+        <p>Pay-as-you-go unified multimodal gateway supporting Alipay (CNY) and on-chain USDT / USDC (USD) with zero monthly subscription. All MCP &amp; ComfyUI nodes are MIT open-source.</p>
+        <div class="cta-actions">
+          <a class="cta-btn primary" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Create Account &amp; Get API Key</a>
+          <a class="cta-btn" href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">Read English API Docs</a>
+          <a class="cta-btn" href="https://github.com/wyun100/ComfyUI-WanYou-API/releases/download/v0.1.4/ComfyUI-WanYou-4-Studio-Workflows.zip" target="_blank" rel="noopener noreferrer">Download 4 Pure-English ComfyUI Workflows (ZIP)</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap">MIT Licensed open-source developer cookbook maintained by <a href="https://github.com/wyun100" target="_blank" rel="noopener noreferrer">wyun100</a>. Gateway docs: <a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">lxmone.xyz</a> · Visual infinite canvas: <a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">wyyl.pro</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS Feed</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>

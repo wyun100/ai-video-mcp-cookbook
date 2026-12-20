@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Synced Dialogue, Foley SFX, and Exact First/Last Frame Video Transitions via MiniMax H3 API (Python + ComfyUI Guide)</title>
+      <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/synced-dialogue-and-first-last-frame-transitions-with-minimax-h3-api/</link>
+      <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/synced-dialogue-and-first-last-frame-transitions-with-minimax-h3-api/</guid>
+      <pubDate>Sun, 20 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Production guide to MiniMax H3 API: exact first_frame + last_frame transitions (48fps, 2-8s), native synced audio &amp; foley, 30s --- two-segment scenes, and ComfyUI/Python code.</description>
+    </item>
+    <item>
       <title>How to Build a Self-Updating Multi-Model AI Video Provider Layer in Python &amp; TypeScript (Lessons From 3 Merged Open-Source PRs)</title>
       <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/self-updating-multi-model-ai-video-provider-python-typescript/</link>
       <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/self-updating-multi-model-ai-video-provider-python-typescript/</guid>
