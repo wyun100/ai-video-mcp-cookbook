@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Automated AI Video Audio Post-Production: Suno v5.5, MiniMax Music 3, Seed Audio 1.5, Gemini 3.8 Flash TTS &amp; FFmpeg Ducking</title>
+      <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/automated-ai-video-audio-pipeline-suno-minimax-seed-audio-gemini-tts-ffmpeg/</link>
+      <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/automated-ai-video-audio-pipeline-suno-minimax-seed-audio-gemini-tts-ffmpeg/</guid>
+      <pubDate>Mon, 21 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Production Python pipeline unifying 3 incompatible AI audio APIs (600s sync music, async dubbing, 24kHz raw PCM TTS -&gt; WAV) with FFmpeg sidechain ducking.</description>
+    </item>
+    <item>
       <title>Synced Dialogue, Foley SFX, and Exact First/Last Frame Video Transitions via MiniMax H3 API (Python + ComfyUI Guide)</title>
       <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/synced-dialogue-and-first-last-frame-transitions-with-minimax-h3-api/</link>
       <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/synced-dialogue-and-first-last-frame-transitions-with-minimax-h3-api/</guid>

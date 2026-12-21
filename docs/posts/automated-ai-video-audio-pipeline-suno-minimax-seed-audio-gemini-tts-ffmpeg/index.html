@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Automated AI Video Audio Post-Production: Suno v5.5, MiniMax Music 3, Seed Audio 1.5, Gemini 3.8 Flash TTS &amp; FFmpeg Ducking | AI Video &amp; Multimodal MCP Engineering Cookbook</title>
+  <meta name="description" content="Production Python pipeline unifying 3 incompatible AI audio APIs (600s sync music, async dubbing, 24kHz raw PCM TTS -&gt; WAV) with FFmpeg sidechain ducking." />
+  <link rel="canonical" href="https://wyun100.github.io/ai-video-mcp-cookbook/posts/automated-ai-video-audio-pipeline-suno-minimax-seed-audio-gemini-tts-ffmpeg/" />
+  <link rel="alternate" type="application/rss+xml" title="AI Video &amp; Multimodal MCP Engineering Cookbook" href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Automated AI Video Audio Post-Production: Suno v5.5, MiniMax Music 3, Seed Audio 1.5, Gemini 3.8 Flash TTS &amp; FFmpeg Ducking" />
+  <meta property="og:description" content="Production Python pipeline unifying 3 incompatible AI audio APIs (600s sync music, async dubbing, 24kHz raw PCM TTS -&gt; WAV) with FFmpeg sidechain ducking." />
+  <meta property="og:url" content="https://wyun100.github.io/ai-video-mcp-cookbook/posts/automated-ai-video-audio-pipeline-suno-minimax-seed-audio-gemini-tts-ffmpeg/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-21/cover_devto_1000x420_en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Automated AI Video Audio Post-Production: Suno v5.5, MiniMax Music 3, Seed Audio 1.5, Gemini 3.8 Flash TTS &amp; FFmpeg Ducking" />
+  <meta name="twitter:description" content="Production Python pipeline unifying 3 incompatible AI audio APIs (600s sync music, async dubbing, 24kHz raw PCM TTS -&gt; WAV) with FFmpeg sidechain ducking." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-21/cover_devto_1000x420_en.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Automated AI Video Audio Post-Production: Suno v5.5, MiniMax Music 3, Seed Audio 1.5, Gemini 3.8 Flash TTS & FFmpeg Ducking", "description": "Production Python pipeline unifying 3 incompatible AI audio APIs (600s sync music, async dubbing, 24kHz raw PCM TTS -> WAV) with FFmpeg sidechain ducking.", "image": ["https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-21/cover_devto_1000x420_en.png"], "datePublished": "2026-12-21T08:00:00Z", "dateModified": "2026-12-21T08:00:00Z", "author": {"@type": "Person", "name": "wyun100", "url": "https://github.com/wyun100"}, "publisher": {"@type": "Organization", "name": "lxmone.xyz", "url": "https://lxmone.xyz/"}, "mainEntityOfPage": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/automated-ai-video-audio-pipeline-suno-minimax-seed-audio-gemini-tts-ffmpeg/"}</script>
+  <style>:root {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #182242;
+  --text: #e7ecf7;
+  --muted: #9aa7c7;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --border: #243055;
+  --code-bg: #090e1a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+header.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+.brand { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -0.01em; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #fff; }
+.nav-links a.nav-cta {
+  background: var(--accent);
+  color: #0b1020;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 7px;
+}
+.nav-links a.nav-cta:hover { color: #0b1020; opacity: 0.92; text-decoration: none; }
+.post-cta-box {
+  margin-top: 34px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+}
+.post-cta-box h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; }
+.post-cta-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #fff;
+}
+.cta-btn.primary { background: var(--accent); color: #0b1020; border-color: transparent; }
+.cta-btn:hover { opacity: 0.92; text-decoration: none; }
+main { padding: 36px 0 64px; }
+.hero {
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  margin-bottom: 30px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.15s ease;
+}
+.post-card:hover { border-color: var(--accent); }
+.post-card img.card-cover { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+.post-card-body { padding: 20px 24px; }
+.post-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+.post-card h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; }
+.post-card p { margin: 0 0 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+article.post-article h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 14px; }
+article.post-article h2 { font-size: 1.45rem; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+article.post-article h3 { font-size: 1.15rem; margin: 24px 0 8px; color: #fff; }
+.article-cover { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 16px 0 26px; display: block; }
+figure.post-figure { margin: 24px 0; text-align: center; }
+figure.post-figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+figure.post-figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent-2);
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: #fff; font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 42px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}</style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">API Docs</a><a class="nav-cta" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Get API Key</a><a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">AI Canvas</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
+  <main class="wrap">
+    <article class="post-article">
+      <div class="post-meta">2026-12-21 · 10 min read · 2196 words</div>
+      <h1>Automated AI Video Audio Post-Production: Suno v5.5, MiniMax Music 3, Seed Audio 1.5, Gemini 3.8 Flash TTS &amp; FFmpeg Ducking</h1>
+      <div class="tags"><span class="tag">#ai</span><span class="tag">#audio</span><span class="tag">#python</span><span class="tag">#ffmpeg</span></div>
+      <figure class="post-figure"><img class="article-cover" src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-21/cover_devto_1000x420_en.png" alt="Automated AI Video Audio Post-Production: Suno v5.5, MiniMax Music 3, Seed Audio 1.5, Gemini 3.8 Flash TTS &amp; FFmpeg Ducking" /><figcaption>Automated AI Video Audio Post-Production: Suno v5.5, MiniMax Music 3, Seed Audio 1.5, Gemini 3.8 Flash TTS &amp; FFmpeg Ducking</figcaption></figure>
+      <p>Most tutorials on AI video generation stop the second an <code>.mp4</code> lands on disk. In production — whether you are shipping short dramas, product ads, or automated explainers — <strong>a silent clip is only halfway done</strong>.</p>
+<p>Finishing the soundtrack programmatically means juggling <strong>three incompatible audio wire protocols</strong>:</p>
+<ol><li><strong>Synchronous long-running music endpoints</strong> (<code>suno-v5.5</code> and <code>minimax-music-3</code> over <code>POST /v1/chat/completions</code>) that hold the HTTP connection open for 3–6 minutes and will <strong>double-bill</strong> if your HTTP client retries on a 60-second timeout.</li><li><strong>Asynchronous speech and multimodal dubbing queues</strong> (<code>seed-audio-1.5</code> and <code>seed-tts-3.0</code> over <code>POST /v1/audio/generations</code> + <code>GET /v1/audio/tasks/{id}</code>) with strict mutual-exclusion rules between image references and audio/video references.</li><li><strong>Headerless raw PCM synthesis</strong> (<code>gemini-3.8-flash-tts</code> over <code>POST /v1beta/models/gemini-3.8-flash-tts:generateContent</code>), which returns base64-encoded <code>audio/l16; rate=24000; channels=1</code> bytes that turn into harsh white noise if saved directly as <code>.wav</code> without a 44-byte RIFF header.</li></ol>
+<p>In this guide, we build a complete, battle-tested <strong>Python 3.12 + FFmpeg audio post-production pipeline</strong> that unifies all five live audio models behind a single API key, eliminates double-billing and PCM corruption traps, and masters narration + BGM onto your AI video with <strong>FFmpeg sidechain ducking and <code>-14 LUFS</code> loudness normalization</strong>.</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-21/body_01_workflow_en.png" alt="3 Specialized AI Audio Engines and 4-Step FFmpeg Mastering Pipeline" /><figcaption>3 Specialized AI Audio Engines and 4-Step FFmpeg Mastering Pipeline</figcaption></figure>
+<hr />
+<h2 id="1-live-protocol-matrix-across-5-active-audio-models">1. Live Protocol Matrix Across 5 Active Audio Models</h2>
+<p>All five audio endpoints below are verified live against the zero-auth catalog at <code>GET https://lxmone.xyz/api/v1/docs/model-catalog</code> (<code>purpose == &quot;audio&quot;</code>, <code>available == true</code>):</p>
+<div class="table-wrap"><table><thead><tr><th>Live Model ID</th><th>Wire Protocol (<code>protocol_id</code>)</th><th>Endpoint &amp; Flow</th><th>Input Limits &amp; Reference Media</th><th>Output Format &amp; Client Pitfall</th></tr></thead><tbody><tr><td><strong><code>suno-v5.5</code></strong></td><td><code>openai-chat-music</code></td><td>Sync <code>POST /v1/chat/completions</code> (<code>stream: false</code>)</td><td>Prompt + optional <code>tags</code>, <code>title</code>, <code>make_instrumental</code> (<code>&lt;= 3000</code> UTF-16 code units)</td><td>Time-limited audio URL in <code>choices[0].message.content</code>; set <strong><code>timeout=600s</code> and <code>retries=0</code></strong></td></tr><tr><td><strong><code>minimax-music-3</code></strong></td><td><code>openai-chat-music</code></td><td>Sync <code>POST /v1/chat/completions</code> (<code>stream: false</code>)</td><td>1–32 text messages (<code>&lt;= 3000</code> UTF-16 code units), optional boolean <code>instrumental</code></td><td>Time-limited audio URL (avg ~5m21s); set <strong><code>timeout=600s</code> and <code>retries=0</code></strong></td></tr><tr><td><strong><code>seed-audio-1.5</code></strong></td><td><code>async-audio-generations</code></td><td>Async <code>POST /v1/audio/generations</code> -&gt; <code>GET /v1/audio/tasks/{id}</code></td><td>Text-reading (<code>&lt;= 300</code> chars, numeric <code>voice_id</code>) OR omni-dubbing (<code>&lt;= 10000</code> chars, 1 image <strong>OR</strong> up to 6 audio + 1 video)</td><td>MP3/audio URL (<code>metadata.direct_url</code> / <code>audio_url</code> / <code>url</code>); <strong><code>reference_images</code> is mutually exclusive with audio/video refs</strong></td></tr><tr><td><strong><code>seed-tts-3.0</code></strong></td><td><code>async-audio-generations</code></td><td>Async <code>POST /v1/audio/generations</code> -&gt; <code>GET /v1/audio/tasks/{id}</code></td><td>Pure text (<code>1–10000</code> chars), 50 built-in numeric voice IDs, optional <code>callback_url</code></td><td>MP3 download URL; persist <code>task_id</code> receipt before polling</td></tr><tr><td><strong><code>gemini-3.8-flash-tts</code></strong></td><td><code>gemini-native-tts</code></td><td>Sync <code>POST /v1beta/models/gemini-3.8-flash-tts:generateContent</code></td><td>Text (<code>&lt;= 8192</code> tokens), 30 prebuilt voices (<code>Kore</code>, <code>Puck</code>, <code>Aoede</code>, etc.), multi-speaker, 130+ languages</td><td>Base64 <strong>headerless raw PCM</strong> (<code>audio/l16; rate=24000; channels=1</code>) — <strong>must wrap in RIFF/WAV header</strong></td></tr></tbody></table></div>
+<p>Notice how cleanly the three roles complement each other:</p>
+<ul><li>Use <strong><code>suno-v5.5</code></strong> or <strong><code>minimax-music-3</code></strong> for custom full-length instrumental beds or vocal theme hooks.</li><li>Use <strong><code>gemini-3.8-flash-tts</code></strong> for fast, multi-language or multi-speaker voiceover across 130+ languages.</li><li>Use <strong><code>seed-tts-3.0</code></strong> for long-form 10,000-character narration in MP3, or <strong><code>seed-audio-1.5</code></strong> when dubbing directly against a reference video clip or voice sample.</li></ul>
+<hr />
+<h2 id="2-trap-1-synchronous-600-second-music-generation-without-double-billing">2. Trap #1: Synchronous 600-Second Music Generation Without Double-Billing</h2>
+<p>Both <code>suno-v5.5</code> and <code>minimax-music-3</code> expose an OpenAI-compatible <code>POST /v1/chat/completions</code> interface — which tricks many developers into reusing their standard LLM client.</p>
+<p>That almost always breaks in production for two reasons:</p>
+<ol><li><strong>Default timeouts abort healthy renders</strong>: <code>minimax-music-3</code> averages roughly 5 minutes 21 seconds per full song. A standard 60-second <code>httpx</code> or OpenAI SDK read timeout kills the socket mid-generation.</li><li><strong>Automatic retries cause silent double-billing</strong>: Retry middleware (<code>tenacity</code>, <code>urllib3.Retry</code>, or SDK <code>max_retries=2</code>) sees the read timeout and fires a second <code>POST /v1/chat/completions</code>, paying twice while still timing out again.</li><li><strong>Returned audio URLs are time-limited</strong>: Never store only the raw markdown link in a database and expect it to stay alive tomorrow — extract the URL immediately and download the binary to local disk or your own object store.</li></ol>
+<p>Here is a hardened Python 3.12 client that enforces <code>timeout=(15.0, 600.0)</code>, explicitly sets <strong>zero automatic transport retries</strong>, handles both <code>minimax-music-3</code> (<code>instrumental</code>) and <code>suno-v5.5</code> (<code>make_instrumental</code>, <code>tags</code>, <code>title</code>), and downloads the track immediately:</p>
+<pre><code class="language-python">from __future__ import annotations
+
+import os
+import re
+from pathlib import Path
+from typing import Any, Literal
+
+import httpx
+
+BASE_URL = &quot;https://lxmone.xyz/v1&quot;
+API_KEY = os.environ[&quot;LXMONE_API_KEY&quot;]  # https://lxmone.xyz/register
+
+AUDIO_URL_RE = re.compile(
+    r&quot;https?://[^\s)\&quot;&#x27;&lt;&gt;]+\.(?:mp3|wav|m4a|flac|ogg)(?:\?[^\s)\&quot;&#x27;&lt;&gt;]+)?&quot;,
+    re.IGNORECASE,
+)
+ANY_URL_RE = re.compile(r&quot;https?://[^\s)\&quot;&#x27;&lt;&gt;]+&quot;, re.IGNORECASE)
+
+
+def generate_music_track(
+    *,
+    model: Literal[&quot;suno-v5.5&quot;, &quot;minimax-music-3&quot;],
+    prompt: str,
+    output_path: str | Path,
+    instrumental: bool = True,
+    tags: str | None = None,
+    title: str | None = None,
+) -&gt; Path:
+    &quot;&quot;&quot;Generate a full BGM track over sync /v1/chat/completions with 600s timeout and 0 retries.&quot;&quot;&quot;
+    if len(prompt.encode(&quot;utf-16-le&quot;)) // 2 &gt; 3000:
+        raise ValueError(&quot;Music prompt exceeds 3000 UTF-16 code units&quot;)
+
+    payload: dict[str, Any] = {
+        &quot;model&quot;: model,
+        &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: prompt.strip()}],
+        &quot;stream&quot;: False,
+    }
+    if model == &quot;minimax-music-3&quot;:
+        payload[&quot;instrumental&quot;] = instrumental
+    else:
+        payload[&quot;make_instrumental&quot;] = instrumental
+        if tags:
+            payload[&quot;tags&quot;] = tags.strip()
+        if title:
+            payload[&quot;title&quot;] = title.strip()
+
+    # Critical: 600s read timeout and retries=0 to prevent double-billing on slow renders
+    transport = httpx.HTTPTransport(retries=0)
+    timeout = httpx.Timeout(connect=15.0, read=600.0, write=30.0, pool=15.0)
+    headers = {
+        &quot;Authorization&quot;: f&quot;Bearer {API_KEY}&quot;,
+        &quot;Content-Type&quot;: &quot;application/json&quot;,
+    }
+
+    with httpx.Client(transport=transport, timeout=timeout) as client:
+        resp = client.post(f&quot;{BASE_URL}/chat/completions&quot;, headers=headers, json=payload)
+        resp.raise_for_status()
+        body = resp.json()
+        content = str(body[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;] or &quot;&quot;)
+
+        match = AUDIO_URL_RE.search(content) or ANY_URL_RE.search(content)
+        if not match:
+            raise RuntimeError(f&quot;No downloadable audio URL found in response: {content[:300]}&quot;)
+        audio_url = match.group(0).rstrip(&quot;.,;]&quot;)
+
+        # Download immediately before the signed URL expires; never forward our API Bearer key to CDN
+        dl = client.get(audio_url, follow_redirects=True, timeout=120.0)
+        dl.raise_for_status()
+
+        dest = Path(output_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        tmp = dest.with_suffix(dest.suffix + &quot;.part&quot;)
+        tmp.write_bytes(dl.content)
+        tmp.replace(dest)
+        return dest</code></pre>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-21/body_02_benchmark_en.png" alt="3 Incompatible AI Audio Protocols and Production Failure Modes Solved" /><figcaption>3 Incompatible AI Audio Protocols and Production Failure Modes Solved</figcaption></figure>
+<hr />
+<h2 id="3-trap-2-wrapping-gemini-3-8-flash-tts-headerless-raw-pcm-into-standard-wav">3. Trap #2: Wrapping Gemini 3.8 Flash TTS Headerless Raw PCM (<code>audio/l16</code>) into Standard WAV</h2>
+<p><code>gemini-3.8-flash-tts</code> is ideal for crisp, fast narration across 130+ languages and 30 prebuilt voices (<code>Kore</code>, <code>Puck</code>, <code>Aoede</code>, <code>Charon</code>, <code>Fenrir</code>, etc.) — and it runs on the native Gemini <code>:generateContent</code> route (<code>POST https://lxmone.xyz/v1beta/models/gemini-3.8-flash-tts:generateContent</code>).</p>
+<p>The gotcha is the payload inside <code>candidates[0].content.parts[*].inlineData</code>:</p>
+<ul><li><code>mimeType</code> is <code>audio/l16; rate=24000; channels=1</code> (headerless 16-bit signed little-endian linear PCM).</li><li>If you decode the base64 bytes and write them straight to <code>voice.wav</code>, players and FFmpeg fail with <code>Invalid data found when processing input</code> (or interpret raw bytes as static) because the 44-byte RIFF/WAVE header is missing.</li></ul>
+<p>You do not need <code>pydub</code>, <code>scipy</code>, or <code>soundfile</code> to fix this. Python&#x27;s standard library <code>wave</code> module writes a spec-compliant WAV header in 5 lines — and dynamically parsing <code>rate=(\d+)</code> from <code>mimeType</code> keeps your script immune to future sample-rate changes:</p>
+<pre><code class="language-python">import base64
+import re
+import wave
+from pathlib import Path
+
+import httpx
+
+ORIGIN = &quot;https://lxmone.xyz&quot;
+RATE_RE = re.compile(r&quot;rate=(\d+)&quot;, re.IGNORECASE)
+
+
+def synthesize_gemini_tts_wav(
+    *,
+    text: str,
+    output_wav: str | Path,
+    voice_name: str = &quot;Kore&quot;,
+) -&gt; Path:
+    &quot;&quot;&quot;Call gemini-3.8-flash-tts and wrap raw audio/l16 PCM bytes into a valid WAV file.&quot;&quot;&quot;
+    url = f&quot;{ORIGIN}/v1beta/models/gemini-3.8-flash-tts:generateContent&quot;
+    payload = {
+        &quot;contents&quot;: [{&quot;parts&quot;: [{&quot;text&quot;: text.strip()}]}],
+        &quot;generationConfig&quot;: {
+            &quot;responseModalities&quot;: [&quot;AUDIO&quot;],
+            &quot;speechConfig&quot;: {
+                &quot;voiceConfig&quot;: {
+                    &quot;prebuiltVoiceConfig&quot;: {&quot;voiceName&quot;: voice_name}
+                }
+            },
+        },
+    }
+    headers = {
+        &quot;Authorization&quot;: f&quot;Bearer {API_KEY}&quot;,
+        &quot;Content-Type&quot;: &quot;application/json&quot;,
+    }
+
+    with httpx.Client(timeout=120.0) as client:
+        resp = client.post(url, headers=headers, json=payload)
+        resp.raise_for_status()
+        body = resp.json()
+
+    parts = body.get(&quot;candidates&quot;, [{}])[0].get(&quot;content&quot;, {}).get(&quot;parts&quot;, [])
+    inline = next((p.get(&quot;inlineData&quot;) for p in parts if isinstance(p, dict) and p.get(&quot;inlineData&quot;, {}).get(&quot;data&quot;)), None)
+    if not inline:
+        raise RuntimeError(f&quot;Missing inlineData audio in Gemini TTS response: {str(body)[:400]}&quot;)
+
+    pcm_bytes = base64.b64decode(inline[&quot;data&quot;])
+    mime_type = str(inline.get(&quot;mimeType&quot;) or &quot;audio/l16;rate=24000&quot;)
+    rate_match = RATE_RE.search(mime_type)
+    sample_rate = int(rate_match.group(1)) if rate_match else 24000
+
+    dest = Path(output_wav)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(&quot;.wav.part&quot;)
+    with wave.open(str(tmp), &quot;wb&quot;) as wf:
+        wf.setnchannels(1)          # mono
+        wf.setsampwidth(2)          # 16-bit signed L16 PCM (2 bytes/sample)
+        wf.setframerate(sample_rate)
+        wf.writeframes(pcm_bytes)
+    tmp.replace(dest)
+    return dest</code></pre>
+<hr />
+<h2 id="4-trap-3-async-omni-dubbing-mutual-exclusion-guardrails">4. Trap #3: Async Omni-Dubbing (<code>seed-audio-1.5</code>) &amp; Mutual-Exclusion Guardrails</h2>
+<p>When you need <strong>voice cloning from reference clips</strong>, <strong>direct video-conditioned dubbing</strong> (<code>seed-audio-1.5</code>), or <strong>long-form 10,000-character MP3 narration</strong> (<code>seed-tts-3.0</code>), the async queue lives at:</p>
+<ul><li>Submit: <code>POST https://lxmone.xyz/v1/audio/generations</code></li><li>Poll: <code>GET https://lxmone.xyz/v1/audio/tasks/{task_id}</code></li></ul>
+<p>Two production rules prevent avoidable 400 errors and duplicate spend:</p>
+<ol><li><strong>Mutual-exclusion pre-flight check (<code>seed-audio-1.5</code>)</strong>: You may pass up to 1 reference image (<code>reference_images</code>) <strong>OR</strong> up to 6 reference audio clips (<code>reference_audios</code>) + 1 reference video (<code>reference_videos</code>), <strong>never both in the same request</strong>. Validating this locally before making the network call saves an immediate rejection.</li><li><strong>Persist a <code>.audio_receipt.json</code> file on submit</strong>: Just like async video jobs, save <code>task_id</code> to disk immediately after <code>POST /v1/audio/generations</code> returns so a dropped network connection resumes <code>GET /v1/audio/tasks/{task_id}</code> instead of resubmitting a second billable job.</li></ol>
+<pre><code class="language-python">import hashlib
+import json
+import time
+from pathlib import Path
+from typing import Any, Literal
+
+import httpx
+
+
+def run_async_seed_audio(
+    *,
+    model: Literal[&quot;seed-audio-1.5&quot;, &quot;seed-tts-3.0&quot;],
+    text: str,
+    output_path: str | Path,
+    voice_id: str | None = None,
+    reference_images: list[str] | None = None,
+    reference_audios: list[str] | None = None,
+    reference_videos: list[str] | None = None,
+) -&gt; Path:
+    &quot;&quot;&quot;Submit and receipt-poll seed-audio-1.5 or seed-tts-3.0 via /v1/audio/generations.&quot;&quot;&quot;
+    ref_imgs = [u.strip() for u in (reference_images or []) if u.strip()]
+    ref_auds = [u.strip() for u in (reference_audios or []) if u.strip()]
+    ref_vids = [u.strip() for u in (reference_videos or []) if u.strip()]
+
+    if model == &quot;seed-audio-1.5&quot;:
+        if ref_imgs and (ref_auds or ref_vids):
+            raise ValueError(&quot;seed-audio-1.5: reference_images is mutually exclusive with reference_audios/reference_videos&quot;)
+        if len(ref_imgs) &gt; 1 or len(ref_auds) &gt; 6 or len(ref_vids) &gt; 1:
+            raise ValueError(&quot;seed-audio-1.5 limits exceeded (max 1 image OR 6 audio + 1 video)&quot;)
+
+    payload: dict[str, Any] = {&quot;model&quot;: model, &quot;prompt&quot;: text.strip()}
+    if voice_id:
+        payload[&quot;voice_id&quot;] = voice_id.strip()
+    if model == &quot;seed-audio-1.5&quot;:
+        if ref_imgs:
+            payload[&quot;reference_images&quot;] = ref_imgs
+        if ref_auds:
+            payload[&quot;reference_audios&quot;] = ref_auds
+        if ref_vids:
+            payload[&quot;reference_videos&quot;] = ref_vids
+
+    fingerprint = hashlib.sha256(json.dumps(payload, sort_keys=True).encode(&quot;utf-8&quot;)).hexdigest()
+    dest = Path(output_path)
+    receipt = Path(f&quot;{dest}.audio_receipt.json&quot;)
+    headers = {&quot;Authorization&quot;: f&quot;Bearer {API_KEY}&quot;, &quot;Content-Type&quot;: &quot;application/json&quot;}
+
+    with httpx.Client(transport=httpx.HTTPTransport(retries=0), timeout=90.0) as client:
+        task_id: str | None = None
+        if receipt.is_file():
+            saved = json.loads(receipt.read_text(encoding=&quot;utf-8&quot;))
+            if saved.get(&quot;fingerprint&quot;) == fingerprint and saved.get(&quot;task_id&quot;):
+                task_id = saved[&quot;task_id&quot;]
+
+        if not task_id:
+            resp = client.post(f&quot;{BASE_URL}/audio/generations&quot;, headers=headers, json=payload)
+            resp.raise_for_status()
+            created = resp.json()
+            data = created.get(&quot;data&quot;) if isinstance(created.get(&quot;data&quot;), dict) else created
+            task_id = data.get(&quot;id&quot;) or data.get(&quot;task_id&quot;)
+            if not task_id:
+                raise RuntimeError(f&quot;Missing task_id in audio response: {created}&quot;)
+            receipt.write_text(json.dumps({&quot;task_id&quot;: task_id, &quot;fingerprint&quot;: fingerprint}, indent=2), encoding=&quot;utf-8&quot;)
+
+        poll_headers = {&quot;Authorization&quot;: f&quot;Bearer {API_KEY}&quot;}
+        while True:
+            st = client.get(f&quot;{BASE_URL}/audio/tasks/{task_id}&quot;, headers=poll_headers)
+            st.raise_for_status()
+            sbody = st.json()
+            sdata = sbody.get(&quot;data&quot;) if isinstance(sbody.get(&quot;data&quot;), dict) else sbody
+            status = str(sdata.get(&quot;status&quot;, &quot;&quot;)).lower()
+
+            if status in {&quot;completed&quot;, &quot;succeeded&quot;, &quot;success&quot;}:
+                meta = sdata.get(&quot;metadata&quot;) if isinstance(sdata.get(&quot;metadata&quot;), dict) else {}
+                audio_url = meta.get(&quot;direct_url&quot;) or sdata.get(&quot;audio_url&quot;) or sdata.get(&quot;url&quot;)
+                if not audio_url:
+                    raise RuntimeError(f&quot;Audio task {task_id} completed without audio_url: {sdata}&quot;)
+                dl = client.get(audio_url, follow_redirects=True, timeout=120.0)
+                dl.raise_for_status()
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                tmp = dest.with_suffix(dest.suffix + &quot;.part&quot;)
+                tmp.write_bytes(dl.content)
+                tmp.replace(dest)
+                receipt.unlink(missing_ok=True)
+                return dest
+
+            if status in {&quot;failed&quot;, &quot;error&quot;, &quot;cancelled&quot;, &quot;canceled&quot;}:
+                receipt.unlink(missing_ok=True)
+                raise RuntimeError(f&quot;Audio task {task_id} {status}: {sdata.get(&#x27;error&#x27;) or sdata.get(&#x27;message&#x27;)}&quot;)
+
+            time.sleep(5)</code></pre>
+<hr />
+<h2 id="5-broadcast-grade-ffmpeg-mastering-sidechain-ducking-14-lufs-loudnorm">5. Broadcast-Grade FFmpeg Mastering: Sidechain Ducking + <code>-14 LUFS</code> Loudnorm</h2>
+<p>Once you have three local files — your silent AI video (<code>clip.mp4</code>), your narration track (<code>voice.wav</code> or <code>dub.mp3</code>), and your instrumental score (<code>bgm.mp3</code>) — avoid naive <code>amix=inputs=2</code>. Naive summing pushes combined peaks into hard clipping and buries spoken dialogue under drums and synth pads.</p>
+<p>Instead, wire an FFmpeg <strong><code>sidechaincompress</code></strong> filtergraph:</p>
+<ul><li>Split the narration into two copies (<code>[vo_mix]</code> and <code>[vo_sc]</code>).</li><li>Attenuate the raw BGM bed to <code>-10 dB</code> (<code>volume=0.32</code>), then feed <code>[vo_sc]</code> into <code>sidechaincompress</code> so the music automatically ducks another <code>10–12 dB</code> within <code>30ms</code> whenever speech begins and smoothly releases over <code>300ms</code> during pauses.</li><li>Sum <code>[vo_mix]</code> + <code>[bgm_ducked]</code>, apply EBU R128 loudness normalization (<code>loudnorm=I=-14:TP=-1.5:LRA=11</code> — the sweet spot for YouTube, TikTok, and Instagram Reels), and mux directly onto the video with <code>-c:v copy</code> (zero video re-encoding loss!).</li></ul>
+<pre><code class="language-python">import subprocess
+from pathlib import Path
+
+
+def master_audio_onto_video(
+    *,
+    video_mp4: str | Path,
+    voice_audio: str | Path,
+    bgm_audio: str | Path,
+    output_mp4: str | Path,
+) -&gt; Path:
+    &quot;&quot;&quot;Sidechain-duck BGM under narration, normalize to -14 LUFS, and mux without re-encoding video.&quot;&quot;&quot;
+    filter_complex = (
+        &quot;[1:a]aresample=48000,aformat=channel_layouts=stereo,asplit=2[vo_mix][vo_sc];&quot;
+        &quot;[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.32[bgm_bed];&quot;
+        &quot;[bgm_bed][vo_sc]sidechaincompress=&quot;
+        &quot;threshold=0.02:ratio=6:attack=30:release=300:makeup=1[bgm_ducked];&quot;
+        &quot;[vo_mix][bgm_ducked]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,&quot;
+        &quot;loudnorm=I=-14:TP=-1.5:LRA=11[master]&quot;
+    )
+
+    cmd = [
+        &quot;ffmpeg&quot;, &quot;-y&quot;,
+        &quot;-i&quot;, str(video_mp4),
+        &quot;-i&quot;, str(voice_audio),
+        &quot;-stream_loop&quot;, &quot;-1&quot;, &quot;-i&quot;, str(bgm_audio),
+        &quot;-filter_complex&quot;, filter_complex,
+        &quot;-map&quot;, &quot;0:v:0&quot;,
+        &quot;-map&quot;, &quot;[master]&quot;,
+        &quot;-c:v&quot;, &quot;copy&quot;,
+        &quot;-c:a&quot;, &quot;aac&quot;, &quot;-b:a&quot;, &quot;192k&quot;, &quot;-ar&quot;, &quot;48000&quot;,
+        &quot;-movflags&quot;, &quot;+faststart&quot;,
+        &quot;-shortest&quot;,
+        str(output_mp4),
+    ]
+    subprocess.run(cmd, check=True)
+    return Path(output_mp4)</code></pre>
+<p>Notice <code>-stream_loop -1</code> on the BGM input paired with <code>-shortest</code>: if your video is longer than a short instrumental loop, FFmpeg loops the bed cleanly and trims the master right at the video&#x27;s final frame without re-encoding a single video pixel.</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-21/body_03_detail_en.png" alt="Live 5-Model Audio Catalog and Zero-Subscription Integration Paths" /><figcaption>Live 5-Model Audio Catalog and Zero-Subscription Integration Paths</figcaption></figure>
+<hr />
+<h2 id="6-running-video-voice-dubbing-music-under-one-pay-as-you-go-key">6. Running Video, Voice, Dubbing &amp; Music Under One Pay-As-You-Go Key</h2>
+<p>The biggest hidden tax of building multi-modal creative pipelines is account sprawl — paying separate monthly subscriptions for a video generator, a TTS provider, a dubbing API, and a music platform.</p>
+<p>Everything shown in this article runs through one OpenAI-compatible + native gateway key:</p>
+<ul><li><strong>Python / Node REST</strong>: Point <code>LXMONE_API_KEY</code> at <code>https://lxmone.xyz</code> to access all 5 live audio models (<code>suno-v5.5</code>, <code>minimax-music-3</code>, <code>seed-audio-1.5</code>, <code>seed-tts-3.0</code>, <code>gemini-3.8-flash-tts</code>) alongside 48+ video models (<code>seedance2.5-720s</code>, <code>wan3.0-video</code>, <code>minimax-h3-8s</code>, <code>pixverse-v7</code>, <code>kling-4.5-preview</code>) and 24 image models (<code>seedream-5.5</code>, <code>gpt-image-2.6</code>, <code>Midjourney-v8.2</code>).</li><li><strong>Claude Code / Cursor / Cline (MCP Server)</strong>: Run <code>npx -y lxmone-mcp-server</code> (<a href="https://github.com/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">wyun100/lxmone-mcp-server</a>) — its built-in audio tools already wrap Gemini 24kHz PCM-&gt;WAV headers, poll Seed Audio/TTS tasks, and enforce 600s zero-retry timeouts for Suno v5.5 &amp; MiniMax Music 3.</li><li><strong>Live Zero-Auth Model Catalog &amp; Docs</strong>: <a href="https://lxmone.xyz/api/v1/docs/model-catalog" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/api/v1/docs/model-catalog</a> · <a href="https://lxmone.xyz/docs" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/docs</a></li><li><strong>Pay-As-You-Go API Key</strong>: <a href="https://lxmone.xyz/register" rel="noopener noreferrer" target="_blank">https://lxmone.xyz/register</a> (zero monthly subscription; top up via Alipay from 10 CNY or on-chain USDT/USDC from $2).</li></ul>
+<p><em>Disclosure: I maintain <code>lxmone.xyz</code>, <code>lxmone-mcp-server</code>, and <code>ComfyUI-WanYou-API</code>. All endpoints, input limits, PCM formats, and timeout contracts in this article were verified directly against the live zero-auth <code>/api/v1/docs/model-catalog</code> endpoint.</em></p>
+      <section class="post-cta-box">
+        <h3>Run These Workflows Yourself (Zero Local VRAM)</h3>
+        <p>Pay-as-you-go unified multimodal gateway supporting Alipay (CNY) and on-chain USDT / USDC (USD) with zero monthly subscription. All MCP &amp; ComfyUI nodes are MIT open-source.</p>
+        <div class="cta-actions">
+          <a class="cta-btn primary" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Create Account &amp; Get API Key</a>
+          <a class="cta-btn" href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">Read English API Docs</a>
+          <a class="cta-btn" href="https://github.com/wyun100/ComfyUI-WanYou-API/releases/download/v0.1.4/ComfyUI-WanYou-4-Studio-Workflows.zip" target="_blank" rel="noopener noreferrer">Download 4 Pure-English ComfyUI Workflows (ZIP)</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap">MIT Licensed open-source developer cookbook maintained by <a href="https://github.com/wyun100" target="_blank" rel="noopener noreferrer">wyun100</a>. Gateway docs: <a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">lxmone.xyz</a> · Visual infinite canvas: <a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">wyyl.pro</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS Feed</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>
