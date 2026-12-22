@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multi-Image Character &amp; Product Fusion via API: Seedream 5.5 (9 Refs), GPT-Image-2.6, Nano Banana 3 &amp; Async /v1/images/edits | AI Video &amp; Multimodal MCP Engineering Cookbook</title>
+  <meta name="description" content="Engineering guide to multi-image fusion via API: Seedream 5.5 (9 refs), GPT-Image-2.6 exact sizing, Nano Banana 3 RGBA/8K, Midjourney v8.2 &amp; async image tasks." />
+  <link rel="canonical" href="https://wyun100.github.io/ai-video-mcp-cookbook/posts/multi-image-character-and-product-fusion-seedream-55-gpt-image-26-nano-banana-3-async/" />
+  <link rel="alternate" type="application/rss+xml" title="AI Video &amp; Multimodal MCP Engineering Cookbook" href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Multi-Image Character &amp; Product Fusion via API: Seedream 5.5 (9 Refs), GPT-Image-2.6, Nano Banana 3 &amp; Async /v1/images/edits" />
+  <meta property="og:description" content="Engineering guide to multi-image fusion via API: Seedream 5.5 (9 refs), GPT-Image-2.6 exact sizing, Nano Banana 3 RGBA/8K, Midjourney v8.2 &amp; async image tasks." />
+  <meta property="og:url" content="https://wyun100.github.io/ai-video-mcp-cookbook/posts/multi-image-character-and-product-fusion-seedream-55-gpt-image-26-nano-banana-3-async/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-22/cover_devto_1000x420_en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Multi-Image Character &amp; Product Fusion via API: Seedream 5.5 (9 Refs), GPT-Image-2.6, Nano Banana 3 &amp; Async /v1/images/edits" />
+  <meta name="twitter:description" content="Engineering guide to multi-image fusion via API: Seedream 5.5 (9 refs), GPT-Image-2.6 exact sizing, Nano Banana 3 RGBA/8K, Midjourney v8.2 &amp; async image tasks." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-22/cover_devto_1000x420_en.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Multi-Image Character & Product Fusion via API: Seedream 5.5 (9 Refs), GPT-Image-2.6, Nano Banana 3 & Async /v1/images/edits", "description": "Engineering guide to multi-image fusion via API: Seedream 5.5 (9 refs), GPT-Image-2.6 exact sizing, Nano Banana 3 RGBA/8K, Midjourney v8.2 & async image tasks.", "image": ["https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-22/cover_devto_1000x420_en.png"], "datePublished": "2026-12-22T08:00:00Z", "dateModified": "2026-12-22T08:00:00Z", "author": {"@type": "Person", "name": "wyun100", "url": "https://github.com/wyun100"}, "publisher": {"@type": "Organization", "name": "lxmone.xyz", "url": "https://lxmone.xyz/"}, "mainEntityOfPage": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/multi-image-character-and-product-fusion-seedream-55-gpt-image-26-nano-banana-3-async/"}</script>
+  <style>:root {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #182242;
+  --text: #e7ecf7;
+  --muted: #9aa7c7;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --border: #243055;
+  --code-bg: #090e1a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+header.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+.brand { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -0.01em; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #fff; }
+.nav-links a.nav-cta {
+  background: var(--accent);
+  color: #0b1020;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 7px;
+}
+.nav-links a.nav-cta:hover { color: #0b1020; opacity: 0.92; text-decoration: none; }
+.post-cta-box {
+  margin-top: 34px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+}
+.post-cta-box h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; }
+.post-cta-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #fff;
+}
+.cta-btn.primary { background: var(--accent); color: #0b1020; border-color: transparent; }
+.cta-btn:hover { opacity: 0.92; text-decoration: none; }
+main { padding: 36px 0 64px; }
+.hero {
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  margin-bottom: 30px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.15s ease;
+}
+.post-card:hover { border-color: var(--accent); }
+.post-card img.card-cover { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+.post-card-body { padding: 20px 24px; }
+.post-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+.post-card h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; }
+.post-card p { margin: 0 0 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+article.post-article h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 14px; }
+article.post-article h2 { font-size: 1.45rem; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+article.post-article h3 { font-size: 1.15rem; margin: 24px 0 8px; color: #fff; }
+.article-cover { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 16px 0 26px; display: block; }
+figure.post-figure { margin: 24px 0; text-align: center; }
+figure.post-figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+figure.post-figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent-2);
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: #fff; font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 42px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}</style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">API Docs</a><a class="nav-cta" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Get API Key</a><a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">AI Canvas</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
+  <main class="wrap">
+    <article class="post-article">
+      <div class="post-meta">2026-12-22 · 12 min read · 2558 words</div>
+      <h1>Multi-Image Character &amp; Product Fusion via API: Seedream 5.5 (9 Refs), GPT-Image-2.6, Nano Banana 3 &amp; Async /v1/images/edits</h1>
+      <div class="tags"><span class="tag">#ai</span><span class="tag">#images</span><span class="tag">#api</span><span class="tag">#python</span></div>
+      <figure class="post-figure"><img class="article-cover" src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-22/cover_devto_1000x420_en.png" alt="Multi-Image Character &amp; Product Fusion via API: Seedream 5.5 (9 Refs), GPT-Image-2.6, Nano Banana 3 &amp; Async /v1/images/edits" /><figcaption>Multi-Image Character &amp; Product Fusion via API: Seedream 5.5 (9 Refs), GPT-Image-2.6, Nano Banana 3 &amp; Async /v1/images/edits</figcaption></figure>
+      <p>Generating a pretty standalone image from text is solved. Generating <strong>production keyframes where the exact same protagonist, exact same product geometry, and exact same lighting setup survive across 20 shots or 6 e-commerce detail banners</strong> is still where most automated pipelines fall apart.</p>
+<p>In real multi-image fusion workflows — short-drama storyboard keyframes, SKU campaign suites, and virtual lookbooks — engineers repeatedly hit four sharp operational traps:</p>
+<ol><li><strong>Routing reference edits to the wrong endpoint</strong>: Sending reference images to <code>/v1/images/generations</code> instead of <code>/v1/images/edits</code>, or writing local disk paths inside a JSON payload that a remote API server can never read.</li><li><strong>Silent pixel drift on rigid storefront slots</strong>: Requesting <code>1536x1024</code> or <code>1200x1200</code> for an ad banner and receiving an approximate aspect ratio that breaks downstream layout templates.</li><li><strong>Dirty background cutouts</strong>: Generating a flat RGB image and running a post-hoc segmentation model that chews up glass reflections, hair strands, or translucent shadows instead of emitting true RGBA transparency directly.</li><li><strong>Sync timeouts and double-billing on heavy 5–9 reference jobs</strong>: Letting a default 60-second HTTP timeout abort a high-resolution multi-plate render — then having retry middleware fire a second paid <code>POST</code> while the first job is still finishing.</li></ol>
+<p>In this guide, we build a complete <strong>Python 3.12 + httpx multi-image fusion pipeline</strong> across <strong>Seedream 5.5 (up to 9 refs)</strong>, <strong>Seedream 5.0 Pro (5 refs with failover)</strong>, <strong>GPT-Image-2.6 / <code>gpt-image-2.6-exact</code> / GPT-Image-2.5</strong>, <strong>Nano Banana 3 (native 8K + true RGBA + 14 aspect ratios)</strong>, and <strong>Midjourney v8.2 (5 refs, flat per-request)</strong> — backed by <strong>receipt-safe async image polling (<code>/v1/images/edits/async</code>)</strong> and <strong>12-hour signed URLs</strong> behind one API key.</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-22/body_01_workflow_en.png" alt="3 Production Multi-Image Fusion Tracks and 4-Step Async Persistence Pipeline" /><figcaption>3 Production Multi-Image Fusion Tracks and 4-Step Async Persistence Pipeline</figcaption></figure>
+<hr />
+<h2 id="1-live-multi-image-model-matrix">1. Live Multi-Image Model Matrix (Verified <code>2026-12-22</code>)</h2>
+<p>Every model ID and capability below is verified live against the zero-auth catalog at <code>GET https://lxmone.xyz/api/v1/docs/model-catalog</code> (<code>purpose == &quot;image&quot;</code>, <code>available == true</code>, 24 active image models total):</p>
+<div class="table-wrap"><table><thead><tr><th>Live Model ID</th><th>Reference Capacity</th><th>Output Tiers &amp; Aspect Ratios</th><th>Key Production Capability</th><th>Best Workload</th></tr></thead><tbody><tr><td><strong><code>seedream-5.5</code></strong></td><td>Up to <strong>9 reference images</strong></td><td><strong>1080p (1K)</strong> &amp; <strong>2K</strong> across 6 ratios (<code>1:1</code>, <code>16:9</code>, <code>9:16</code>, <code>4:3</code>, <code>3:4</code>, <code>21:9</code>)</td><td>High multi-plate consistency; sync &amp; async compatible</td><td>Short-drama master keyframes (cast + wardrobe + props + set)</td></tr><tr><td><strong><code>seedream-5.0-pro</code></strong></td><td>Up to <strong>5 reference images</strong></td><td><strong>1080p</strong> across 6 ratios (<code>1:1</code> to <code>21:9</code>)</td><td>Automatic primary/backup failover; async recommended for heavy edits</td><td>Batch studio renders needing automatic upstream failover</td></tr><tr><td><strong><code>gpt-image-2.6</code></strong> / <strong><code>gpt-image-2.6-exact</code></strong> / <strong><code>gpt-image-2.5</code></strong></td><td>Multi-image editing</td><td><strong>1K / 2K / 4K</strong> with automatic aspect-ratio normalization</td><td>Exact pixel dimension enforcement (Lanczos scale + center crop, zero pixel drift) &amp; high concurrency</td><td>E-commerce hero banners, ad creatives, exact-size UI assets</td></tr><tr><td><strong><code>nano-banana-3</code></strong></td><td>Multi-image editing</td><td>Native <strong>1K / 2K / 4K / 8K</strong> across <strong>14 aspect ratios</strong> (incl. <code>1:4</code>, <code>4:1</code>, <code>1:8</code>, <code>8:1</code>)</td><td><strong>True RGBA transparency</strong> &amp; lossless upscaling</td><td>Transparent SKU cutouts, ultra-wide web headers, print-grade 8K</td></tr><tr><td><strong><code>Midjourney-v8.2</code></strong></td><td>Up to <strong>5 reference images</strong></td><td><strong>1080p</strong> across 6 ratios (<code>1:1</code> to <code>21:9</code>)</td><td>Flat per-request billing on success; works on <code>/generations</code>, <code>/edits</code>, and <code>/async</code></td><td>Editorial moodboards, art-directed hero frames, stylized posters</td></tr><tr><td><strong><code>grok-imagine-image-2.0</code></strong></td><td>Text-to-image &amp; image-to-image</td><td><strong>1K</strong></td><td>Fast, lightweight single-pass generation &amp; edits</td><td>Rapid storyboard exploration and low-latency drafts</td></tr></tbody></table></div>
+<p>Instead of maintaining five vendor accounts and five mismatched SDKs, all 24 active image models share the same OpenAI-compatible base URL (<code>https://lxmone.xyz/v1</code>) and bearer authentication — and you can query live availability before routing so retired IDs never break your pipeline.</p>
+<hr />
+<h2 id="2-trap-1-v1-images-generations-vs-v1-images-edits">2. Trap #1: <code>/v1/images/generations</code> vs <code>/v1/images/edits</code> (JSON URLs vs Multipart <code>image[]</code>)</h2>
+<p>The most common integration mistake is treating text-to-image and multi-image fusion as the same endpoint:</p>
+<ul><li><strong><code>POST /v1/images/generations</code></strong> is strictly for <strong>text-to-image</strong>.</li><li><strong><code>POST /v1/images/edits</code></strong> is required for <strong>image-to-image, inpainting, and multi-image composition</strong>.</li></ul>
+<p>Even when engineers switch to <code>/v1/images/edits</code>, two subtle payload bugs cause immediate 400 errors:</p>
+<ol><li><strong>Passing local file paths inside JSON</strong>: A JSON body like <code>&quot;images&quot;: [&quot;/tmp/hero.png&quot;]</code> cannot be read by a remote API gateway. Public URLs must be direct, publicly reachable image files (not HTML preview pages or authenticated cloud drive views), or full <code>data:image/png;base64,...</code> data URLs.</li><li><strong>Overwriting form keys in multipart uploads</strong>: When uploading local PNG/JPEG/WebP files directly from disk, pass repeated <code>image[]</code> fields (repeated <code>image</code> fields are also accepted) so the server preserves your exact plate ordering (Plate 1 = subject identity, Plate 2 = outfit/product, Plate 3 = lighting/background).</li></ol>
+<p>Here is a clean Python 3.12 client that handles <strong>both</strong> public URL / data-URL JSON fusion and local <code>multipart/form-data</code> <code>image[]</code> uploads safely:</p>
+<pre><code class="language-python">from __future__ import annotations
+
+import mimetypes
+import os
+from pathlib import Path
+from typing import Any, Sequence
+
+import httpx
+
+BASE_URL = &quot;https://lxmone.xyz/v1&quot;
+API_KEY = os.environ[&quot;LXMONE_API_KEY&quot;]  # https://lxmone.xyz/register
+
+ALLOWED_MIMES = {&quot;image/png&quot;, &quot;image/jpeg&quot;, &quot;image/webp&quot;}
+
+
+def fuse_images_sync(
+    *,
+    model: str,
+    prompt: str,
+    source_urls: Sequence[str] | None = None,
+    local_files: Sequence[str | Path] | None = None,
+    size: str = &quot;1024x1024&quot;,
+    n: int = 1,
+    response_format: str = &quot;url&quot;,
+    extra_params: dict[str, Any] | None = None,
+    timeout_seconds: float = 180.0,
+) -&gt; dict[str, Any]:
+    &quot;&quot;&quot;Run synchronous /v1/images/edits via either JSON URLs or multipart image[] uploads.&quot;&quot;&quot;
+    if bool(source_urls) == bool(local_files):
+        raise ValueError(&quot;Provide either source_urls OR local_files (not both, not neither)&quot;)
+
+    # Zero automatic transport retries on paid POST endpoints to avoid duplicate charges
+    transport = httpx.HTTPTransport(retries=0)
+    timeout = httpx.Timeout(connect=15.0, read=timeout_seconds, write=60.0, pool=15.0)
+    headers = {&quot;Authorization&quot;: f&quot;Bearer {API_KEY}&quot;}
+
+    with httpx.Client(transport=transport, timeout=timeout) as client:
+        if source_urls:
+            payload: dict[str, Any] = {
+                &quot;model&quot;: model,
+                &quot;prompt&quot;: prompt.strip(),
+                &quot;images&quot;: list(source_urls),
+                &quot;size&quot;: size,
+                &quot;n&quot;: n,
+                &quot;response_format&quot;: response_format,
+            }
+            if extra_params:
+                payload.update(extra_params)
+
+            resp = client.post(
+                f&quot;{BASE_URL}/images/edits&quot;,
+                headers={**headers, &quot;Content-Type&quot;: &quot;application/json&quot;},
+                json=payload,
+            )
+            resp.raise_for_status()
+            return resp.json()
+
+        # Local disk upload path: use repeated image[] fields to preserve plate order
+        data: dict[str, str] = {
+            &quot;model&quot;: model,
+            &quot;prompt&quot;: prompt.strip(),
+            &quot;size&quot;: size,
+            &quot;n&quot;: str(n),
+            &quot;response_format&quot;: response_format,
+        }
+        if extra_params:
+            for k, v in extra_params.items():
+                data[k] = str(v)
+
+        handles = []
+        multipart_files = []
+        try:
+            for idx, raw_path in enumerate(local_files or []):
+                path = Path(raw_path)
+                if not path.is_file():
+                    raise FileNotFoundError(f&quot;Reference image not found: {path}&quot;)
+                mime, _ = mimetypes.guess_type(path.name)
+                if mime not in ALLOWED_MIMES:
+                    raise ValueError(f&quot;Unsupported MIME {mime!r} for {path.name}; use PNG, JPEG, or WebP&quot;)
+                fh = path.open(&quot;rb&quot;)
+                handles.append(fh)
+                multipart_files.append((&quot;image[]&quot;, (f&quot;plate_{idx + 1}_{path.name}&quot;, fh, mime)))
+
+            # Never set Content-Type manually for multipart; httpx writes the boundary automatically
+            resp = client.post(
+                f&quot;{BASE_URL}/images/edits&quot;,
+                headers=headers,
+                data=data,
+                files=multipart_files,
+            )
+            resp.raise_for_status()
+            return resp.json()
+        finally:
+            for fh in handles:
+                fh.close()</code></pre>
+<p>Notice two intentional safeguards in the function above:</p>
+<ul><li><strong>Never set <code>Content-Type: multipart/form-data</code> manually</strong> — <code>httpx</code> generates the exact boundary token automatically.</li><li><strong>Explicit <code>HTTPTransport(retries=0)</code></strong> — a network hiccup after the server already accepted the request will never trigger an accidental second bill.</li></ul>
+<hr />
+<h2 id="3-trap-2-exact-pixel-dimensions-true-rgba-cutouts">3. Trap #2: Exact Pixel Dimensions (<code>gpt-image-2.6-exact</code>) &amp; True RGBA Cutouts (<code>nano-banana-3</code>)</h2>
+<p>Even after multi-image fusion succeeds, two downstream layout bugs silently break automated e-commerce and UI pipelines:</p>
+<ol><li><strong>Pixel Drift</strong>: Standard image models often snap a requested <code>1200x628</code> or <code>1080x1440</code> banner to the nearest internal latent bucket (e.g., <code>1024x576</code> or <code>1024x1360</code>). Downstream storefront uploaders either reject the asset or crop off product copy. - <strong>Fix</strong>: Route strict-dimension jobs to <strong><code>gpt-image-2.6-exact</code></strong> or <strong><code>gpt-image-2.5</code></strong>, which apply high-quality Lanczos scaling and centered cropping server-side so the returned image strictly matches your requested <code>size</code> in pixels (up to 4K).</li><li><strong>Post-Hoc Matting Halos</strong>: Generating a product on a solid white background and running an open-source background remover afterwards frequently leaves white fringes around glass bottles, metallic wires, or fine hair. - <strong>Fix</strong>: Route transparent-asset jobs to <strong><code>nano-banana-3</code></strong>, which natively supports <strong>true RGBA transparency</strong>, <strong>14 aspect ratios</strong> (including ultra-wide <code>4:1</code> / <code>8:1</code> hero strips and tall <code>1:4</code> / <code>1:8</code> vertical ribbons), and native <strong>1K / 2K / 4K / 8K</strong> output with lossless upscaling.</li></ol>
+<p>Here is a lightweight routing helper that picks the right image model based on your pipeline requirements and verifies actual output dimensions and alpha channels with Pillow:</p>
+<pre><code class="language-python">from io import BytesIO
+from PIL import Image
+
+
+def choose_image_model(
+    *,
+    num_refs: int,
+    needs_rgba: bool = False,
+    needs_exact_pixels: bool = False,
+    needs_8k: bool = False,
+    stylized_editorial: bool = False,
+) -&gt; str:
+    &quot;&quot;&quot;Deterministic router across live lxmone.xyz image models.&quot;&quot;&quot;
+    if needs_rgba or needs_8k:
+        return &quot;nano-banana-3&quot;
+    if num_refs &gt;= 6:
+        if num_refs &gt; 9:
+            raise ValueError(&quot;seedream-5.5 supports up to 9 reference images per request&quot;)
+        return &quot;seedream-5.5&quot;
+    if needs_exact_pixels:
+        return &quot;gpt-image-2.6-exact&quot;
+    if stylized_editorial and num_refs &lt;= 5:
+        return &quot;Midjourney-v8.2&quot;
+    if num_refs &gt;= 2:
+        return &quot;seedream-5.5&quot;
+    return &quot;gpt-image-2.6&quot;
+
+
+def verify_image_contract(image_bytes: bytes, *, expect_rgba: bool = False, expect_size: tuple[int, int] | None = None) -&gt; dict[str, Any]:
+    &quot;&quot;&quot;Validate pixel dimensions and alpha channel before publishing downstream.&quot;&quot;&quot;
+    with Image.open(BytesIO(image_bytes)) as im:
+        info = {&quot;width&quot;: im.width, &quot;height&quot;: im.height, &quot;mode&quot;: im.mode, &quot;format&quot;: im.format}
+        if expect_rgba and &quot;A&quot; not in im.getbands():
+            raise AssertionError(f&quot;Expected RGBA alpha channel, got mode={im.mode}&quot;)
+        if expect_size and (im.width, im.height) != expect_size:
+            raise AssertionError(f&quot;Pixel drift detected: expected {expect_size}, got {(im.width, im.height)}&quot;)
+        return info</code></pre>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-22/body_02_benchmark_en.png" alt="4 Multi-Image API Failure Modes and Production Engineering Fixes" /><figcaption>4 Multi-Image API Failure Modes and Production Engineering Fixes</figcaption></figure>
+<hr />
+<h2 id="4-trap-3-long-multi-ref-timeouts-expiring-urls-async-image-tasks">4. Trap #3: Long Multi-Ref Timeouts &amp; Expiring URLs -&gt; Async Image Tasks (<code>/v1/images/edits/async</code>)</h2>
+<p>Synchronous image calls work well for fast 1K text-to-image jobs, but two realities hit you at scale:</p>
+<ol><li><strong>Multi-plate 2K/4K renders take longer</strong>: Fusing 5–9 high-resolution plates on <code>seedream-5.5</code>, <code>seedream-5.0-pro</code>, or <code>Midjourney-v8.2</code> can outlast aggressive reverse-proxy or serverless function timeouts.</li><li><strong>Synchronous upstream URLs are ephemeral</strong>: Temporary <code>data[].url</code> links from upstream providers expire quickly and may suffer cross-region download instability.</li></ol>
+<p>The clean engineering fix is <code>lxmone.xyz</code>&#x27;s <strong>asynchronous image task API</strong>:</p>
+<ul><li><strong>Submit text-to-image async</strong>: <code>POST /v1/images/generations/async</code> (same JSON payload as <code>/v1/images/generations</code>)</li><li><strong>Submit multi-image edit async</strong>: <code>POST /v1/images/edits/async</code> (same JSON or multipart payload as <code>/v1/images/edits</code>)</li><li><strong>Immediate response (<code>HTTP 202</code>)</strong>:</li></ul>
+<pre><code class="language-json">  {
+    &quot;task_id&quot;: &quot;imgtask_01j...&quot;,
+    &quot;status&quot;: &quot;processing&quot;,
+    &quot;poll_url&quot;: &quot;/v1/images/tasks/imgtask_01j...&quot;
+  }</code></pre>
+<ul><li><strong>Poll every 3 seconds</strong>: <code>GET /v1/images/tasks/{task_id}</code> (with the same API key)</li><li><strong>Terminal states</strong>: <code>processing</code> -&gt; <code>completed</code> or <code>failed</code>.</li><li><strong>Completed payload</strong>: <code>image_url</code> holds the first image and <code>result.data[].url</code> lists all generated images (note: async mode does not return <code>b64_json</code>). Outputs are stored on <code>lxmone.xyz</code> with <strong>key-free 12-hour signed URLs</strong>, so your download worker never forwards your <code>Authorization: Bearer</code> header to an external storage host.</li></ul>
+<p>Below is a production-ready async runner with <strong>local <code>.receipt.json</code> persistence</strong> so even if your Python script or CI job crashes mid-poll, re-running resumes the existing <code>task_id</code> with <strong>zero double-billing</strong>:</p>
+<pre><code class="language-python">from __future__ import annotations
+
+import json
+import os
+import time
+from pathlib import Path
+from typing import Any, Sequence
+
+import httpx
+
+BASE_URL = &quot;https://lxmone.xyz/v1&quot;
+API_KEY = os.environ[&quot;LXMONE_API_KEY&quot;]
+
+
+def run_async_image_fusion(
+    *,
+    model: str,
+    prompt: str,
+    source_urls: Sequence[str],
+    output_dir: str | Path,
+    receipt_path: str | Path,
+    size: str = &quot;16:9&quot;,
+    resolution: str = &quot;2K&quot;,
+    n: int = 1,
+    poll_interval_sec: float = 3.0,
+    max_wait_sec: float = 300.0,
+) -&gt; list[Path]:
+    &quot;&quot;&quot;Submit /v1/images/edits/async with crash-resumable receipt persistence and atomic downloads.&quot;&quot;&quot;
+    receipt_file = Path(receipt_path)
+    out_dir = Path(output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    receipt_file.parent.mkdir(parents=True, exist_ok=True)
+
+    auth_headers = {&quot;Authorization&quot;: f&quot;Bearer {API_KEY}&quot;}
+    post_transport = httpx.HTTPTransport(retries=0)  # Never auto-retry paid POST submission
+
+    # Step 1: Resume an existing task_id if a prior run crashed during polling
+    task_id: str | None = None
+    if receipt_file.is_file():
+        saved = json.loads(receipt_file.read_text(encoding=&quot;utf-8&quot;))
+        task_id = saved.get(&quot;task_id&quot;)
+
+    if not task_id:
+        payload: dict[str, Any] = {
+            &quot;model&quot;: model,
+            &quot;prompt&quot;: prompt.strip(),
+            &quot;images&quot;: list(source_urls),
+            &quot;size&quot;: size,
+            &quot;resolution&quot;: resolution,
+            &quot;n&quot;: n,
+        }
+        with httpx.Client(transport=post_transport, timeout=httpx.Timeout(connect=15.0, read=60.0, write=30.0, pool=15.0)) as client:
+            resp = client.post(
+                f&quot;{BASE_URL}/images/edits/async&quot;,
+                headers={**auth_headers, &quot;Content-Type&quot;: &quot;application/json&quot;},
+                json=payload,
+            )
+            resp.raise_for_status()
+            created = resp.json()
+            task_id = str(created.get(&quot;task_id&quot;) or created.get(&quot;id&quot;) or &quot;&quot;)
+            if not task_id:
+                raise RuntimeError(f&quot;Async submit succeeded but returned no task_id: {created}&quot;)
+            receipt_file.write_text(
+                json.dumps({&quot;task_id&quot;: task_id, &quot;model&quot;: model, &quot;submitted_at&quot;: time.time()}, indent=2),
+                encoding=&quot;utf-8&quot;,
+            )
+
+    # Step 2: Idempotent GET polling every 3 seconds
+    deadline = time.monotonic() + max_wait_sec
+    completed_body: dict[str, Any] | None = None
+    with httpx.Client(timeout=httpx.Timeout(connect=15.0, read=30.0, write=15.0, pool=15.0)) as client:
+        while time.monotonic() &lt; deadline:
+            poll = client.get(f&quot;{BASE_URL}/images/tasks/{task_id}&quot;, headers=auth_headers)
+            if poll.status_code in (429, 502, 503, 504):
+                time.sleep(poll_interval_sec * 2)
+                continue
+            poll.raise_for_status()
+            body = poll.json()
+            status = str(body.get(&quot;status&quot;, &quot;&quot;)).lower()
+
+            if status == &quot;completed&quot;:
+                completed_body = body
+                break
+            if status in (&quot;failed&quot;, &quot;error&quot;, &quot;cancelled&quot;):
+                err = body.get(&quot;error&quot;) or body.get(&quot;message&quot;) or body
+                raise RuntimeError(f&quot;Async image task {task_id} failed: {err}&quot;)
+
+            time.sleep(poll_interval_sec)
+
+        if completed_body is None:
+            raise TimeoutError(f&quot;Task {task_id} still processing after {max_wait_sec}s; re-run to resume via {receipt_file}&quot;)
+
+        # Step 3: Collect all signed URLs (key-free 12-hour retention) and download atomically
+        urls: list[str] = []
+        for item in (completed_body.get(&quot;result&quot;) or {}).get(&quot;data&quot;) or []:
+            if isinstance(item, dict) and item.get(&quot;url&quot;):
+                urls.append(str(item[&quot;url&quot;]))
+        if not urls and completed_body.get(&quot;image_url&quot;):
+            urls.append(str(completed_body[&quot;image_url&quot;]))
+        if not urls:
+            raise RuntimeError(f&quot;Completed task {task_id} returned no image URLs: {completed_body}&quot;)
+
+        saved_paths: list[Path] = []
+        for idx, img_url in enumerate(urls, start=1):
+            # Never send API Authorization headers when downloading signed CDN URLs
+            dl = client.get(img_url, follow_redirects=True, timeout=120.0)
+            dl.raise_for_status()
+            dest = out_dir / f&quot;{task_id}_{idx:02d}.png&quot;
+            tmp = dest.with_suffix(&quot;.png.part&quot;)
+            tmp.write_bytes(dl.content)
+            tmp.replace(dest)
+            saved_paths.append(dest)
+
+    receipt_file.unlink(missing_ok=True)
+    return saved_paths</code></pre>
+<hr />
+<h2 id="5-end-to-end-3-plate-fusion-video-keyframe-recipe">5. End-to-End 3-Plate Fusion -&gt; Video Keyframe Recipe (cURL + Python)</h2>
+<p>In both short-drama production and e-commerce commercials, the highest-leverage pattern is <strong>locking a master hero keyframe first with multi-plate image fusion</strong>, then feeding that single locked frame into an image-to-video model (<code>seedance-2.5-flash</code>, <code>wan3.0-video</code>, or <code>minimax-h3-8s</code>):</p>
+<ol><li><strong>Plate 1 (Character / SKU Anchor)</strong>: Front-facing character turnaround sheet or white-background studio product shot.</li><li><strong>Plate 2 (Outfit / Prop Swatch)</strong>: Close-up garment texture, accessory, or packaging detail.</li><li><strong>Plate 3 (Location / Lighting Plate)</strong>: Empty architectural set or lighting moodboard.</li></ol>
+<p>Here is the minimal <code>curl</code> equivalent to test <strong>3-plate async fusion on <code>seedream-5.5</code></strong> from any terminal in 10 seconds:</p>
+<pre><code class="language-bash"># 1. Submit 3-plate multi-image fusion asynchronously (HTTP 202)
+TASK_ID=$(curl -sS https://lxmone.xyz/v1/images/edits/async \
+  -H &quot;Authorization: Bearer $LXMONE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+    &quot;model&quot;: &quot;seedream-5.5&quot;,
+    &quot;prompt&quot;: &quot;Composite the explorer from image 1 wearing the cobalt jacket from image 2 inside the sunlit concrete atrium from image 3, crisp 50mm editorial photography, natural directional daylight&quot;,
+    &quot;images&quot;: [
+      &quot;https://example.com/plate1-character.png&quot;,
+      &quot;https://example.com/plate2-jacket.png&quot;,
+      &quot;https://example.com/plate3-atrium.png&quot;
+    ],
+    &quot;size&quot;: &quot;16:9&quot;,
+    &quot;resolution&quot;: &quot;2K&quot;,
+    &quot;n&quot;: 1
+  }&#x27; | python3 -c &quot;import sys, json; print(json.load(sys.stdin)[&#x27;task_id&#x27;])&quot;)
+
+# 2. Poll every 3 seconds until status == completed
+curl -sS &quot;https://lxmone.xyz/v1/images/tasks/${TASK_ID}&quot; \
+  -H &quot;Authorization: Bearer $LXMONE_API_KEY&quot;</code></pre>
+<p>And if you are uploading local product photos directly from disk instead of hosting them first, switch to <code>multipart/form-data</code> with repeated <code>image[]</code> fields:</p>
+<pre><code class="language-bash">curl -sS https://lxmone.xyz/v1/images/edits/async \
+  -H &quot;Authorization: Bearer $LXMONE_API_KEY&quot; \
+  -F &quot;model=gpt-image-2.6-exact&quot; \
+  -F &quot;prompt=Place the espresso tumbler from image 1 onto the travertine stone plinth from image 2 with soft Nordic studio rim lighting&quot; \
+  -F &quot;image[]=@./plates/tumbler.png;type=image/png&quot; \
+  -F &quot;image[]=@./plates/plinth.jpg;type=image/jpeg&quot; \
+  -F &quot;size=1536x1024&quot; \
+  -F &quot;n=1&quot;</code></pre>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-22/body_03_detail_en.png" alt="Live Multi-Image Model Capacity and Zero-Subscription Integration Paths" /><figcaption>Live Multi-Image Model Capacity and Zero-Subscription Integration Paths</figcaption></figure>
+<hr />
+<h2 id="6-plug-and-play-open-source-ecosystem">6. Plug-and-Play Open-Source Ecosystem (MCP, ComfyUI &amp; Live Catalog)</h2>
+<p>You do not need to rewrite this plumbing from scratch if you already work inside coding agents or ComfyUI:</p>
+<ul><li><strong>Live Zero-Auth Model Catalog</strong>: Fetch <a href="https://lxmone.xyz/api/v1/docs/model-catalog" rel="noopener noreferrer" target="_blank">lxmone.xyz/api/v1/docs/model-catalog</a> (<code>GET</code>, no API key required) to inspect live availability and <code>max_reference_images</code> across all 98 active image, video, audio, and LLM models before routing.</li><li><strong>Claude Code / Cursor / Cline MCP Server (MIT)</strong>: Run <code>npx -y lxmone-mcp-server</code> (<a href="https://github.com/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">github.com/wyun100/lxmone-mcp-server</a>) to generate fused keyframes and chain them straight into Seedance 2.5, Wan 3.0, or MiniMax H3 from your editor.</li><li><strong>ComfyUI Official Registry Nodes (MIT)</strong>: Run <code>comfy node install comfyui-wanyou-api</code> (<a href="https://github.com/wyun100/ComfyUI-WanYou-API" rel="noopener noreferrer" target="_blank">github.com/wyun100/ComfyUI-WanYou-API</a>) to run zero-VRAM multi-image fusion and 21-node e-commerce / short-drama graphs even on an 8 GB laptop.</li><li><strong>API Docs &amp; Pay-As-You-Go Key</strong>: Full interactive curl / JS / Python examples live at <a href="https://lxmone.xyz/docs/" rel="noopener noreferrer" target="_blank">lxmone.xyz/docs/</a>, and keys are pay-as-you-go with zero monthly subscription (Alipay from 10 CNY or on-chain USDT/USDC from $2) at <a href="https://lxmone.xyz/register" rel="noopener noreferrer" target="_blank">lxmone.xyz/register</a>.</li></ul>
+<hr />
+<p><em>Transparency note: I maintain <code>lxmone.xyz</code>, <code>lxmone-mcp-server</code>, and <code>ComfyUI-WanYou-API</code>. Every model ID, reference limit, and wire payload in this guide was verified against the live catalog on <code>2026-12-22</code>.</em></p>
+      <section class="post-cta-box">
+        <h3>Run These Workflows Yourself (Zero Local VRAM)</h3>
+        <p>Pay-as-you-go unified multimodal gateway supporting Alipay (CNY) and on-chain USDT / USDC (USD) with zero monthly subscription. All MCP &amp; ComfyUI nodes are MIT open-source.</p>
+        <div class="cta-actions">
+          <a class="cta-btn primary" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Create Account &amp; Get API Key</a>
+          <a class="cta-btn" href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">Read English API Docs</a>
+          <a class="cta-btn" href="https://github.com/wyun100/ComfyUI-WanYou-API/releases/download/v0.1.4/ComfyUI-WanYou-4-Studio-Workflows.zip" target="_blank" rel="noopener noreferrer">Download 4 Pure-English ComfyUI Workflows (ZIP)</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap">MIT Licensed open-source developer cookbook maintained by <a href="https://github.com/wyun100" target="_blank" rel="noopener noreferrer">wyun100</a>. Gateway docs: <a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">lxmone.xyz</a> · Visual infinite canvas: <a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">wyyl.pro</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS Feed</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>

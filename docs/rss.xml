@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Multi-Image Character &amp; Product Fusion via API: Seedream 5.5 (9 Refs), GPT-Image-2.6, Nano Banana 3 &amp; Async /v1/images/edits</title>
+      <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/multi-image-character-and-product-fusion-seedream-55-gpt-image-26-nano-banana-3-async/</link>
+      <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/multi-image-character-and-product-fusion-seedream-55-gpt-image-26-nano-banana-3-async/</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Engineering guide to multi-image fusion via API: Seedream 5.5 (9 refs), GPT-Image-2.6 exact sizing, Nano Banana 3 RGBA/8K, Midjourney v8.2 &amp; async image tasks.</description>
+    </item>
+    <item>
       <title>Automated AI Video Audio Post-Production: Suno v5.5, MiniMax Music 3, Seed Audio 1.5, Gemini 3.8 Flash TTS &amp; FFmpeg Ducking</title>
       <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/automated-ai-video-audio-pipeline-suno-minimax-seed-audio-gemini-tts-ffmpeg/</link>
       <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/automated-ai-video-audio-pipeline-suno-minimax-seed-audio-gemini-tts-ffmpeg/</guid>
