@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Beyond 15-Second AI Clips: Engineering 30s-60s Multi-Reference Video Pipelines with PixVerse v7, HappyWan, Kling 4.5 &amp; Flat-Rate Cost Routing</title>
+      <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/beyond-15-second-ai-clips-30s-60s-multi-reference-video-pixverse-happywan-kling-seedance/</link>
+      <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/beyond-15-second-ai-clips-30s-60s-multi-reference-video-pixverse-happywan-kling-seedance/</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Build 30s-60s single-take AI video pipelines with PixVerse v7 (60s), HappyWan (45s/50 refs), Kling 4.5, Seedance 2.5 &amp; flat-rate vs per-second cost routing.</description>
+    </item>
+    <item>
       <title>Multi-Image Character &amp; Product Fusion via API: Seedream 5.5 (9 Refs), GPT-Image-2.6, Nano Banana 3 &amp; Async /v1/images/edits</title>
       <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/multi-image-character-and-product-fusion-seedream-55-gpt-image-26-nano-banana-3-async/</link>
       <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/multi-image-character-and-product-fusion-seedream-55-gpt-image-26-nano-banana-3-async/</guid>

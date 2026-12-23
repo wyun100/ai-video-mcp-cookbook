@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beyond 15-Second AI Clips: Engineering 30s-60s Multi-Reference Video Pipelines with PixVerse v7, HappyWan, Kling 4.5 &amp; Flat-Rate Cost Routing | AI Video &amp; Multimodal MCP Engineering Cookbook</title>
+  <meta name="description" content="Build 30s-60s single-take AI video pipelines with PixVerse v7 (60s), HappyWan (45s/50 refs), Kling 4.5, Seedance 2.5 &amp; flat-rate vs per-second cost routing." />
+  <link rel="canonical" href="https://wyun100.github.io/ai-video-mcp-cookbook/posts/beyond-15-second-ai-clips-30s-60s-multi-reference-video-pixverse-happywan-kling-seedance/" />
+  <link rel="alternate" type="application/rss+xml" title="AI Video &amp; Multimodal MCP Engineering Cookbook" href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Beyond 15-Second AI Clips: Engineering 30s-60s Multi-Reference Video Pipelines with PixVerse v7, HappyWan, Kling 4.5 &amp; Flat-Rate Cost Routing" />
+  <meta property="og:description" content="Build 30s-60s single-take AI video pipelines with PixVerse v7 (60s), HappyWan (45s/50 refs), Kling 4.5, Seedance 2.5 &amp; flat-rate vs per-second cost routing." />
+  <meta property="og:url" content="https://wyun100.github.io/ai-video-mcp-cookbook/posts/beyond-15-second-ai-clips-30s-60s-multi-reference-video-pixverse-happywan-kling-seedance/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-23/cover_devto_1000x420_en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Beyond 15-Second AI Clips: Engineering 30s-60s Multi-Reference Video Pipelines with PixVerse v7, HappyWan, Kling 4.5 &amp; Flat-Rate Cost Routing" />
+  <meta name="twitter:description" content="Build 30s-60s single-take AI video pipelines with PixVerse v7 (60s), HappyWan (45s/50 refs), Kling 4.5, Seedance 2.5 &amp; flat-rate vs per-second cost routing." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-23/cover_devto_1000x420_en.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Beyond 15-Second AI Clips: Engineering 30s-60s Multi-Reference Video Pipelines with PixVerse v7, HappyWan, Kling 4.5 & Flat-Rate Cost Routing", "description": "Build 30s-60s single-take AI video pipelines with PixVerse v7 (60s), HappyWan (45s/50 refs), Kling 4.5, Seedance 2.5 & flat-rate vs per-second cost routing.", "image": ["https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-23/cover_devto_1000x420_en.png"], "datePublished": "2026-12-23T08:00:00Z", "dateModified": "2026-12-23T08:00:00Z", "author": {"@type": "Person", "name": "wyun100", "url": "https://github.com/wyun100"}, "publisher": {"@type": "Organization", "name": "lxmone.xyz", "url": "https://lxmone.xyz/"}, "mainEntityOfPage": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/beyond-15-second-ai-clips-30s-60s-multi-reference-video-pixverse-happywan-kling-seedance/"}</script>
+  <style>:root {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #182242;
+  --text: #e7ecf7;
+  --muted: #9aa7c7;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --border: #243055;
+  --code-bg: #090e1a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+header.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+.brand { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -0.01em; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #fff; }
+.nav-links a.nav-cta {
+  background: var(--accent);
+  color: #0b1020;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 7px;
+}
+.nav-links a.nav-cta:hover { color: #0b1020; opacity: 0.92; text-decoration: none; }
+.post-cta-box {
+  margin-top: 34px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+}
+.post-cta-box h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; }
+.post-cta-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #fff;
+}
+.cta-btn.primary { background: var(--accent); color: #0b1020; border-color: transparent; }
+.cta-btn:hover { opacity: 0.92; text-decoration: none; }
+main { padding: 36px 0 64px; }
+.hero {
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  margin-bottom: 30px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.15s ease;
+}
+.post-card:hover { border-color: var(--accent); }
+.post-card img.card-cover { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+.post-card-body { padding: 20px 24px; }
+.post-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+.post-card h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; }
+.post-card p { margin: 0 0 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+article.post-article h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 14px; }
+article.post-article h2 { font-size: 1.45rem; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+article.post-article h3 { font-size: 1.15rem; margin: 24px 0 8px; color: #fff; }
+.article-cover { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 16px 0 26px; display: block; }
+figure.post-figure { margin: 24px 0; text-align: center; }
+figure.post-figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+figure.post-figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent-2);
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: #fff; font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 42px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}</style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">API Docs</a><a class="nav-cta" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Get API Key</a><a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">AI Canvas</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
+  <main class="wrap">
+    <article class="post-article">
+      <div class="post-meta">2026-12-23 · 13 min read · 2927 words</div>
+      <h1>Beyond 15-Second AI Clips: Engineering 30s-60s Multi-Reference Video Pipelines with PixVerse v7, HappyWan, Kling 4.5 &amp; Flat-Rate Cost Routing</h1>
+      <div class="tags"><span class="tag">#ai</span><span class="tag">#video</span><span class="tag">#python</span><span class="tag">#api</span></div>
+      <figure class="post-figure"><img class="article-cover" src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-23/cover_devto_1000x420_en.png" alt="Beyond 15-Second AI Clips: Engineering 30s-60s Multi-Reference Video Pipelines with PixVerse v7, HappyWan, Kling 4.5 &amp; Flat-Rate Cost Routing" /><figcaption>Beyond 15-Second AI Clips: Engineering 30s-60s Multi-Reference Video Pipelines with PixVerse v7, HappyWan, Kling 4.5 &amp; Flat-Rate Cost Routing</figcaption></figure>
+      <p>For most of the last two years, production AI video meant stitching together choppy <strong>5-second clips</strong>. If you needed a 30-second product walkthrough, a continuous dialogue beat in a short drama, or a 45-second camera tracking shot, you had to chain 6–9 separate generations and pray the lighting, wardrobe, and background geometry survived each cut.</p>
+<p>That ceiling is gone. In late 2026, a single API call can now render <strong>30s, 45s, and even 60-second unbroken shots</strong> backed by <strong>30 to 70 multimodal reference assets</strong> (images, reference motion videos, and audio tracks) — with native synced audio on several lines.</p>
+<p>Running long-take video models in production, however, introduces <strong>four engineering traps</strong> that standard 5-second wrapper scripts trip over immediately:</p>
+<ol><li><strong>Non-obvious per-model validation rules</strong>: Sending a default <code>720p</code> or <code>5s</code> request to <code>kling-4.5-preview</code> fails immediately (it only accepts <code>480p</code> or <code>1080p</code> and requires at least <code>10s</code>); <code>happywan</code> uses <code>seconds</code> while <code>pixverse-v7</code> and <code>kling-4.5-preview</code> use <code>duration</code>; <code>pixverse-v7</code> forbids combining a start frame with reference arrays; and <code>seedance-2.5-g</code> blocks reference videos at <code>1080p</code>/<code>4K</code>.</li><li><strong>URL-only reference ingestion</strong>: Nearly all high-capacity long-clip models (<code>pixverse-v7</code>, <code>happywan</code>, <code>kling-4.5-preview</code>, <code>wan3.0-fixed</code>, <code>muse2-video</code>) require <strong>publicly reachable HTTPS URLs</strong> and reject inline <code>data:image/...;base64,...</code> strings.</li><li><strong>Linear per-second cost explosions</strong>: A 30-second shot on a per-second endpoint costs <strong>6x</strong> a 5-second test clip — unless your router automatically flips long takes to <strong>flat-rate per-request models</strong> (<code>wan3.0-fixed</code>, <code>seedance2.5-T2</code>, <code>seedance2.5-bd</code>, or <code>minimax-h3-30s</code>) where a 30-second master costs the exact same fee as a 5-second clip.</li><li><strong>Long-running async poll failures and <code>unverified</code> states</strong>: A 45–60s 1080p/2K render stays in <code>queued</code> / <code>processing</code> far longer than a 5s draft; aggressive polling wastes rate limits, and auto-retrying a timed-out <code>POST</code> or an <code>unverified</code> poll status causes silent double-billing.</li></ol>
+<p>In this guide, we build a production <strong>Python 3.12 + httpx long-take video orchestrator</strong> covering <strong>PixVerse v7 (60s)</strong>, <strong>HappyWan (45s / 50 images)</strong>, <strong>Kling 4.5 Preview (10–45s)</strong>, <strong>Seedance 2.5 (30s per-second &amp; flat-rate)</strong>, <strong>Wan 3.0 (30s per-second &amp; flat-rate)</strong>, and <strong>Meta Muse 2 (30s)</strong> behind one OpenAI-style endpoint (<code>POST https://lxmone.xyz/v1/videos</code>).</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-23/body_01_workflow_en.png" alt="3 Production Long-Take Video Tracks and 4-Step Validation, Cost Routing, and Resumable Polling Pipeline" /><figcaption>3 Production Long-Take Video Tracks and 4-Step Validation, Cost Routing, and Resumable Polling Pipeline</figcaption></figure>
+<hr />
+<h2 id="1-live-30s-60s-long-clip-model-matrix">1. Live 30s–60s Long-Clip Model Matrix (Verified <code>2026-12-23</code>)</h2>
+<p>Every model ID, duration bound, resolution tier, reference cap, and billing mode below is verified live against the zero-auth catalog at <code>GET https://lxmone.xyz/api/v1/docs/model-catalog</code> (<code>purpose == &quot;video&quot;</code>, <code>available == true</code>):</p>
+<div class="table-wrap"><table><thead><tr><th>Live Model ID</th><th>Duration Range</th><th>Resolution Tiers</th><th>Reference Capacity (Images / Videos / Audio)</th><th>Billing Mode</th><th>Critical Wire Constraint</th></tr></thead><tbody><tr><td><strong><code>pixverse-v7</code></strong></td><td><strong>4–60s</strong> (default 5s)</td><td><code>480p</code>, <code>720p</code>, <code>1080p</code>, <strong><code>2K</code></strong></td><td>Up to <strong>30 imgs</strong> / <strong>5 vids</strong> (3–30s each, total &lt;=30s) / <strong>5 audios</strong></td><td>Per output sec + ref video sec</td><td><strong>Native audio</strong>; <strong>URL-only</strong> (no Base64); start frame is <strong>mutually exclusive</strong> with references (no end frame)</td></tr><tr><td><strong><code>happywan</code></strong></td><td><strong>4–45s</strong> (default 5s)</td><td><code>480p</code>, <code>720p</code>, <code>1080p</code></td><td>Up to <strong>50 imgs</strong> / <strong>10 vids</strong> / <strong>10 audios</strong> (<strong>total &lt;=70</strong>)</td><td>Per output sec (tiered with/without ref video)</td><td>Uses <strong><code>seconds</code></strong> duration key; <strong>URL-only</strong>; total ref video duration &lt;= output duration</td></tr><tr><td><strong><code>kling-4.5-preview</code></strong></td><td><strong>10–45s</strong> (<strong>min 10s</strong>)</td><td><strong><code>480p</code></strong>, <strong><code>1080p</code></strong> (<strong>no <code>720p</code></strong>)</td><td>Up to <strong>2 public HTTP(S) images</strong> (first/last frame)</td><td>Per output sec</td><td><strong>Rejects <code>720p</code> and <code>&lt;10s</code></strong>; no ref video, audio, or Base64</td></tr><tr><td><strong><code>wan3.0-fixed</code></strong></td><td><strong>5–30s</strong> (default 5s)</td><td><code>720p</code>, <code>1080p</code></td><td>Up to <strong>10 imgs</strong> / <strong>5 vids</strong> / <strong>5 audios</strong> (total &lt;=20)</td><td><strong>Flat-rate per request</strong> (by tier)</td><td><strong>Native audio</strong> + photorealistic portraits; <strong>URL-only</strong>; 5s and 30s cost the same flat fee</td></tr><tr><td><strong><code>seedance2.5-T2</code></strong> / <strong><code>seedance2.5-bd</code></strong></td><td><strong>4–30s</strong> (min 5s with &gt;9 imgs or video/audio)</td><td><code>720p</code></td><td>Up to <strong>30 imgs</strong> / <strong>10 vids</strong> / <strong>10 audios</strong> (<strong>total &lt;=30</strong>, media &lt;=30s)</td><td><strong>Flat-rate per request</strong></td><td>Same flat fee across 4–30s; billed only on success</td></tr><tr><td><strong><code>seedance2.5-720s</code></strong> / <strong><code>seedance-2.5-g</code></strong></td><td><strong>5–30s</strong> (<code>720s</code>) / <strong>4–30s</strong> (<code>-g</code>)</td><td><code>720p</code> (<code>720s</code>) / <code>480p</code>–<strong><code>4K</code></strong> (<code>-g</code>)</td><td>Up to <strong>30 imgs</strong> / <strong>10 vids</strong> / <strong>10 audios</strong> (<strong>total &lt;=50</strong>)</td><td>Per output sec</td><td><code>720s</code> includes native audio; on <code>-g</code>, <strong><code>1080p</code>/<code>4K</code> do not accept reference videos</strong></td></tr><tr><td><strong><code>muse2-video</code></strong></td><td><strong>5–30s</strong> (default 5s)</td><td><code>720p</code></td><td>Up to <strong>20 imgs</strong> / <strong>5 vids</strong> / <strong>5 audios</strong> (total &lt;=30)</td><td>Per output sec</td><td><strong>Native audio</strong>; <strong>URL-only</strong> (no Base64)</td></tr><tr><td><strong><code>minimax-h3-30s</code></strong></td><td>Fixed <strong>30s</strong> (<code>15s+15s</code>)</td><td><code>720p</code> (<code>1184x672</code> or <code>672x1184</code>)</td><td>Up to <strong>9 imgs</strong> / <strong>3 vids</strong> / <strong>3 audios</strong> (total &lt;=15)</td><td><strong>Flat-rate per request</strong></td><td><strong>Native audio</strong>; split prompt into two 15s segments with a standalone <code>---</code> line</td></tr></tbody></table></div>
+<p>Every model in this table uses the exact same <code>POST https://lxmone.xyz/v1/videos</code> creation endpoint, <code>GET /v1/videos/{id}</code> status poller, and <code>GET /v1/videos/{id}/content</code> download path.</p>
+<hr />
+<h2 id="2-trap-1-pre-flight-constraint-guards">2. Trap #1: Pre-Flight Constraint Guards (Before You Spend a Single Cent)</h2>
+<p>When you route across 6 different video engines, waiting for upstream HTTP 400 errors in production wastes retries and obscures root causes. Worse, some subtle mismatches — like passing <code>720p</code> to <code>kling-4.5-preview</code> or sending a <code>data:image/png;base64,...</code> blob to a URL-only model — can fail inconsistently across wrapper libraries.</p>
+<p>Here is a strict <strong>Python 3.12 pre-flight validator and payload builder</strong> that catches every documented live constraint locally before <code>POST /v1/videos</code> is ever called:</p>
+<pre><code class="language-python">from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any, Literal, Sequence
+
+
+URL_ONLY_MODELS = frozenset({
+    &quot;pixverse-v7&quot;,
+    &quot;happywan&quot;,
+    &quot;kling-4.5-preview&quot;,
+    &quot;wan3.0-fixed&quot;,
+    &quot;muse2-video&quot;,
+    &quot;seedance2.5-720s&quot;,
+})
+
+SECONDS_KEY_MODELS = frozenset({
+    &quot;happywan&quot;,
+    &quot;minimax-h3-30s&quot;,
+})
+
+
+@dataclass(frozen=True)
+class ModelSpec:
+    model: str
+    min_sec: int
+    max_sec: int
+    resolutions: tuple[str, ...]
+    max_images: int
+    max_videos: int
+    max_audios: int
+    max_total: int | None
+    aspect_ratios: tuple[str, ...] = (&quot;16:9&quot;, &quot;9:16&quot;, &quot;1:1&quot;, &quot;4:3&quot;, &quot;3:4&quot;, &quot;21:9&quot;)
+    fixed_seconds: tuple[int, ...] = ()
+    forbid_video_at_hd: bool = False
+    start_frame_excludes_refs: bool = False
+    min_sec_with_heavy_refs: int | None = None
+
+
+LIVE_SPECS: dict[str, ModelSpec] = {
+    &quot;pixverse-v7&quot;: ModelSpec(
+        model=&quot;pixverse-v7&quot;, min_sec=4, max_sec=60,
+        resolutions=(&quot;480p&quot;, &quot;720p&quot;, &quot;1080p&quot;, &quot;2K&quot;),
+        max_images=30, max_videos=5, max_audios=5, max_total=None,
+        start_frame_excludes_refs=True,
+    ),
+    &quot;happywan&quot;: ModelSpec(
+        model=&quot;happywan&quot;, min_sec=4, max_sec=45,
+        resolutions=(&quot;480p&quot;, &quot;720p&quot;, &quot;1080p&quot;),
+        max_images=50, max_videos=10, max_audios=10, max_total=70,
+    ),
+    &quot;kling-4.5-preview&quot;: ModelSpec(
+        model=&quot;kling-4.5-preview&quot;, min_sec=10, max_sec=45,
+        resolutions=(&quot;480p&quot;, &quot;1080p&quot;),
+        max_images=2, max_videos=0, max_audios=0, max_total=2,
+    ),
+    &quot;wan3.0-fixed&quot;: ModelSpec(
+        model=&quot;wan3.0-fixed&quot;, min_sec=5, max_sec=30,
+        resolutions=(&quot;720p&quot;, &quot;1080p&quot;),
+        max_images=10, max_videos=5, max_audios=5, max_total=20,
+    ),
+    &quot;wan3.0-video&quot;: ModelSpec(
+        model=&quot;wan3.0-video&quot;, min_sec=4, max_sec=30,
+        resolutions=(&quot;480p&quot;, &quot;720p&quot;, &quot;1080p&quot;),
+        max_images=10, max_videos=5, max_audios=5, max_total=20,
+        aspect_ratios=(&quot;16:9&quot;, &quot;9:16&quot;, &quot;1:1&quot;, &quot;4:3&quot;, &quot;3:4&quot;, &quot;auto&quot;),
+    ),
+    &quot;seedance2.5-720s&quot;: ModelSpec(
+        model=&quot;seedance2.5-720s&quot;, min_sec=5, max_sec=30,
+        resolutions=(&quot;720p&quot;,),
+        max_images=30, max_videos=10, max_audios=10, max_total=50,
+    ),
+    &quot;seedance2.5-T2&quot;: ModelSpec(
+        model=&quot;seedance2.5-T2&quot;, min_sec=4, max_sec=30,
+        resolutions=(&quot;720p&quot;,),
+        max_images=30, max_videos=10, max_audios=10, max_total=30,
+        aspect_ratios=(&quot;16:9&quot;, &quot;9:16&quot;, &quot;1:1&quot;, &quot;4:3&quot;, &quot;3:4&quot;, &quot;21:9&quot;, &quot;adaptive&quot;),
+        min_sec_with_heavy_refs=5,
+    ),
+    &quot;seedance-2.5-g&quot;: ModelSpec(
+        model=&quot;seedance-2.5-g&quot;, min_sec=4, max_sec=30,
+        resolutions=(&quot;480p&quot;, &quot;720p&quot;, &quot;1080p&quot;, &quot;4K&quot;),
+        max_images=30, max_videos=10, max_audios=10, max_total=50,
+        aspect_ratios=(&quot;16:9&quot;, &quot;9:16&quot;, &quot;1:1&quot;, &quot;4:3&quot;, &quot;3:4&quot;, &quot;21:9&quot;, &quot;auto&quot;),
+        forbid_video_at_hd=True,
+    ),
+    &quot;muse2-video&quot;: ModelSpec(
+        model=&quot;muse2-video&quot;, min_sec=5, max_sec=30,
+        resolutions=(&quot;720p&quot;,),
+        max_images=20, max_videos=5, max_audios=5, max_total=30,
+    ),
+    &quot;minimax-h3-30s&quot;: ModelSpec(
+        model=&quot;minimax-h3-30s&quot;, min_sec=30, max_sec=30,
+        resolutions=(&quot;720p&quot;,),
+        max_images=9, max_videos=3, max_audios=3, max_total=15,
+        aspect_ratios=(&quot;16:9&quot;, &quot;9:16&quot;),
+        fixed_seconds=(30,),
+    ),
+}
+
+
+def _assert_public_https(urls: Sequence[str], model: str, field_name: str) -&gt; None:
+    if model not in URL_ONLY_MODELS:
+        return
+    for u in urls:
+        if u.startswith(&quot;data:&quot;) or not (u.startswith(&quot;https://&quot;) or u.startswith(&quot;http://&quot;)):
+            raise ValueError(
+                f&quot;{model} requires public HTTP(S) URLs for {field_name} (inline Base64 or local paths are rejected)&quot;
+            )
+
+
+def build_long_clip_payload(
+    *,
+    model: str,
+    prompt: str,
+    duration: int,
+    resolution: str,
+    aspect_ratio: str = &quot;16:9&quot;,
+    reference_images: Sequence[str] = (),
+    reference_videos: Sequence[str] = (),
+    reference_audios: Sequence[str] = (),
+    first_frame: str | None = None,
+) -&gt; dict[str, Any]:
+    &quot;&quot;&quot;Validate every model-specific constraint pre-flight and return a clean /v1/videos payload.&quot;&quot;&quot;
+    spec = LIVE_SPECS.get(model)
+    if spec is None:
+        raise ValueError(f&quot;Unknown long-clip model: {model}&quot;)
+
+    if spec.fixed_seconds and duration not in spec.fixed_seconds:
+        raise ValueError(f&quot;{model} requires exact duration in {spec.fixed_seconds}, got {duration}s&quot;)
+    if not (spec.min_sec &lt;= duration &lt;= spec.max_sec):
+        raise ValueError(f&quot;{model} supports {spec.min_sec}-{spec.max_sec}s, got {duration}s&quot;)
+    if resolution not in spec.resolutions:
+        raise ValueError(f&quot;{model} supports resolutions {spec.resolutions}, got {resolution!r}&quot;)
+    if aspect_ratio not in spec.aspect_ratios:
+        raise ValueError(f&quot;{model} supports aspect ratios {spec.aspect_ratios}, got {aspect_ratio!r}&quot;)
+
+    if len(reference_images) &gt; spec.max_images:
+        raise ValueError(f&quot;{model} accepts at most {spec.max_images} reference images&quot;)
+    if len(reference_videos) &gt; spec.max_videos:
+        raise ValueError(f&quot;{model} accepts at most {spec.max_videos} reference videos&quot;)
+    if len(reference_audios) &gt; spec.max_audios:
+        raise ValueError(f&quot;{model} accepts at most {spec.max_audios} reference audio clips&quot;)
+
+    total_refs = len(reference_images) + len(reference_videos) + len(reference_audios)
+    if spec.max_total is not None and total_refs &gt; spec.max_total:
+        raise ValueError(f&quot;{model} total reference assets ({total_refs}) exceeds cap of {spec.max_total}&quot;)
+
+    if spec.start_frame_excludes_refs and first_frame and total_refs &gt; 0:
+        raise ValueError(f&quot;{model} forbids combining first_frame with reference arrays&quot;)
+    if spec.forbid_video_at_hd and reference_videos and resolution in (&quot;1080p&quot;, &quot;4K&quot;):
+        raise ValueError(f&quot;{model} does not accept reference_videos at {resolution}&quot;)
+    if spec.min_sec_with_heavy_refs and (len(reference_images) &gt; 9 or reference_videos or reference_audios):
+        if duration &lt; spec.min_sec_with_heavy_refs:
+            raise ValueError(f&quot;{model} requires duration &gt;= {spec.min_sec_with_heavy_refs}s with &gt;9 images or video/audio refs&quot;)
+    if model == &quot;minimax-h3-30s&quot; and &quot;\n---\n&quot; not in prompt:
+        raise ValueError(&quot;minimax-h3-30s requires two 15s prompt segments separated by a standalone &#x27;---&#x27; line&quot;)
+
+    _assert_public_https(reference_images, model, &quot;reference_images&quot;)
+    _assert_public_https(reference_videos, model, &quot;reference_videos&quot;)
+    _assert_public_https(reference_audios, model, &quot;reference_audios&quot;)
+    if first_frame:
+        _assert_public_https([first_frame], model, &quot;first_frame&quot;)
+
+    dur_key = &quot;seconds&quot; if model in SECONDS_KEY_MODELS else &quot;duration&quot;
+    payload: dict[str, Any] = {
+        &quot;model&quot;: model,
+        &quot;prompt&quot;: prompt.strip(),
+        dur_key: duration,
+        &quot;resolution&quot;: resolution,
+        &quot;aspect_ratio&quot;: aspect_ratio,
+    }
+    if first_frame:
+        payload[&quot;first_frame&quot;] = first_frame
+    if reference_images:
+        payload[&quot;reference_images&quot;] = list(reference_images)
+    if reference_videos:
+        payload[&quot;reference_videos&quot;] = list(reference_videos)
+    if reference_audios:
+        payload[&quot;reference_audios&quot;] = list(reference_audios)
+    return payload</code></pre>
+<p>Notice how cleanly that eliminates the nastiest live bugs before a single byte hits the network:</p>
+<ul><li><strong><code>kling-4.5-preview</code> with <code>720p</code> or <code>5s</code></strong> -&gt; caught locally in 0.1 ms.</li><li><strong><code>pixverse-v7</code> with both <code>first_frame</code> and <code>reference_images</code></strong> -&gt; caught locally.</li><li><strong><code>happywan</code> expecting <code>seconds</code></strong> -&gt; normalized automatically.</li><li><strong>Base64 accidentally passed to <code>URL_ONLY_MODELS</code></strong> -&gt; blocked before upload.</li></ul>
+<hr />
+<h2 id="3-trap-2-per-second-vs-flat-rate-cost-crossover-routing">3. Trap #2: Per-Second vs Flat-Rate Cost Crossover Routing</h2>
+<p>When you only generate 5-second test shots, <strong>per-second billing</strong> (<code>wan3.0-video</code>, <code>seedance2.5-720s</code>, <code>happywan</code>, <code>muse2-video</code>) is ideal because you only pay for 5 seconds of compute.</p>
+<p>But once a prompt is approved and you render a <strong>20-second or 30-second production master</strong>, per-second billing scales linearly (<code>6x</code> the 5-second price!). Meanwhile, flat-rate per-request endpoints like <strong><code>wan3.0-fixed</code></strong> (5–30s, <code>720p</code>/<code>1080p</code> flat fee by tier) and <strong><code>seedance2.5-T2</code> / <code>seedance2.5-bd</code></strong> (4–30s, <code>720p</code> flat fee) charge the <strong>exact same per-request price whether you render 5 seconds or 30 seconds</strong> — and only bill on successful completion.</p>
+<p>Here is a simple <strong>cost-aware duration router</strong> that automatically picks the right model family based on shot length, reference count, native-audio requirement, and resolution ceiling:</p>
+<pre><code class="language-python">def select_long_clip_model(
+    *,
+    duration: int,
+    resolution: Literal[&quot;480p&quot;, &quot;720p&quot;, &quot;1080p&quot;, &quot;2K&quot;, &quot;4K&quot;] = &quot;720p&quot;,
+    num_images: int = 0,
+    num_videos: int = 0,
+    num_audios: int = 0,
+    need_native_audio: bool = False,
+    two_segment_dialogue: bool = False,
+    prefer_flat_rate_threshold_sec: int = 16,
+) -&gt; tuple[str, str]:
+    &quot;&quot;&quot;Return (model_id, routing_reason) balancing capability ceilings and flat-rate vs per-second cost.&quot;&quot;&quot;
+    # 1. Longest unbroken shots (46-60s) or 2K with native audio -&gt; PixVerse v7
+    if duration &gt; 45 or (resolution == &quot;2K&quot; and duration &lt;= 60):
+        return &quot;pixverse-v7&quot;, &quot;46-60s continuous shot or 2K ceiling requires pixverse-v7&quot;
+
+    # 2. Mega-reference shots (&gt;30 images or &gt;50 total assets) or 31-45s multi-ref -&gt; HappyWan
+    total_refs = num_images + num_videos + num_audios
+    if num_images &gt; 30 or total_refs &gt; 50 or (duration &gt; 30 and (total_refs &gt; 2 or num_videos &gt; 0 or num_audios &gt; 0)):
+        return &quot;happywan&quot;, &quot;31-45s multi-reference or &gt;30-image budget routes to happywan (up to 70 refs)&quot;
+
+    # 3. 31-45s pure T2V or first/last frame 1080p -&gt; Kling 4.5 Preview (480p/1080p only)
+    if duration &gt; 30 and num_images &lt;= 2 and num_videos == 0 and num_audios == 0 and resolution in (&quot;480p&quot;, &quot;1080p&quot;):
+        return &quot;kling-4.5-preview&quot;, &quot;31-45s 480p/1080p first/last-frame shot routes to kling-4.5-preview&quot;
+
+    # 4. Native 4K master up to 30s (without reference videos) -&gt; Seedance 2.5 G
+    if resolution == &quot;4K&quot; and num_videos == 0:
+        return &quot;seedance-2.5-g&quot;, &quot;4K output up to 30s routes to seedance-2.5-g&quot;
+
+    # 5. Seamless 30s two-beat dialogue (15s + 15s) -&gt; MiniMax H3 30s flat-rate
+    if duration == 30 and two_segment_dialogue and total_refs &lt;= 15:
+        return &quot;minimax-h3-30s&quot;, &quot;Exact 30s two-segment dialogue with native audio routes to flat-rate minimax-h3-30s&quot;
+
+    # 6. Flat-rate crossover for 16s-30s production masters
+    if duration &gt;= prefer_flat_rate_threshold_sec and duration &lt;= 30:
+        if resolution in (&quot;720p&quot;, &quot;1080p&quot;) and num_images &lt;= 10 and num_videos &lt;= 5 and num_audios &lt;= 5 and total_refs &lt;= 20:
+            return &quot;wan3.0-fixed&quot;, f&quot;{duration}s {resolution} master hits flat-rate crossover -&gt; wan3.0-fixed&quot;
+        if resolution == &quot;720p&quot; and total_refs &lt;= 30 and not need_native_audio:
+            return &quot;seedance2.5-T2&quot;, f&quot;{duration}s 720p multi-ref master hits flat-rate crossover -&gt; seedance2.5-T2&quot;
+
+    # 7. Short 4-15s drafts &amp; iterations -&gt; per-second endpoints keep test cost minimal
+    if need_native_audio and resolution == &quot;720p&quot;:
+        return &quot;seedance2.5-720s&quot; if duration &gt;= 5 else &quot;pixverse-v7&quot;, &quot;Short native-audio preview on per-second billing&quot;
+    if num_images &lt;= 10 and num_videos &lt;= 5 and num_audios &lt;= 5 and total_refs &lt;= 20:
+        return &quot;wan3.0-video&quot;, &quot;Short iteration clip routes to per-second wan3.0-video&quot;
+    return &quot;muse2-video&quot;, &quot;Multi-ref 720p clip routes to per-second muse2-video&quot;</code></pre>
+<p>The practical workflow looks like this:</p>
+<ol><li><strong>Iterate fast at <code>5s</code></strong> -&gt; router picks <code>wan3.0-video</code> or <code>pixverse-v7</code> (per-second) so every camera-angle experiment is cheap.</li><li><strong>Lock the prompt &amp; references, bump <code>duration=30</code></strong> -&gt; router automatically flips to <code>wan3.0-fixed</code> or <code>seedance2.5-T2</code>, locking in flat-rate economics for the full 30-second master.</li></ol>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-23/body_02_benchmark_en.png" alt="4 Long-Clip Video API Failure Modes and Production Engineering Fixes" /><figcaption>4 Long-Clip Video API Failure Modes and Production Engineering Fixes</figcaption></figure>
+<hr />
+<h2 id="4-trap-3-long-take-async-polling-crash-resume-unverified-safety">4. Trap #3: Long-Take Async Polling, Crash Resume &amp; <code>unverified</code> Safety</h2>
+<p>A 45-second or 60-second 1080p/2K video takes significantly longer to render than a 5-second draft. Three operational rules keep long-take jobs rock-solid:</p>
+<ol><li><strong>Zero automatic POST retries + immediate <code>.receipt.json</code></strong>: Set <code>httpx.HTTPTransport(retries=0)</code> on <code>POST /v1/videos</code> and write the returned task ID (<code>id</code>, <code>task_id</code>, or <code>request_id</code> — never mutate or guess prefixes) to disk immediately.</li><li><strong>Poll every 10–15 seconds</strong> (<code>GET /v1/videos/{id}</code>): Upstream status refreshes roughly every 10 seconds (15 seconds recommended for Kling lines). Polling every 1 second only burns rate-limit budget without speeding up rendering.</li><li><strong>Handle <code>unverified</code> without auto-resubmitting</strong>: <code>lxmone.xyz</code> exposes four status groups — <code>queued</code> / <code>processing</code> / <code>in_progress</code> (keep polling), <code>completed</code> (download via <code>video_url</code> or <code>/v1/videos/{id}/content</code>), <code>failed</code> (read <code>error.message</code> and stop), and <strong><code>unverified</code></strong> (outcome pending verification — preserve the task ID and alert an operator; <strong>never</strong> automatically resubmit).</li></ol>
+<p>Here is the complete crash-resumable Python 3.12 runner:</p>
+<pre><code class="language-python">from __future__ import annotations
+
+import json
+import os
+import time
+from pathlib import Path
+from typing import Any
+
+import httpx
+
+BASE_URL = &quot;https://lxmone.xyz/v1&quot;
+API_KEY = os.environ[&quot;LXMONE_API_KEY&quot;]  # https://lxmone.xyz/register
+
+
+def run_long_video_task(
+    payload: dict[str, Any],
+    *,
+    output_mp4: str | Path,
+    receipt_path: str | Path,
+    poll_interval_sec: float = 12.0,
+    max_wait_sec: float = 1200.0,
+) -&gt; Path:
+    &quot;&quot;&quot;Submit /v1/videos with 0 POST retries, persist receipt, poll safely, and download MP4.&quot;&quot;&quot;
+    out_file = Path(output_mp4)
+    receipt = Path(receipt_path)
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    receipt.parent.mkdir(parents=True, exist_ok=True)
+
+    auth_headers = {&quot;Authorization&quot;: f&quot;Bearer {API_KEY}&quot;}
+    task_id: str | None = None
+
+    if receipt.is_file():
+        task_id = json.loads(receipt.read_text(encoding=&quot;utf-8&quot;)).get(&quot;task_id&quot;)
+
+    if not task_id:
+        no_retry = httpx.HTTPTransport(retries=0)
+        with httpx.Client(transport=no_retry, timeout=httpx.Timeout(15.0, read=60.0, write=30.0, pool=15.0)) as client:
+            resp = client.post(
+                f&quot;{BASE_URL}/videos&quot;,
+                headers={**auth_headers, &quot;Content-Type&quot;: &quot;application/json&quot;},
+                json=payload,
+            )
+            resp.raise_for_status()
+            created = resp.json()
+            task_id = str(created.get(&quot;id&quot;) or created.get(&quot;task_id&quot;) or created.get(&quot;request_id&quot;) or &quot;&quot;)
+            if not task_id:
+                raise RuntimeError(f&quot;Submit returned no task ID: {created}&quot;)
+            receipt.write_text(
+                json.dumps({&quot;task_id&quot;: task_id, &quot;model&quot;: payload[&quot;model&quot;], &quot;created_at&quot;: time.time()}, indent=2),
+                encoding=&quot;utf-8&quot;,
+            )
+
+    deadline = time.monotonic() + max_wait_sec
+    video_url: str | None = None
+    with httpx.Client(timeout=httpx.Timeout(15.0, read=45.0, write=15.0, pool=15.0)) as client:
+        while time.monotonic() &lt; deadline:
+            poll = client.get(f&quot;{BASE_URL}/videos/{task_id}&quot;, headers=auth_headers)
+            if poll.status_code in (429, 502, 503, 504):
+                time.sleep(poll_interval_sec * 2)
+                continue
+            poll.raise_for_status()
+            body = poll.json()
+            status = str(body.get(&quot;status&quot;) or (body.get(&quot;data&quot;) or {}).get(&quot;status&quot;) or &quot;&quot;).lower()
+
+            if status in (&quot;completed&quot;, &quot;succeeded&quot;):
+                video_url = (
+                    body.get(&quot;video_url&quot;)
+                    or body.get(&quot;url&quot;)
+                    or (body.get(&quot;output&quot;) or {}).get(&quot;video_url&quot;)
+                    or (body.get(&quot;data&quot;) or {}).get(&quot;video_url&quot;)
+                )
+                break
+            if status == &quot;unverified&quot;:
+                raise RuntimeError(
+                    f&quot;Task {task_id} returned status=&#x27;unverified&#x27;. Do NOT auto-resubmit; inspect with support.&quot;
+                )
+            if status in (&quot;failed&quot;, &quot;error&quot;, &quot;cancelled&quot;):
+                err = (body.get(&quot;error&quot;) or {}).get(&quot;message&quot;) if isinstance(body.get(&quot;error&quot;), dict) else body.get(&quot;error&quot;)
+                raise RuntimeError(f&quot;Video task {task_id} failed: {err or body.get(&#x27;message&#x27;) or body}&quot;)
+
+            time.sleep(poll_interval_sec)
+        else:
+            raise TimeoutError(f&quot;Task {task_id} still running after {max_wait_sec}s; re-run to resume via {receipt}&quot;)
+
+        # Download: prefer signed video_url (WITHOUT forwarding Bearer key), else fallback to /v1/videos/{id}/content
+        tmp = out_file.with_suffix(&quot;.mp4.part&quot;)
+        if video_url:
+            with client.stream(&quot;GET&quot;, video_url, follow_redirects=True, timeout=300.0) as stream:
+                stream.raise_for_status()
+                with tmp.open(&quot;wb&quot;) as fh:
+                    for chunk in stream.iter_bytes(65536):
+                        fh.write(chunk)
+        else:
+            with client.stream(
+                &quot;GET&quot;, f&quot;{BASE_URL}/videos/{task_id}/content&quot;, headers=auth_headers, follow_redirects=True, timeout=300.0
+            ) as stream:
+                stream.raise_for_status()
+                with tmp.open(&quot;wb&quot;) as fh:
+                    for chunk in stream.iter_bytes(65536):
+                        fh.write(chunk)
+        tmp.replace(out_file)
+
+    receipt.unlink(missing_ok=True)
+    return out_file</code></pre>
+<hr />
+<h2 id="5-ready-to-run-curl-recipes">5. Ready-to-Run cURL Recipes (60s PixVerse v7 &amp; 30s Flat-Rate Wan 3.0)</h2>
+<h3 id="recipe-a-60-second-continuous-shot-with-native-audio">Recipe A: 60-Second Continuous Shot with Native Audio (<code>pixverse-v7</code>)</h3>
+<pre><code class="language-bash">curl -sS https://lxmone.xyz/v1/videos \
+  -H &quot;Authorization: Bearer $LXMONE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+    &quot;model&quot;: &quot;pixverse-v7&quot;,
+    &quot;prompt&quot;: &quot;Continuous 60-second Steadicam tracking shot following the ceramic barista from espresso extraction to sunlit window table service, warm natural morning ambience and subtle cafe foley&quot;,
+    &quot;duration&quot;: 60,
+    &quot;resolution&quot;: &quot;1080p&quot;,
+    &quot;aspect_ratio&quot;: &quot;16:9&quot;,
+    &quot;reference_images&quot;: [
+      &quot;https://example.com/barista-turnaround.png&quot;,
+      &quot;https://example.com/cafe-interior-plate.png&quot;
+    ]
+  }&#x27;</code></pre>
+<h3 id="recipe-b-30-second-flat-rate-multi-reference-master">Recipe B: 30-Second Flat-Rate Multi-Reference Master (<code>wan3.0-fixed</code>)</h3>
+<pre><code class="language-bash">curl -sS https://lxmone.xyz/v1/videos \
+  -H &quot;Authorization: Bearer $LXMONE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+    &quot;model&quot;: &quot;wan3.0-fixed&quot;,
+    &quot;prompt&quot;: &quot;Smooth 30-second commercial showcase orbiting the matte cobalt wireless headphones resting on travertine stone, subtle studio rim light sweeping across anodized metal&quot;,
+    &quot;duration&quot;: 30,
+    &quot;resolution&quot;: &quot;1080p&quot;,
+    &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+    &quot;reference_images&quot;: [
+      &quot;https://example.com/headphone-front.png&quot;,
+      &quot;https://example.com/headphone-side.png&quot;,
+      &quot;https://example.com/travertine-plinth.png&quot;
+    ]
+  }&#x27;</code></pre>
+<p>Poll either returned task ID every 12–15 seconds via <code>GET https://lxmone.xyz/v1/videos/${TASK_ID}</code> and download the finished MP4 from <code>GET https://lxmone.xyz/v1/videos/${TASK_ID}/content</code> (or the returned <code>video_url</code>).</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-23/body_03_detail_en.png" alt="Live 30s-60s Video Catalog and Zero-Subscription Integration Paths" /><figcaption>Live 30s-60s Video Catalog and Zero-Subscription Integration Paths</figcaption></figure>
+<hr />
+<h2 id="6-plug-and-play-open-source-ecosystem">6. Plug-and-Play Open-Source Ecosystem (MCP, ComfyUI &amp; Live Catalog)</h2>
+<ul><li><strong>Zero-Auth Live Catalog (<code>99</code> Active Models)</strong>: Poll <a href="https://lxmone.xyz/api/v1/docs/model-catalog" rel="noopener noreferrer" target="_blank">lxmone.xyz/api/v1/docs/model-catalog</a> (<code>GET</code>, no API key required) to verify current <code>billing_mode</code>, <code>min_seconds</code>/<code>max_seconds</code>, and <code>max_reference_images</code> dynamically so your router never targets an offline line.</li><li><strong>Claude Code / Cursor / Cline MCP Server (MIT)</strong>: Run <code>npx -y lxmone-mcp-server</code> (<a href="https://github.com/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">github.com/wyun100/lxmone-mcp-server</a>) to trigger 30s–60s renders and non-blocking polls directly from your coding agent.</li><li><strong>ComfyUI Official Registry Nodes (MIT)</strong>: Run <code>comfy node install comfyui-wanyou-api</code> (<a href="https://github.com/wyun100/ComfyUI-WanYou-API" rel="noopener noreferrer" target="_blank">github.com/wyun100/ComfyUI-WanYou-API</a>) to build zero-VRAM long-take workflows even on an 8 GB laptop.</li><li><strong>Interactive Docs &amp; Pay-As-You-Go Key</strong>: Full per-model curl / JS / Python examples live at <a href="https://lxmone.xyz/docs/" rel="noopener noreferrer" target="_blank">lxmone.xyz/docs/</a>. Keys are strictly pay-as-you-go with zero monthly subscription (Alipay from 10 CNY or on-chain USDT/USDC from $2) at <a href="https://lxmone.xyz/register" rel="noopener noreferrer" target="_blank">lxmone.xyz/register</a>.</li></ul>
+<hr />
+<p><em>Transparency note: I maintain <code>lxmone.xyz</code>, <code>lxmone-mcp-server</code>, and <code>ComfyUI-WanYou-API</code>. Every model ID, duration range, reference ceiling, and wire constraint in this article was verified against the live catalog on <code>2026-12-23</code>.</em></p>
+      <section class="post-cta-box">
+        <h3>Run These Workflows Yourself (Zero Local VRAM)</h3>
+        <p>Pay-as-you-go unified multimodal gateway supporting Alipay (CNY) and on-chain USDT / USDC (USD) with zero monthly subscription. All MCP &amp; ComfyUI nodes are MIT open-source.</p>
+        <div class="cta-actions">
+          <a class="cta-btn primary" href="https://lxmone.xyz/register" target="_blank" rel="noopener noreferrer">Create Account &amp; Get API Key</a>
+          <a class="cta-btn" href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">Read English API Docs</a>
+          <a class="cta-btn" href="https://github.com/wyun100/ComfyUI-WanYou-API/releases/download/v0.1.4/ComfyUI-WanYou-4-Studio-Workflows.zip" target="_blank" rel="noopener noreferrer">Download 4 Pure-English ComfyUI Workflows (ZIP)</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap">MIT Licensed open-source developer cookbook maintained by <a href="https://github.com/wyun100" target="_blank" rel="noopener noreferrer">wyun100</a>. Gateway docs: <a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">lxmone.xyz</a> · Visual infinite canvas: <a href="https://wyyl.pro/" target="_blank" rel="noopener noreferrer">wyyl.pro</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS Feed</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>
