@@ -3,9 +3,16 @@
   <channel>
     <title>AI Video &amp; Multimodal MCP Engineering Cookbook</title>
     <link>https://wyun100.github.io/ai-video-mcp-cookbook/</link>
-    <description>Production engineering guides, wire-protocol matrices, MCP servers, and zero-VRAM ComfyUI workflows for Seedance 2.5, Alibaba Wan 3.0, MiniMax H3, Kling 4.0, and GPT-Image-2.</description>
+    <description>Production engineering guides, exact USD cost benchmarks, MCP servers, n8n nodes, and zero-VRAM ComfyUI workflows for Seedance 2.6/2.5, Alibaba Wan 3.0, Kling 4.5, MiniMax H3, PixVerse V7, HappyWan, Seedream 5.5, and GPT-Image-2.6.</description>
     <language>en-us</language>
     <atom:link href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Seedance 2.6 vs Wan 3.0 vs Kling 4.5 vs MiniMax H3: Accessing Frontier Video Models via One OpenAI-Style API (Exact USD Cost &amp; Protocol Breakdown)</title>
+      <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/seedance-26-vs-wan-30-kling-45-minimax-h3-api-cost-benchmark/</link>
+      <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/seedance-26-vs-wan-30-kling-45-minimax-h3-api-cost-benchmark/</guid>
+      <pubDate>Sat, 26 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Side-by-side USD cost &amp; protocol breakdown for Seedance 2.6 (4K $0.1214/s), Wan 3.0, Kling 4.5 &amp; MiniMax H3 over one OpenAI-style API—no China KYC.</description>
+    </item>
     <item>
       <title>Beyond 15-Second AI Clips: Engineering 30s-60s Multi-Reference Video Pipelines with PixVerse v7, HappyWan, Kling 4.5 &amp; Flat-Rate Cost Routing</title>
       <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/beyond-15-second-ai-clips-30s-60s-multi-reference-video-pixverse-happywan-kling-seedance/</link>

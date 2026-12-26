@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wyun100.github.io/ai-video-mcp-cookbook/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://wyun100.github.io/ai-video-mcp-cookbook/</loc><lastmod>2026-12-26</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://wyun100.github.io/ai-video-mcp-cookbook/posts/seedance-26-vs-wan-30-kling-45-minimax-h3-api-cost-benchmark/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://wyun100.github.io/ai-video-mcp-cookbook/posts/beyond-15-second-ai-clips-30s-60s-multi-reference-video-pixverse-happywan-kling-seedance/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://wyun100.github.io/ai-video-mcp-cookbook/posts/multi-image-character-and-product-fusion-seedream-55-gpt-image-26-nano-banana-3-async/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://wyun100.github.io/ai-video-mcp-cookbook/posts/automated-ai-video-audio-pipeline-suno-minimax-seed-audio-gemini-tts-ffmpeg/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
