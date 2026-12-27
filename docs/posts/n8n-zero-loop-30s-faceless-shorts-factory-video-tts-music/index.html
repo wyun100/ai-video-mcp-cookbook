@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Building a Zero-Loop 30s Faceless Shorts Factory in n8n: Replacing Wait/Switch Polling with One Community Node | AI Video &amp; Multimodal MCP Engineering Cookbook</title>
+  <meta name="description" content="Replace 8-node HTTP Wait/Switch loops in n8n with zero-dep auto-polling, PCM-to-WAV TTS, billing guards &amp; ~$0.23 30s flat-rate Shorts." />
+  <link rel="canonical" href="https://wyun100.github.io/ai-video-mcp-cookbook/posts/n8n-zero-loop-30s-faceless-shorts-factory-video-tts-music/" />
+  <link rel="alternate" type="application/rss+xml" title="AI Video &amp; Multimodal MCP Engineering Cookbook" href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Building a Zero-Loop 30s Faceless Shorts Factory in n8n: Replacing Wait/Switch Polling with One Community Node" />
+  <meta property="og:description" content="Replace 8-node HTTP Wait/Switch loops in n8n with zero-dep auto-polling, PCM-to-WAV TTS, billing guards &amp; ~$0.23 30s flat-rate Shorts." />
+  <meta property="og:url" content="https://wyun100.github.io/ai-video-mcp-cookbook/posts/n8n-zero-loop-30s-faceless-shorts-factory-video-tts-music/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-27/cover_devto_1000x420_en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Building a Zero-Loop 30s Faceless Shorts Factory in n8n: Replacing Wait/Switch Polling with One Community Node" />
+  <meta name="twitter:description" content="Replace 8-node HTTP Wait/Switch loops in n8n with zero-dep auto-polling, PCM-to-WAV TTS, billing guards &amp; ~$0.23 30s flat-rate Shorts." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-27/cover_devto_1000x420_en.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Building a Zero-Loop 30s Faceless Shorts Factory in n8n: Replacing Wait/Switch Polling with One Community Node", "description": "Replace 8-node HTTP Wait/Switch loops in n8n with zero-dep auto-polling, PCM-to-WAV TTS, billing guards & ~$0.23 30s flat-rate Shorts.", "image": ["https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-27/cover_devto_1000x420_en.png"], "datePublished": "2026-12-27T08:00:00Z", "dateModified": "2026-12-27T08:00:00Z", "author": {"@type": "Person", "name": "wyun100", "url": "https://github.com/wyun100"}, "publisher": {"@type": "Organization", "name": "lxmone.xyz", "url": "https://lxmone.xyz/"}, "mainEntityOfPage": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/n8n-zero-loop-30s-faceless-shorts-factory-video-tts-music/"}</script>
+  <style>:root {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #182242;
+  --text: #e7ecf7;
+  --muted: #9aa7c7;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --border: #243055;
+  --code-bg: #090e1a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+header.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+.brand { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -0.01em; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #fff; }
+.nav-links a.nav-cta {
+  background: var(--accent);
+  color: #0b1020;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 7px;
+}
+.nav-links a.nav-cta:hover { color: #0b1020; opacity: 0.92; text-decoration: none; }
+.post-cta-box {
+  margin-top: 34px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+}
+.post-cta-box h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; }
+.post-cta-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #fff;
+}
+.cta-btn.primary { background: var(--accent); color: #0b1020; border-color: transparent; }
+.cta-btn:hover { opacity: 0.92; text-decoration: none; }
+main { padding: 36px 0 64px; }
+.hero {
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  margin-bottom: 30px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.15s ease;
+}
+.post-card:hover { border-color: var(--accent); }
+.post-card img.card-cover { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+.post-card-body { padding: 20px 24px; }
+.post-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+.post-card h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; }
+.post-card p { margin: 0 0 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+article.post-article h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 14px; }
+article.post-article h2 { font-size: 1.45rem; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+article.post-article h3 { font-size: 1.15rem; margin: 24px 0 8px; color: #fff; }
+.article-cover { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 16px 0 26px; display: block; }
+figure.post-figure { margin: 24px 0; text-align: center; }
+figure.post-figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+figure.post-figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent-2);
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: #fff; font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 42px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}</style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://github.com/wyun100/n8n-nodes-lxmone" target="_blank" rel="noopener noreferrer">n8n Node</a><a href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" target="_blank" rel="noopener noreferrer">Cost Calculator</a><a class="nav-cta" href="https://lxmone.xyz/pricing" target="_blank" rel="noopener noreferrer">Models &amp; USD Pricing</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
+  <main class="wrap">
+    <article class="post-article">
+      <div class="post-meta">2026-12-27 · 8 min read · 1683 words</div>
+      <h1>Building a Zero-Loop 30s Faceless Shorts Factory in n8n: Replacing Wait/Switch Polling with One Community Node</h1>
+      <div class="tags"><span class="tag">#n8n</span><span class="tag">#ai</span><span class="tag">#video</span><span class="tag">#automation</span></div>
+      <figure class="post-figure"><img class="article-cover" src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-27/cover_devto_1000x420_en.png" alt="Building a Zero-Loop 30s Faceless Shorts Factory in n8n: Replacing Wait/Switch Polling with One Community Node" /><figcaption>Building a Zero-Loop 30s Faceless Shorts Factory in n8n: Replacing Wait/Switch Polling with One Community Node</figcaption></figure>
+      <blockquote><p><strong>Disclosure:</strong> I maintain <a href="https://lxmone.xyz/pricing" rel="noopener noreferrer" target="_blank">lxmone.xyz</a> and its MIT-licensed n8n community node (<a href="https://github.com/wyun100/n8n-nodes-lxmone" rel="noopener noreferrer" target="_blank"><strong>n8n-nodes-lxmone</strong></a>). Every USD rate, endpoint behavior, and node constraint below was pulled from the live catalog (<code>GET https://lxmone.xyz/api/v1/docs/model-catalog?lang=en</code>) and tested against <code>n8n-nodes-lxmone</code> <code>v0.1.3</code> on 2026-12-27. Where established platforms like <strong>fal.ai</strong>, <strong>Replicate</strong>, or <strong>ElevenLabs</strong> remain stronger fits, I note those trade-offs explicitly.</p></blockquote>
+<p>If you have ever imported a popular &quot;Faceless YouTube Shorts&quot; or &quot;AI Reels Factory&quot; template into n8n, you have probably stared at the exact same fragile canvas: <strong>22+ nodes wired across four separate vendor credentials</strong>, held together by a 7-node <code>HTTP Request -&gt; Wait 15s -&gt; HTTP Poll -&gt; IF -&gt; Loop Counter</code> polling loop that silently stalls on rate limits—or worse, triggers n8n&#x27;s <code>retryOnFail</code> after a slow socket timeout and charges your card twice for the same 30-second render.</p>
+<p>This guide walks through how we eliminated those four recurring failure modes in <strong><code>n8n-nodes-lxmone</code> (<code>v0.1.3</code>, MIT, zero runtime dependencies)</strong> and packaged a drop-in 15-node workflow (<a href="https://github.com/wyun100/n8n-nodes-lxmone/blob/main/templates/01-faceless-shorts-30s-flat-rate-factory.json" rel="noopener noreferrer" target="_blank"><strong>01-faceless-shorts-30s-flat-rate-factory.json</strong></a>) that turns a form topic into a 30-second video, a playable <code>.wav</code> voiceover, optional instrumental music, and a ready-to-run FFmpeg mux command—using <strong>one API key</strong> and starting around <strong>$0.23 per finished 30-second Short</strong>.</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-27/body_01_workflow_en.png" alt="Zero-loop 30s faceless Shorts architecture in n8n" /><figcaption>Zero-loop 30s faceless Shorts architecture in n8n</figcaption></figure>
+<hr />
+<h2 id="why-traditional-n8n-ai-video-templates-break-in-production">Why Traditional n8n AI Video Templates Break in Production</h2>
+<p>Before writing a single line of TypeScript, we audited why community n8n video pipelines routinely break once moved from a demo canvas to daily scheduled runs:</p>
+<ol><li><strong>Manual polling spaghetti (<code>Wait</code> + <code>HTTP Request</code> + <code>Switch</code>):</strong> Async video renders take anywhere from 45 seconds to 6 minutes. Hardcoded <code>Wait 15s</code> loops either hammer the status endpoint into HTTP <code>429</code> throttling, fail on transient HTTP <code>409</code> / <code>503</code> responses, or exit early while the job is still rendering.</li><li><strong>Blind retries cause silent double-billing:</strong> Turning on n8n&#x27;s default <code>Retry On Fail</code> on a <code>POST /v1/videos</code> node is dangerous. If the upstream server accepted the job and started rendering, a 60-second client read timeout triggers a second <code>POST</code>—creating two billable video tasks for one workflow run.</li><li><strong>Raw PCM audio forces shell workarounds:</strong> Fast native speech models like <code>gemini-3.8-flash-tts</code> return raw 24kHz 16-bit signed PCM (<code>audio/l16</code>), not a playable <code>.wav</code> or <code>.mp3</code>. Standard HTTP Request templates fail to play in Google Drive or Telegram unless you shell out to an Execute Command node running FFmpeg—which is unavailable on n8n Cloud and locked-down containers.</li><li><strong>Per-second billing + 4-vendor credential sprawl:</strong> Stitching together separate accounts for script planning, per-second video, voiceover, and background music easily pushes a 30-second clip to <strong>$3.50–$9.00</strong>, with four separate minimum subscriptions to manage.</li></ol>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-27/body_02_benchmark_en.png" alt="4 production failure modes in legacy n8n video templates vs n8n-nodes-lxmone" /><figcaption>4 production failure modes in legacy n8n video templates vs n8n-nodes-lxmone</figcaption></figure>
+<hr />
+<h2 id="inside-n8n-nodes-lxmone-zero-dependencies-built-in-auto-polling-billing-guards">Inside <code>n8n-nodes-lxmone</code> (<code>v0.1.3</code>): Zero Dependencies, Built-In Auto-Polling &amp; Billing Guards</h2>
+<p>To stay compatible with both self-hosted n8n instances and n8n Cloud community node verification rules, <code>n8n-nodes-lxmone</code> enforces strict engineering constraints:</p>
+<ul><li><strong>Strict zero runtime dependencies (<code>&quot;dependencies&quot;: {}</code>):</strong> Every HTTP call uses n8n&#x27;s native <code>this.helpers.httpRequest</code>, and binary audio/multipart encoding uses built-in Node.js <code>Buffer</code>. No <code>axios</code>, no <code>form-data</code>, no native C++ bindings.</li><li><strong>Native n8n AI Agent tool support (<code>usableAsTool: true</code>):</strong> You can wire <code>lxmone.xyz</code> directly into an n8n AI Agent node&#x27;s Tools port so an agent can inspect live USD prices before generating media.</li><li><strong>Single-attempt billable POST + deterministic <code>Idempotency-Key</code>:</strong> Billable video, image, and music submissions never silently re-POST on timeout. If a network drop leaves the outcome uncertain, the node returns a structured <code>unverified</code> state containing the exact <code>task_id</code> so an <code>IF</code> or <code>Switch</code> node routes it to a manual recovery log (<code>Video: Get Task</code>) instead of double-billing.</li><li><strong>Zero-dependency 44-byte RIFF/WAV wrapper:</strong> When <code>gemini-3.8-flash-tts</code> returns raw 24kHz mono PCM (<code>audio/l16</code>), <code>pcmL16ToWav()</code> prepends a valid 44-byte RIFF/WAVE header in memory so n8n immediately receives a playable <code>audio/wav</code> binary property.</li></ul>
+<p>Here is the core polling and non-resubmit state machine inside <code>nodes/Lxmone/lxmoneHelpers.ts</code>:</p>
+<pre><code class="language-ts">// Single-attempt POST: never blindly retry a billable video creation request
+const created = await submitSingleAttempt(httpRequest, {
+  method: &#x27;POST&#x27;,
+  url: `${apiBase}${built.endpoint}`,
+  headers: {
+    Authorization: `Bearer ${apiKey}`,
+    &#x27;Content-Type&#x27;: &#x27;application/json&#x27;,
+    ...(idempotencyKey ? { &#x27;Idempotency-Key&#x27;: idempotencyKey } : {}),
+  },
+  body: built.payload,
+});
+
+// Auto-poll GET /v1/videos/{taskId} with Retry-After (429) &amp; 409 backoff
+const polled = await pollAsyncTask(httpRequest, {
+  url: `${apiBase}/videos/${encodeURIComponent(taskId)}`,
+  headers: { Authorization: `Bearer ${apiKey}` },
+  pollIntervalSeconds: 10,
+  maxWaitSeconds: 600,
+});
+
+// Ambiguous timeout or failed state exits cleanly WITHOUT re-submitting
+if (polled.status === &#x27;unverified&#x27; || polled.status === &#x27;failed&#x27;) {
+  return {
+    status: polled.status,
+    task_id: taskId,
+    safe_to_retry: polled.status === &#x27;failed&#x27;, // failed jobs auto-refund on lxmone.xyz
+  };
+}</code></pre>
+<p>And here is the zero-dependency PCM-to-WAV binary wrapper that removes FFmpeg from TTS workflows:</p>
+<pre><code class="language-ts">export function pcmL16ToWav(pcmBuffer: Buffer, sampleRate = 24000, channels = 1): Buffer {
+  const byteRate = sampleRate * channels * 2;
+  const header = Buffer.alloc(44);
+  header.write(&#x27;RIFF&#x27;, 0);
+  header.writeUInt32LE(36 + pcmBuffer.length, 4);
+  header.write(&#x27;WAVE&#x27;, 8);
+  header.write(&#x27;fmt &#x27;, 12);
+  header.writeUInt32LE(16, 16);        // PCM chunk size
+  header.writeUInt16LE(1, 20);         // Linear PCM format
+  header.writeUInt16LE(channels, 22);
+  header.writeUInt32LE(sampleRate, 24);
+  header.writeUInt32LE(byteRate, 28);
+  header.writeUInt16LE(channels * 2, 32);
+  header.writeUInt16LE(16, 34);        // 16-bit depth
+  header.write(&#x27;data&#x27;, 36);
+  header.writeUInt32LE(pcmBuffer.length, 40);
+  return Buffer.concat([header, pcmBuffer]);
+}</code></pre>
+<hr />
+<h2 id="walkthrough-the-15-node-zero-loop-30s-faceless-shorts-workflow">Walkthrough: The 15-Node Zero-Loop 30s Faceless Shorts Workflow</h2>
+<p>The included template <a href="https://github.com/wyun100/n8n-nodes-lxmone/blob/main/templates/01-faceless-shorts-30s-flat-rate-factory.json" rel="noopener noreferrer" target="_blank"><strong>01-faceless-shorts-30s-flat-rate-factory.json</strong></a> organizes 15 functional nodes into 6 clean canvas stages using a single <code>lxmone.xyz API</code> credential:</p>
+<ol><li><strong>Brief Form Trigger &amp; Zero-Auth Price Check:</strong> Collects the topic, visual style, aspect ratio (<code>9:16</code> or <code>16:9</code>), video engine, voice engine, and BGM toggle, then calls <code>Catalog: Get Pricing</code> (zero authentication required) to snapshot live USD rates before spending anything.</li><li><strong>Structured Script &amp; Prompt Planner:</strong> Calls <code>POST https://lxmone.xyz/v1/chat/completions</code> (<code>gpt-6.2-sol</code>) using the same credential to produce strict JSON containing spoken narration, title/hashtags, and model-formatted scene prompts. For <a href="https://lxmone.xyz/models/minimax-h3-api" rel="noopener noreferrer" target="_blank"><strong>minimax-h3-30s</strong></a>, the parser automatically enforces a two-segment 15s + 15s prompt separated by a standalone <code>---</code> line so pacing stays coherent across the full 30 seconds.</li><li><strong>Parallel 3-Track Render (<code>retryOnFail: false</code>):</strong> - <strong>30s Video (<code>Video: Generate</code>):</strong> Auto-polls until completion with a deterministic <code>Idempotency-Key</code> (<code>shorts-{{ $execution.id }}</code>). - <strong>Voiceover (<code>Audio &amp; Music: Generate Speech</code>):</strong> Calls <code>gemini-3.8-flash-tts</code> (instant WAV binary) or <code>seed-tts-3.0</code> (async studio MP3). - <strong>Optional BGM (<code>Check If BGM Enabled</code> -&gt; <code>Generate Instrumental BGM</code>):</strong> Runs <code>suno-v5.5</code> in instrumental mode when toggled on, or passes a clean empty item when disabled.</li><li><strong>Merge &amp; Billing Safety Guard (<code>IF status === &quot;completed&quot;</code>):</strong> - <strong>Completed branch:</strong> Computes an exact itemized USD ledger and outputs a copy-pasteable <code>ffmpeg</code> muxing command ready to combine the downloaded MP4, WAV narration, and instrumental track, followed by a <code>Deliver Shorts Package</code> placeholder you can swap for Google Drive, Telegram, or Slack. - <strong>Unverified / Failed branch:</strong> Routes cleanly to <code>Log Unverified or Failed Video</code> with the exact <code>task_id</code> and <code>GET /v1/videos/{task_id}</code> recovery link—zero automatic re-billing.</li></ol>
+<hr />
+<h2 id="exact-usd-cost-math-for-one-complete-30-second-short">Exact USD Cost Math for One Complete 30-Second Short (Live Catalog · 2026-12-27)</h2>
+<p>Every price below was verified directly from <code>GET https://lxmone.xyz/api/v1/docs/model-catalog?lang=en</code> on 2026-12-27 (<code>Pay-As-You-Go · No Monthly Fee · Credits Never Expire · Failed Jobs Auto-Refunded</code>):</p>
+<div class="table-wrap"><table><thead><tr><th>Track / Component</th><th>Model ID</th><th>Billing Model</th><th>Live USD Cost per 30s Run</th></tr></thead><tbody><tr><td><strong>Economy 30s Video</strong></td><td><code>minimax-h3-30s</code></td><td>Flat rate (720p, fixed 30s, native audio-video)</td><td><strong>$0.1323</strong></td></tr><tr><td><strong>Cinema 30s Video</strong></td><td><code>wan3.0-fixed</code></td><td>Flat rate (720p/1080p, 5–30s, portrait fidelity)</td><td><strong>$1.2132</strong></td></tr><tr><td><strong>Multi-Ref 30s Video</strong></td><td><code>seedance-2.6-t</code></td><td>Flat rate (720p, 4–30s, up to 50 multimodal assets)</td><td><strong>$1.4339</strong></td></tr><tr><td><strong>Voiceover (Auto WAV)</strong></td><td><code>gemini-3.8-flash-tts</code></td><td>Flat per request (24kHz PCM -&gt; <code>.wav</code> binary)</td><td><strong>$0.0221</strong></td></tr><tr><td><strong>Instrumental BGM</strong></td><td><code>suno-v5.5</code></td><td>Flat per request (full instrumental track)</td><td><strong>$0.0773</strong></td></tr><tr><td><strong>Script JSON Planner</strong></td><td><code>gpt-6.2-sol</code></td><td>Token-based (~1.5K in / ~1K out)</td><td><strong>~$0.0005</strong></td></tr><tr><td><strong>All-In Total (Economy)</strong></td><td><code>minimax-h3-30s</code> + TTS + Suno + Script</td><td><strong>1 API key · 15 nodes</strong></td><td><strong>~$0.232</strong></td></tr><tr><td><strong>All-In Total (Cinema)</strong></td><td><code>wan3.0-fixed</code> + TTS + Suno + Script</td><td><strong>1 API key · 15 nodes</strong></td><td><strong>~$1.313</strong></td></tr><tr><td><strong>All-In Total (Multi-Ref)</strong></td><td><code>seedance-2.6-t</code> + TTS + Suno + Script</td><td><strong>1 API key · 15 nodes</strong></td><td><strong>~$1.534</strong></td></tr></tbody></table></div>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-27/body_03_detail_en.png" alt="All-in 30s Faceless Short USD cost comparison and 3 n8n templates" /><figcaption>All-in 30s Faceless Short USD cost comparison and 3 n8n templates</figcaption></figure>
+<p>With <code>v0.1.3</code>, <code>n8n-nodes-lxmone</code> also adds full support for all five newly live <strong>Seedance 2.6</strong> lines (<code>seedance-2.6</code> 4K at <code>$0.1214/s</code>, <code>seedance-2.6-flash</code> from <code>$0.0398/s</code>, <code>seedance-2.6-flash-t</code> at <code>$0.7721</code> flat, <code>seedance-2.6-g</code>, and <code>seedance-2.6-t</code> at <code>$1.4339</code> flat), complete with automatic <code>seconds</code> key routing and a pre-flight public-HTTPS guard on <code>seedance-2.6-flash-t</code>.</p>
+<hr />
+<h2 id="honest-trade-offs-when-to-use-competitors-instead">Honest Trade-Offs: When to Use Competitors Instead</h2>
+<p>A single gateway is not the right tool for every n8n stack. Stick with established alternatives when your workflow depends on their specific strengths:</p>
+<ul><li><strong>Use fal.ai</strong> if you need ultra-low-latency Western GPU inference, custom Flux LoRA checkpoints, or instant corporate credit-card billing right now.</li><li><strong>Use Replicate</strong> if your pipeline deploys custom Docker/Cog fine-tuned video or image models that do not exist as hosted endpoints.</li><li><strong>Use ElevenLabs</strong> if your Shorts channel depends on proprietary cloned brand voices or fine-grained SSML studio voice direction.</li><li><strong>Current payment note for <code>lxmone.xyz</code>:</strong> Overseas pay-as-you-go top-ups currently run via <strong>on-chain USDT / USDC (starting from $2)</strong> with zero monthly subscription. If your finance team strictly requires corporate card invoicing today, fal.ai or Replicate will be easier to onboard.</li></ul>
+<p>Where <code>lxmone.xyz</code> + <code>n8n-nodes-lxmone</code> makes practical engineering sense is when you want <strong>Chinese frontier video models</strong> (MiniMax H3, Seedance 2.6/2.5, Wan 3.0, Kling 4.5 Preview) alongside TTS, Suno BGM, and LLM scripting behind <strong>one OpenAI-style key</strong>, without mainland KYC/phone barriers, manual polling loops, or monthly seat fees.</p>
+<hr />
+<h2 id="60-second-setup-next-templates">60-Second Setup &amp; Next Templates</h2>
+<ol><li>In n8n, open <strong>Settings -&gt; Community Nodes -&gt; Install</strong> and enter <code>n8n-nodes-lxmone</code> (or run <code>npm install n8n-nodes-lxmone</code> on self-hosted setups).</li><li>Add one <strong><code>lxmone.xyz API</code></strong> credential using your key from <a href="https://lxmone.xyz/pricing" rel="noopener noreferrer" target="_blank">lxmone.xyz Pricing</a> (Base URL defaults to <code>https://lxmone.xyz</code>; click <strong>Test</strong> to verify via zero-cost <code>GET /v1/models</code>).</li><li>Import any of the three MIT-licensed templates from <a href="https://github.com/wyun100/n8n-nodes-lxmone/tree/main/templates" rel="noopener noreferrer" target="_blank"><strong>github.com/wyun100/n8n-nodes-lxmone/tree/main/templates</strong></a>: - <strong><code>01-faceless-shorts-30s-flat-rate-factory.json</code></strong> — 30s Faceless Shorts &amp; Reels (<code>~$0.23</code> flat-rate floor) - <strong><code>02-product-photo-to-3-tiktok-ugc-ads.json</code></strong> — 1 product photo -&gt; 3 consistent 9:16 UGC ads (<code>~$0.28</code> for all 3 ads) - <strong><code>03-multi-shot-short-drama-continuity-pipeline.json</code></strong> — Character turnaround anchor + 3-way billing safety router for 2–8 shot episodes</li></ol>
+<p>Questions, edge cases, or template requests? Open an issue on <a href="https://github.com/wyun100/n8n-nodes-lxmone" rel="noopener noreferrer" target="_blank">GitHub (<code>wyun100/n8n-nodes-lxmone</code>)</a>, email <code>support@lxmone.xyz</code>, or ping <code>@canxueone</code> on Telegram.</p>
+      <section class="post-cta-box">
+        <h3>Run These Workflows Yourself (Zero Local VRAM)</h3>
+        <p>Pay-As-You-Go · No Monthly Fee · Credits Never Expire · Failed Jobs Auto-Refunded. Top up with on-chain USDT / USDC starting from $2. All MCP, ComfyUI &amp; n8n integrations are MIT open-source.</p>
+        <div class="cta-actions">
+          <a class="cta-btn primary" href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" target="_blank" rel="noopener noreferrer">AI Video API Cost Calculator</a>
+          <a class="cta-btn" href="https://lxmone.xyz/pricing" target="_blank" rel="noopener noreferrer">100+ Models &amp; Live USD Pricing</a>
+          <a class="cta-btn" href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">Read English API Docs</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap">MIT Licensed open-source developer cookbook maintained by <a href="https://github.com/wyun100" target="_blank" rel="noopener noreferrer">wyun100</a>. API Docs: <a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">lxmone.xyz/docs</a> · Pricing: <a href="https://lxmone.xyz/pricing" target="_blank" rel="noopener noreferrer">lxmone.xyz/pricing</a> · 24h Status: <a href="https://lxmone.xyz/status" target="_blank" rel="noopener noreferrer">lxmone.xyz/status</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS Feed</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>

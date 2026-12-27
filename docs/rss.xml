@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Building a Zero-Loop 30s Faceless Shorts Factory in n8n: Replacing Wait/Switch Polling with One Community Node</title>
+      <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/n8n-zero-loop-30s-faceless-shorts-factory-video-tts-music/</link>
+      <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/n8n-zero-loop-30s-faceless-shorts-factory-video-tts-music/</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Replace 8-node HTTP Wait/Switch loops in n8n with zero-dep auto-polling, PCM-to-WAV TTS, billing guards &amp; ~$0.23 30s flat-rate Shorts.</description>
+    </item>
+    <item>
       <title>Seedance 2.6 vs Wan 3.0 vs Kling 4.5 vs MiniMax H3: Accessing Frontier Video Models via One OpenAI-Style API (Exact USD Cost &amp; Protocol Breakdown)</title>
       <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/seedance-26-vs-wan-30-kling-45-minimax-h3-api-cost-benchmark/</link>
       <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/seedance-26-vs-wan-30-kling-45-minimax-h3-api-cost-benchmark/</guid>
