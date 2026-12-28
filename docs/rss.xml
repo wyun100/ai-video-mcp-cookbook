@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>How to Call ByteDance Seedance 2.6 (Up to 4K) from Python, TypeScript, Open WebUI &amp; n8n: Real USD Math &amp; Working Code</title>
+      <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/seedance-2-6-api-python-typescript-openwebui-n8n-usd-guide/</link>
+      <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/seedance-2-6-api-python-typescript-openwebui-n8n-usd-guide/</guid>
+      <pubDate>Mon, 28 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Complete engineering guide to all 5 Seedance 2.6 API lines (480p to 4K, flat-rate vs per-second crossover math, billing guards) with Python, TypeScript, Open WebUI, n8n &amp; ComfyUI code.</description>
+    </item>
+    <item>
       <title>Building a Zero-Loop 30s Faceless Shorts Factory in n8n: Replacing Wait/Switch Polling with One Community Node</title>
       <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/n8n-zero-loop-30s-faceless-shorts-factory-video-tts-music/</link>
       <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/n8n-zero-loop-30s-faceless-shorts-factory-video-tts-music/</guid>

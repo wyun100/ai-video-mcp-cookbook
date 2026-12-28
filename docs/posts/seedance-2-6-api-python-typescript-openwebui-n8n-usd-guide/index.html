@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Call ByteDance Seedance 2.6 (Up to 4K) from Python, TypeScript, Open WebUI &amp; n8n: Real USD Math &amp; Working Code | AI Video &amp; Multimodal MCP Engineering Cookbook</title>
+  <meta name="description" content="Complete engineering guide to all 5 Seedance 2.6 API lines (480p to 4K, flat-rate vs per-second crossover math, billing guards) with Python, TypeScript, Open WebUI, n8n &amp; ComfyUI code." />
+  <link rel="canonical" href="https://wyun100.github.io/ai-video-mcp-cookbook/posts/seedance-2-6-api-python-typescript-openwebui-n8n-usd-guide/" />
+  <link rel="alternate" type="application/rss+xml" title="AI Video &amp; Multimodal MCP Engineering Cookbook" href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Call ByteDance Seedance 2.6 (Up to 4K) from Python, TypeScript, Open WebUI &amp; n8n: Real USD Math &amp; Working Code" />
+  <meta property="og:description" content="Complete engineering guide to all 5 Seedance 2.6 API lines (480p to 4K, flat-rate vs per-second crossover math, billing guards) with Python, TypeScript, Open WebUI, n8n &amp; ComfyUI code." />
+  <meta property="og:url" content="https://wyun100.github.io/ai-video-mcp-cookbook/posts/seedance-2-6-api-python-typescript-openwebui-n8n-usd-guide/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-28/cover_devto_1000x420_en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Call ByteDance Seedance 2.6 (Up to 4K) from Python, TypeScript, Open WebUI &amp; n8n: Real USD Math &amp; Working Code" />
+  <meta name="twitter:description" content="Complete engineering guide to all 5 Seedance 2.6 API lines (480p to 4K, flat-rate vs per-second crossover math, billing guards) with Python, TypeScript, Open WebUI, n8n &amp; ComfyUI code." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-28/cover_devto_1000x420_en.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to Call ByteDance Seedance 2.6 (Up to 4K) from Python, TypeScript, Open WebUI & n8n: Real USD Math & Working Code", "description": "Complete engineering guide to all 5 Seedance 2.6 API lines (480p to 4K, flat-rate vs per-second crossover math, billing guards) with Python, TypeScript, Open WebUI, n8n & ComfyUI code.", "image": ["https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-28/cover_devto_1000x420_en.png"], "datePublished": "2026-12-28T08:00:00Z", "dateModified": "2026-12-28T08:00:00Z", "author": {"@type": "Person", "name": "wyun100", "url": "https://github.com/wyun100"}, "publisher": {"@type": "Organization", "name": "lxmone.xyz", "url": "https://lxmone.xyz/"}, "mainEntityOfPage": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/seedance-2-6-api-python-typescript-openwebui-n8n-usd-guide/"}</script>
+  <style>:root {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #182242;
+  --text: #e7ecf7;
+  --muted: #9aa7c7;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --border: #243055;
+  --code-bg: #090e1a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+header.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+.brand { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -0.01em; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #fff; }
+.nav-links a.nav-cta {
+  background: var(--accent);
+  color: #0b1020;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 7px;
+}
+.nav-links a.nav-cta:hover { color: #0b1020; opacity: 0.92; text-decoration: none; }
+.post-cta-box {
+  margin-top: 34px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+}
+.post-cta-box h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; }
+.post-cta-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #fff;
+}
+.cta-btn.primary { background: var(--accent); color: #0b1020; border-color: transparent; }
+.cta-btn:hover { opacity: 0.92; text-decoration: none; }
+main { padding: 36px 0 64px; }
+.hero {
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  margin-bottom: 30px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.15s ease;
+}
+.post-card:hover { border-color: var(--accent); }
+.post-card img.card-cover { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+.post-card-body { padding: 20px 24px; }
+.post-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+.post-card h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; }
+.post-card p { margin: 0 0 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+article.post-article h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 14px; }
+article.post-article h2 { font-size: 1.45rem; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+article.post-article h3 { font-size: 1.15rem; margin: 24px 0 8px; color: #fff; }
+.article-cover { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 16px 0 26px; display: block; }
+figure.post-figure { margin: 24px 0; text-align: center; }
+figure.post-figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+figure.post-figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent-2);
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: #fff; font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 42px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}</style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://github.com/wyun100/n8n-nodes-lxmone" target="_blank" rel="noopener noreferrer">n8n Node</a><a href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" target="_blank" rel="noopener noreferrer">Cost Calculator</a><a class="nav-cta" href="https://lxmone.xyz/pricing" target="_blank" rel="noopener noreferrer">Models &amp; USD Pricing</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
+  <main class="wrap">
+    <article class="post-article">
+      <div class="post-meta">2026-12-28 · 8 min read · 1844 words</div>
+      <h1>How to Call ByteDance Seedance 2.6 (Up to 4K) from Python, TypeScript, Open WebUI &amp; n8n: Real USD Math &amp; Working Code</h1>
+      <div class="tags"><span class="tag">#ai</span><span class="tag">#video</span><span class="tag">#python</span><span class="tag">#opensource</span></div>
+      <figure class="post-figure"><img class="article-cover" src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-28/cover_devto_1000x420_en.png" alt="How to Call ByteDance Seedance 2.6 (Up to 4K) from Python, TypeScript, Open WebUI &amp; n8n: Real USD Math &amp; Working Code" /><figcaption>How to Call ByteDance Seedance 2.6 (Up to 4K) from Python, TypeScript, Open WebUI &amp; n8n: Real USD Math &amp; Working Code</figcaption></figure>
+      <figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-28/cover_devto_1000x420_en.png" alt="Calling ByteDance Seedance 2.6 (Up to 4K) Across Python, TypeScript, Open WebUI, n8n and ComfyUI" /><figcaption>Calling ByteDance Seedance 2.6 (Up to 4K) Across Python, TypeScript, Open WebUI, n8n and ComfyUI</figcaption></figure>
+<blockquote><p><strong>Disclosure:</strong> I maintain <a href="https://lxmone.xyz/" rel="noopener noreferrer" target="_blank">lxmone.xyz</a> and its MIT-licensed Python/TypeScript examples, Open WebUI tool, n8n community node, and ComfyUI node pack. Every USD rate and capability limit below was pulled directly from the live public catalog (<code>GET https://lxmone.xyz/api/v1/docs/model-catalog?lang=en</code>) on <code>2026-12-28</code>, and the closing section explicitly notes where <strong>fal.ai</strong>, <strong>Replicate</strong>, and <strong>OpenRouter</strong> are stronger fits.</p></blockquote>
+<p>ByteDance&#x27;s <strong>Seedance 2.6</strong> family brings native 4K video output, up to 50 multimodal reference assets (images, videos, and audio clips), first/last-frame control, and built-in synchronized audio to production pipelines. For developers working outside mainland China, however, actually calling Seedance 2.6 in code has historically meant fighting mainland KYC walls, regional phone verification, or proprietary SDKs that break every time a new model tier drops.</p>
+<p>Even worse, <strong>Seedance 2.6 is not a single SKU</strong>—it ships as <strong>5 distinct API lines</strong> with completely different billing curves (per-second vs flat-rate), asset limits, and URL constraints. Picking the wrong line for a 25-second clip can quietly double your render bill, and wiring naive retry loops on a 90-second async video render is the fastest way to double-bill your own account.</p>
+<p>This engineering guide breaks down:</p>
+<ol><li>All <strong>5 live Seedance 2.6 API lines</strong> with exact USD math and the flat-rate crossover points.</li><li>Production-safe <strong>Python &amp; TypeScript</strong> patterns (single-attempt POST, <code>Idempotency-Key</code>, <code>429</code>/<code>409</code> polling backoff, and <code>unverified</code> task recovery).</li><li>Copy-paste integrations across <strong>Open WebUI</strong>, <strong>n8n</strong> (both n8n Cloud native nodes and <code>n8n-nodes-lxmone</code>), and <strong>ComfyUI</strong> (zero local VRAM 4K continuity).</li></ol>
+<hr />
+<h2 id="1-all-5-seedance-2-6-lines-exact-live-usd-rates-crossover-math">1. All 5 Seedance 2.6 Lines: Exact Live USD Rates &amp; Crossover Math</h2>
+<p>Every Seedance 2.6 line on <a href="https://lxmone.xyz/models/seedance-2-6-api" rel="noopener noreferrer" target="_blank"><strong>lxmone.xyz</strong></a> uses <strong>Protocol A</strong> (<code>POST https://lxmone.xyz/v1/videos</code> -&gt; poll <code>GET https://lxmone.xyz/v1/videos/{task_id}</code>) with the <code>seconds</code> integer duration parameter. Here are the live USD rates and capability constraints verified on <code>2026-12-28</code>:</p>
+<div class="table-wrap"><table><thead><tr><th>Model ID</th><th>Resolutions</th><th>Duration</th><th>Reference Limits</th><th>Native Audio</th><th>Live USD Price</th><th>Best Use Case</th></tr></thead><tbody><tr><td><strong><code>seedance-2.6</code></strong></td><td><code>720p</code>, <code>1080p</code>, <code>4K</code></td><td>5–30s</td><td>Up to 50 total (30 img / 10 vid / 10 aud)</td><td>Yes</td><td><code>720p</code> <strong>$0.0552/s</strong> · <code>1080p</code> <strong>$0.0993/s</strong> · <code>4K</code> <strong>$0.1214/s</strong></td><td>Flagship value 4K hero shots &amp; multi-ref continuity</td></tr><tr><td><strong><code>seedance-2.6-flash</code></strong></td><td><code>480p</code>, <code>720p</code>, <code>1080p</code></td><td>4–30s</td><td>Up to 20 total (10 img / 5 vid / 5 aud)</td><td>No</td><td><code>480p</code> <strong>$0.0398/s</strong> · <code>720p</code> <strong>$0.0486/s</strong> (<code>$0.0552/s</code> w/ ref video) · <code>1080p</code> <strong>$0.0993/s</strong> (<code>$0.1214/s</code> w/ ref video)</td><td>Fast iteration, 480p motion tests, high-volume drafts</td></tr><tr><td><strong><code>seedance-2.6-flash-t</code></strong></td><td><code>480p</code>, <code>720p</code></td><td>4–30s</td><td>10 img + 5 aud (<strong>public HTTPS URLs only</strong>; no ref video, no F/L frames)</td><td>No</td><td><strong>$0.7721 flat / request</strong></td><td>Flat-rate 16–30s silent B-roll &amp; Shorts backgrounds</td></tr><tr><td><strong><code>seedance-2.6-t</code></strong></td><td>Fixed <code>720p</code></td><td>4–30s</td><td>Up to 50 total (30 img / 10 vid / 10 aud) + F/L frames</td><td>Yes</td><td><strong>$1.4339 flat / request</strong></td><td>Long 26–30s multi-reference stories with synced audio</td></tr><tr><td><strong><code>seedance-2.6-g</code></strong></td><td><code>720p</code>, <code>1080p</code>, <code>4K</code></td><td>4–30s</td><td>Up to 50 total + F/L frames + video extend/edit</td><td>No</td><td><code>720p</code> <strong>$0.0993/s</strong> (<code>$0.1214/s</code> w/ ref vid) · <code>1080p</code> <strong>$0.2978/s</strong> · <code>4K</code> <strong>$0.4632/s</strong> (<code>$0.5625/s</code> w/ ref vid)</td><td>Official-relay video extension &amp; editing workflows</td></tr></tbody></table></div>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-28/body_01_workflow_en.png" alt="Seedance 2.6 Multi-Stack Architecture" /><figcaption>Seedance 2.6 Multi-Stack Architecture</figcaption></figure>
+<h3 id="the-two-flat-rate-crossover-rules-every-builder-should-memorize">The Two Flat-Rate Crossover Rules Every Builder Should Memorize</h3>
+<p>Instead of guessing per-second vs flat-rate, check two simple thresholds:</p>
+<ol><li><strong>Flash tier crossover (<code>&gt;= 16 seconds</code> at <code>720p</code>):</strong> - <code>seedance-2.6-flash</code> at <code>720p</code> costs <code>$0.0486/s</code>. - At <code>15s</code>: <code>15 × $0.0486 = $0.7290</code> (per-second wins). - At <code>16s</code>: <code>16 × $0.0486 = $0.7776</code> &gt; <strong><code>$0.7721</code> flat</strong> on <code>seedance-2.6-flash-t</code>. - At <code>30s</code>: per-second costs <code>$1.4580</code>, while <strong><code>seedance-2.6-flash-t</code> stays <code>$0.7721</code> flat</strong> (<strong>47% cheaper</strong>—just remember <code>seedance-2.6-flash-t</code> requires public HTTPS URLs for any reference images and does not accept reference videos).</li><li><strong>Full 50-asset audio tier crossover (<code>&gt; 26 seconds</code> at <code>720p</code>):</strong> - <code>seedance-2.6</code> at <code>720p</code> costs <code>$0.0552/s</code>. - At <code>26s</code>: <code>26 × $0.0552 = $1.4352</code> &gt; <strong><code>$1.4339</code> flat</strong> on <code>seedance-2.6-t</code>. - At <code>30s</code>: per-second costs <code>$1.6560</code>, while <strong><code>seedance-2.6-t</code> stays <code>$1.4339</code> flat</strong> with full 50-asset references and native audio.</li><li><strong>4K hero establishing shots (<code>5s–10s</code>):</strong> - A 5-second <strong>4K</strong> clip with native audio on <code>seedance-2.6</code> costs <strong><code>$0.6070</code></strong> (<code>5 × $0.1214</code>). Draft your motion first on <code>seedance-2.6-flash</code> at <code>480p</code> (<code>5 × $0.0398 = $0.1990</code>), then promote only approved prompts to 4K.</li></ol>
+<p>You can model custom clip lengths and multi-shot episode budgets anytime in the live <a href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" rel="noopener noreferrer" target="_blank">AI Video API Cost Calculator</a>.</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-28/body_02_benchmark_en.png" alt="Seedance 2.6 Five-Line Live Pricing and Reliability Matrix" /><figcaption>Seedance 2.6 Five-Line Live Pricing and Reliability Matrix</figcaption></figure>
+<hr />
+<h2 id="2-stack-1-production-safe-python-typescript">2. Stack 1: Production-Safe Python &amp; TypeScript (<code>seedance-2.6-api-examples</code>)</h2>
+<p>The #1 bug in DIY video API scripts is wrapping <code>POST /v1/videos</code> in an automatic retry library (<code>tenacity</code>, <code>axios-retry</code>, or <code>fetch</code> retry wrappers). When an upstream gateway takes 35 seconds to accept a heavy 4K render and your HTTP client times out at 30 seconds, blindly retrying submits a <strong>second billable video job</strong>.</p>
+<p>The safe pattern (implemented cleanly across both Python and TypeScript in <a href="https://github.com/wyun100/seedance-2.6-api-examples" rel="noopener noreferrer" target="_blank"><strong>wyun100/seedance-2.6-api-examples</strong></a>) obeys four rules:</p>
+<ol><li><strong>Single-attempt POST</strong> with a deterministic <code>Idempotency-Key</code> header.</li><li><strong>Idempotent GET polling</strong> that honors <code>Retry-After</code> on HTTP <code>429</code> and continues gracefully on HTTP <code>409</code>.</li><li><strong>Immediate halt on <code>unverified</code> or timeout</strong>, returning the <code>task_id</code> so you can inspect <code>GET /v1/videos/{task_id}</code> later without re-billing.</li><li><strong>Auth-header stripping on media downloads</strong> so your Bearer key is never sent to third-party signed storage CDNs.</li></ol>
+<h3 id="minimal-production-python-client">Minimal Production Python Client</h3>
+<pre><code class="language-python">import os
+import time
+import uuid
+import requests
+
+BASE = &quot;https://lxmone.xyz&quot;
+API_KEY = os.environ[&quot;LXMONE_API_KEY&quot;]
+AUTH_HEADERS = {&quot;Authorization&quot;: f&quot;Bearer {API_KEY}&quot;}
+
+
+def submit_seedance_26(
+    prompt: str,
+    model: str = &quot;seedance-2.6&quot;,
+    seconds: int = 5,
+    resolution: str = &quot;4K&quot;,
+    aspect_ratio: str = &quot;16:9&quot;,
+    reference_images: list[str] | None = None,
+) -&gt; str:
+    &quot;&quot;&quot;Single-attempt billable POST with Idempotency-Key (never blind-retry).&quot;&quot;&quot;
+    payload = {
+        &quot;model&quot;: model,
+        &quot;prompt&quot;: prompt,
+        &quot;seconds&quot;: seconds,
+        &quot;resolution&quot;: resolution,
+        &quot;aspect_ratio&quot;: aspect_ratio,
+    }
+    if reference_images:
+        payload[&quot;reference_images&quot;] = reference_images
+    if model in (&quot;seedance-2.6&quot;, &quot;seedance-2.6-t&quot;):
+        payload[&quot;generate_audio&quot;] = True
+
+    resp = requests.post(
+        f&quot;{BASE}/v1/videos&quot;,
+        headers={
+            **AUTH_HEADERS,
+            &quot;Content-Type&quot;: &quot;application/json&quot;,
+            &quot;Idempotency-Key&quot;: f&quot;s26-{uuid.uuid4().hex[:16]}&quot;,
+        },
+        json=payload,
+        timeout=120,
+    )
+    resp.raise_for_status()
+    body = resp.json()
+    return body.get(&quot;id&quot;) or body.get(&quot;task_id&quot;) or body[&quot;data&quot;][&quot;id&quot;]
+
+
+def poll_video_task(task_id: str, max_wait_seconds: int = 600) -&gt; dict:
+    &quot;&quot;&quot;Idempotent GET poller with 429/409 backoff and clean unverified exit.&quot;&quot;&quot;
+    deadline = time.time() + max_wait_seconds
+    while time.time() &lt; deadline:
+        resp = requests.get(
+            f&quot;{BASE}/v1/videos/{task_id}&quot;,
+            headers=AUTH_HEADERS,
+            timeout=30,
+        )
+        if resp.status_code == 429:
+            retry_after = max(5, int(resp.headers.get(&quot;Retry-After&quot;, &quot;15&quot;)))
+            time.sleep(retry_after)
+            continue
+        if resp.status_code == 409:
+            time.sleep(10)
+            continue
+        resp.raise_for_status()
+        data = resp.json()
+        status = str(data.get(&quot;status&quot;, &quot;&quot;)).lower()
+        if status in (&quot;completed&quot;, &quot;succeeded&quot;):
+            return data
+        if status in (&quot;failed&quot;, &quot;unverified&quot;):
+            raise RuntimeError(
+                f&quot;Task {task_id} ended with status={status}. &quot;
+                f&quot;Inspect {BASE}/v1/videos/{task_id} before submitting a new job.&quot;
+            )
+        time.sleep(10)
+    raise TimeoutError(
+        f&quot;Task {task_id} timed out. Recover later via GET {BASE}/v1/videos/{task_id} (do not re-POST).&quot;
+    )
+
+
+if __name__ == &quot;__main__&quot;:
+    tid = submit_seedance_26(
+        prompt=&quot;Slow anamorphic push-in across a rain-slicked harbor rooftop at twilight, warm amber streetlights reflecting in puddles, subtle sea mist.&quot;,
+        model=&quot;seedance-2.6&quot;,
+        seconds=5,
+        resolution=&quot;4K&quot;,
+    )
+    result = poll_video_task(tid)
+    video_url = (result.get(&quot;metadata&quot;) or {}).get(&quot;direct_url&quot;) or result.get(&quot;video_url&quot;)
+    # Download MP4 without forwarding Authorization header to third-party CDN
+    mp4 = requests.get(video_url, timeout=180)
+    mp4.raise_for_status()
+    with open(f&quot;seedance26_{tid}.mp4&quot;, &quot;wb&quot;) as fh:
+        fh.write(mp4.content)
+    print(f&quot;Saved seedance26_{tid}.mp4 ({len(mp4.content)} bytes)&quot;)</code></pre>
+<p>The matching <strong>TypeScript</strong> script, zero-auth live USD catalog checker, and multi-reference <code>seedance-2.6-flash-t</code> HTTPS validator are all MIT-licensed in <a href="https://github.com/wyun100/seedance-2.6-api-examples" rel="noopener noreferrer" target="_blank"><strong>https://github.com/wyun100/seedance-2.6-api-examples</strong></a>.</p>
+<hr />
+<h2 id="3-stack-2-chat-native-video-rendering-inside-open-webui">3. Stack 2: Chat-Native Video Rendering Inside Open WebUI</h2>
+<p>If your team or clients prefer generating videos directly inside chat rather than running CLI scripts, import our MIT-licensed Open WebUI Tool (<a href="https://github.com/wyun100/openwebui-lxmone-video" rel="noopener noreferrer" target="_blank"><strong>wyun100/openwebui-lxmone-video</strong></a>):</p>
+<ol><li>Import <code>openwebui_lxmone_video_tool.py</code> under <strong>Workspace -&gt; Tools</strong> (or install from Open WebUI Community).</li><li>Open <strong>Tool Valves</strong> and set <code>LXMONE_API_KEY</code> (optionally set <code>DEFAULT_VIDEO_MODEL = &quot;seedance-2.6&quot;</code> or <code>&quot;seedance-2.6-flash&quot;</code>).</li><li>Ask any chat model to check live prices first (<code>list_live_models_and_pricing</code> runs zero-auth), render clips via <code>generate_video</code>, or recover a long render safely via <code>check_video_task</code>.</li></ol>
+<p>Every outbound request is SSRF-pinned strictly to <code>https://lxmone.xyz</code>, and if a render hits a timeout or <code>unverified</code> state, the tool halts cleanly and prints the exact <code>task_id</code> for zero-cost status recovery.</p>
+<hr />
+<h2 id="4-stack-3-automated-daily-video-pipelines-in-n8n">4. Stack 3: Automated Daily Video Pipelines in n8n (Cloud &amp; Self-Hosted)</h2>
+<p>Depending on whether you run <strong>n8n Cloud</strong> or <strong>self-hosted n8n</strong>, you now have two drop-in paths in <a href="https://github.com/wyun100/n8n-nodes-lxmone" rel="noopener noreferrer" target="_blank"><strong>wyun100/n8n-nodes-lxmone</strong></a>:</p>
+<ul><li><strong>n8n Cloud (zero community node install required):</strong> Import <code>templates/04-daily-reddit-to-shorts-auto-factory-cloud-native.json</code> (37 built-in native n8n nodes). It fetches any daily RSS feed, deduplicates against Google Sheets, checks live USD rates, scores virality with <code>gpt-6.2-sol</code>, asks for <strong>Telegram Human-in-the-Loop approval</strong> before spending a cent, renders a 30s video + 9:16 <code>seedream-5.5</code> cover + <code>seed-tts-3.0</code> MP3 narration in parallel, archives to Google Drive, and logs the exact USD spend. Switch <code>video_model</code> in <code>Set Channel Config</code> between <code>minimax-h3-30s</code> (<code>~$0.23/run</code>), <code>seedance-2.6-flash-t</code> (<code>~$0.87/run</code>), <code>wan3.0-fixed</code> (<code>~$1.31/run</code>), or <code>seedance-2.6-t</code> (<code>~$1.53/run</code>).</li><li><strong>Self-hosted n8n (<code>n8n-nodes-lxmone</code> v0.1.3):</strong> Install via <strong>Settings -&gt; Community Nodes -&gt; <code>n8n-nodes-lxmone</code></strong> (<code>&quot;dependencies&quot;: {}</code>, <code>usableAsTool: true</code>) to collapse entire <code>Submit -&gt; Wait -&gt; Poll -&gt; Switch</code> loops into a single <code>Video: Generate</code> node supporting all 5 Seedance 2.6 lines.</li></ul>
+<hr />
+<h2 id="5-stack-4-zero-vram-4k-multi-shot-continuity-in-comfyui">5. Stack 4: Zero-VRAM 4K Multi-Shot Continuity in ComfyUI</h2>
+<p>For visual directors who want node-graph control without buying a 48GB GPU, <a href="https://github.com/wyun100/ComfyUI-WanYou-API" rel="noopener noreferrer" target="_blank"><strong>ComfyUI-WanYou-API</strong></a> (<code>v0.2.2</code>, live in <strong>ComfyUI-Manager</strong> and <strong>Comfy Official Registry</strong>) exposes <code>last_frame</code> as a standard ComfyUI <code>IMAGE</code> tensor:</p>
+<pre><code class="language-bash">comfy node install comfyui-wanyou-api</code></pre>
+<p>Save your key on a single line in <code>ComfyUI/user/lxmone_api_key.txt</code> (keeping exported <code>.json</code> graphs 100% secret-free), then drag <code>examples_en/seedance_2_6_4k_multishot_continuity_workflow.json</code> onto your canvas:</p>
+<ul><li><strong>Group 1 (<code>seedream-5.5</code> + <code>gpt-image-2.6</code>):</strong> Generates character + environment plates and fuses a locked 16:9 opening keyframe (<code>~$0.057</code>).</li><li><strong>Group 2 (<code>seedance-2.6</code> 4K, 5s):</strong> Renders the establishing hero shot with native audio (<code>$0.6070</code>) and decodes its final frame.</li><li><strong>Group 3 (<code>seedance-2.6-flash</code> 720p, 8s -&gt; <code>minimax-h3-8s</code> 8s):</strong> Chains Shot 1&#x27;s <code>last_frame</code> straight into Shot 2 (<code>$0.3888</code>) and Shot 3 (<code>$0.0662</code>), producing a coherent 21-second 3-shot sequence for <strong><code>~$1.12</code> total</strong> with a bundled <code>WanYouVideoQuery</code> recovery node.</li></ul>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-28/body_03_detail_en.png" alt="Seedance 2.6 Crossover Cost Breakdown and 4-Stack Ecosystem" /><figcaption>Seedance 2.6 Crossover Cost Breakdown and 4-Stack Ecosystem</figcaption></figure>
+<hr />
+<h2 id="6-billing-honesty-when-other-providers-fit-better">6. Billing Honesty &amp; When Other Providers Fit Better</h2>
+<p>Transparency saves every developer hours of integration dead ends:</p>
+<ul><li><strong>How <code>lxmone.xyz</code> billing works:</strong> <code>Pay-As-You-Go · No Monthly Fee · Credits Never Expire · Failed Jobs Auto-Refunded</code>, funded via <strong>on-chain USDT / USDC starting from <code>$2</code></strong>. You can check live 24h upstream health anytime at <a href="https://lxmone.xyz/status" rel="noopener noreferrer" target="_blank"><strong>https://lxmone.xyz/status</strong></a> and full USD rates at <a href="https://lxmone.xyz/pricing" rel="noopener noreferrer" target="_blank"><strong>https://lxmone.xyz/pricing</strong></a>.</li><li><strong>When competitors are a better fit:</strong></li><li>Choose <strong><a href="https://lxmone.xyz/compare/fal-ai-alternative" rel="noopener noreferrer" target="_blank">fal.ai</a></strong> or <strong><a href="https://lxmone.xyz/compare/replicate-alternative" rel="noopener noreferrer" target="_blank">Replicate</a></strong> if your organization requires corporate credit-card or invoice billing, dedicated Western GPU hosting, or custom fine-tuned open-weight Flux/LoRA endpoints.</li><li>Choose <strong>OpenRouter</strong> if your workload is strictly text/LLM routing with broad Western enterprise compliance requirements.</li><li>Use <strong><code>lxmone.xyz</code></strong> when you want one OpenAI-compatible API key covering frontier Chinese + global video and image models (<strong>Seedance 2.6 up to 4K</strong>, <strong>Wan 3.0</strong>, <strong>Kling 4.5 Preview</strong>, <strong>MiniMax H3</strong>, <strong>PixVerse V7</strong>, <strong>Seedream 5.5</strong>, <strong>GPT-Image-2.6</strong>) with transparent USD pricing, zero mainland KYC friction, and ready-made MIT integrations across Python, TypeScript, Open WebUI, n8n, and ComfyUI.</li></ul>
+<h3 id="quick-links">Quick Links</h3>
+<ul><li><strong>Seedance 2.6 API Docs &amp; Specs:</strong> https://lxmone.xyz/models/seedance-2-6-api</li><li><strong>AI Video API Cost Calculator:</strong> https://lxmone.xyz/tools/ai-video-api-cost-calculator</li><li><strong>Live Public USD Catalog JSON (Zero-Auth):</strong> <code>https://lxmone.xyz/api/v1/docs/model-catalog?lang=en</code></li><li><strong>Python &amp; TypeScript Examples (MIT):</strong> https://github.com/wyun100/seedance-2.6-api-examples</li><li><strong>Open WebUI Video Tool (MIT):</strong> https://github.com/wyun100/openwebui-lxmone-video</li><li><strong>n8n Community Node &amp; 4 Templates (MIT):</strong> https://github.com/wyun100/n8n-nodes-lxmone</li><li><strong>ComfyUI Zero-VRAM Node Pack (MIT):</strong> https://github.com/wyun100/ComfyUI-WanYou-API</li></ul>
+      <section class="post-cta-box">
+        <h3>Run These Workflows Yourself (Zero Local VRAM)</h3>
+        <p>Pay-As-You-Go · No Monthly Fee · Credits Never Expire · Failed Jobs Auto-Refunded. Top up with on-chain USDT / USDC starting from $2. All MCP, ComfyUI &amp; n8n integrations are MIT open-source.</p>
+        <div class="cta-actions">
+          <a class="cta-btn primary" href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" target="_blank" rel="noopener noreferrer">AI Video API Cost Calculator</a>
+          <a class="cta-btn" href="https://lxmone.xyz/pricing" target="_blank" rel="noopener noreferrer">100+ Models &amp; Live USD Pricing</a>
+          <a class="cta-btn" href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">Read English API Docs</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap">MIT Licensed open-source developer cookbook maintained by <a href="https://github.com/wyun100" target="_blank" rel="noopener noreferrer">wyun100</a>. API Docs: <a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">lxmone.xyz/docs</a> · Pricing: <a href="https://lxmone.xyz/pricing" target="_blank" rel="noopener noreferrer">lxmone.xyz/pricing</a> · 24h Status: <a href="https://lxmone.xyz/status" target="_blank" rel="noopener noreferrer">lxmone.xyz/status</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS Feed</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>
