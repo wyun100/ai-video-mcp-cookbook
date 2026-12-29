@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>fal.ai vs Replicate vs lxmone.xyz for Production AI Video Pipelines: Honest Architecture, Model Coverage &amp; Exact USD Cost Trade-Offs</title>
+      <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/fal-ai-vs-replicate-vs-lxmone-ai-video-api-architecture-tradeoffs/</link>
+      <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/fal-ai-vs-replicate-vs-lxmone-ai-video-api-architecture-tradeoffs/</guid>
+      <pubDate>Tue, 29 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Compare fal.ai, Replicate, and lxmone.xyz for production AI video pipelines: architecture, exact USD workload math, crossover rules, and hybrid router code.</description>
+    </item>
+    <item>
       <title>How to Call ByteDance Seedance 2.6 (Up to 4K) from Python, TypeScript, Open WebUI &amp; n8n: Real USD Math &amp; Working Code</title>
       <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/seedance-2-6-api-python-typescript-openwebui-n8n-usd-guide/</link>
       <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/seedance-2-6-api-python-typescript-openwebui-n8n-usd-guide/</guid>

@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>fal.ai vs Replicate vs lxmone.xyz for Production AI Video Pipelines: Honest Architecture, Model Coverage &amp; Exact USD Cost Trade-Offs | AI Video &amp; Multimodal MCP Engineering Cookbook</title>
+  <meta name="description" content="Compare fal.ai, Replicate, and lxmone.xyz for production AI video pipelines: architecture, exact USD workload math, crossover rules, and hybrid router code." />
+  <link rel="canonical" href="https://wyun100.github.io/ai-video-mcp-cookbook/posts/fal-ai-vs-replicate-vs-lxmone-ai-video-api-architecture-tradeoffs/" />
+  <link rel="alternate" type="application/rss+xml" title="AI Video &amp; Multimodal MCP Engineering Cookbook" href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="fal.ai vs Replicate vs lxmone.xyz for Production AI Video Pipelines: Honest Architecture, Model Coverage &amp; Exact USD Cost Trade-Offs" />
+  <meta property="og:description" content="Compare fal.ai, Replicate, and lxmone.xyz for production AI video pipelines: architecture, exact USD workload math, crossover rules, and hybrid router code." />
+  <meta property="og:url" content="https://wyun100.github.io/ai-video-mcp-cookbook/posts/fal-ai-vs-replicate-vs-lxmone-ai-video-api-architecture-tradeoffs/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-29/cover_devto_1000x420_en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="fal.ai vs Replicate vs lxmone.xyz for Production AI Video Pipelines: Honest Architecture, Model Coverage &amp; Exact USD Cost Trade-Offs" />
+  <meta name="twitter:description" content="Compare fal.ai, Replicate, and lxmone.xyz for production AI video pipelines: architecture, exact USD workload math, crossover rules, and hybrid router code." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-29/cover_devto_1000x420_en.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "fal.ai vs Replicate vs lxmone.xyz for Production AI Video Pipelines: Honest Architecture, Model Coverage & Exact USD Cost Trade-Offs", "description": "Compare fal.ai, Replicate, and lxmone.xyz for production AI video pipelines: architecture, exact USD workload math, crossover rules, and hybrid router code.", "image": ["https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-29/cover_devto_1000x420_en.png"], "datePublished": "2026-12-29T08:00:00Z", "dateModified": "2026-12-29T08:00:00Z", "author": {"@type": "Person", "name": "wyun100", "url": "https://github.com/wyun100"}, "publisher": {"@type": "Organization", "name": "lxmone.xyz", "url": "https://lxmone.xyz/"}, "mainEntityOfPage": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/fal-ai-vs-replicate-vs-lxmone-ai-video-api-architecture-tradeoffs/"}</script>
+  <style>:root {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #182242;
+  --text: #e7ecf7;
+  --muted: #9aa7c7;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --border: #243055;
+  --code-bg: #090e1a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+header.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+.brand { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -0.01em; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #fff; }
+.nav-links a.nav-cta {
+  background: var(--accent);
+  color: #0b1020;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 7px;
+}
+.nav-links a.nav-cta:hover { color: #0b1020; opacity: 0.92; text-decoration: none; }
+.post-cta-box {
+  margin-top: 34px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+}
+.post-cta-box h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; }
+.post-cta-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #fff;
+}
+.cta-btn.primary { background: var(--accent); color: #0b1020; border-color: transparent; }
+.cta-btn:hover { opacity: 0.92; text-decoration: none; }
+main { padding: 36px 0 64px; }
+.hero {
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  margin-bottom: 30px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.15s ease;
+}
+.post-card:hover { border-color: var(--accent); }
+.post-card img.card-cover { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+.post-card-body { padding: 20px 24px; }
+.post-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+.post-card h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; }
+.post-card p { margin: 0 0 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+article.post-article h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 14px; }
+article.post-article h2 { font-size: 1.45rem; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+article.post-article h3 { font-size: 1.15rem; margin: 24px 0 8px; color: #fff; }
+.article-cover { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 16px 0 26px; display: block; }
+figure.post-figure { margin: 24px 0; text-align: center; }
+figure.post-figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+figure.post-figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent-2);
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: #fff; font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 42px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}</style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://github.com/wyun100/n8n-nodes-lxmone" target="_blank" rel="noopener noreferrer">n8n Node</a><a href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" target="_blank" rel="noopener noreferrer">Cost Calculator</a><a class="nav-cta" href="https://lxmone.xyz/pricing" target="_blank" rel="noopener noreferrer">Models &amp; USD Pricing</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
+  <main class="wrap">
+    <article class="post-article">
+      <div class="post-meta">2026-12-29 · 8 min read · 1797 words</div>
+      <h1>fal.ai vs Replicate vs lxmone.xyz for Production AI Video Pipelines: Honest Architecture, Model Coverage &amp; Exact USD Cost Trade-Offs</h1>
+      <div class="tags"><span class="tag">#ai</span><span class="tag">#api</span><span class="tag">#video</span><span class="tag">#architecture</span></div>
+      <figure class="post-figure"><img class="article-cover" src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-29/cover_devto_1000x420_en.png" alt="fal.ai vs Replicate vs lxmone.xyz for Production AI Video Pipelines: Honest Architecture, Model Coverage &amp; Exact USD Cost Trade-Offs" /><figcaption>fal.ai vs Replicate vs lxmone.xyz for Production AI Video Pipelines: Honest Architecture, Model Coverage &amp; Exact USD Cost Trade-Offs</figcaption></figure>
+      <figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-29/cover_devto_1000x420_en.png" alt="fal.ai vs Replicate vs lxmone.xyz Production AI Video Architecture" /><figcaption>fal.ai vs Replicate vs lxmone.xyz Production AI Video Architecture</figcaption></figure>
+<blockquote><p><strong>Disclosure:</strong> I maintain <a href="https://lxmone.xyz/" rel="noopener noreferrer" target="_blank">lxmone.xyz</a> and its MIT integrations (Dify, n8n, ComfyUI, MCP, Open WebUI). Every <code>lxmone.xyz</code> USD rate below comes from <code>GET https://lxmone.xyz/api/v1/docs/model-catalog?lang=en</code> (verified <code>2026-12-29</code>). We never fabricate competitor prices; this guide compares verifiable architecture and notes where <strong>fal.ai</strong>, <strong>Replicate</strong>, and <strong>OpenRouter</strong> fit better.</p></blockquote>
+<p>Production AI video teams rarely stay single-vendor: a typical pipeline pairs Flux LoRA stills on Western GPUs, a custom Cog weights container, and 30s frontier video from ByteDance <strong>Seedance 2.6</strong>, Alibaba <strong>Wan 3.0</strong>, Kuaishou <strong>Kling 4.5 Preview</strong>, or <strong>MiniMax H3</strong>. Below: the honest architectural matrix, verified <code>2026-12-29</code> USD math, and a <strong>Hybrid Multi-Provider Video Router</strong> in <strong>Python</strong> and <strong>TypeScript</strong>.</p>
+<hr />
+<h2 id="1-honest-3-way-architectural-decision-matrix">1. Honest 3-Way Architectural Decision Matrix</h2>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>fal.ai</th><th>Replicate</th><th>lxmone.xyz</th></tr></thead><tbody><tr><td><strong>Runtime</strong></td><td><code>fal.App</code> serverless GPUs: scale-to-zero, warm floors, cached volumes</td><td>Open-source <strong>Cog</strong> (<code>cog.yaml</code> + <code>predict.py</code>) via Rust <code>coglet</code> on <code>:5000</code></td><td>OpenAI-compatible gateway (<code>/v1/videos</code>, <code>/v1/images/generations</code>) for Chinese + global frontier APIs</td></tr><tr><td><strong>Queue</strong></td><td>Durable <code>queue.fal.run</code> (<code>IN_QUEUE</code>-&gt;<code>IN_PROGRESS</code>-&gt;<code>COMPLETED</code>), webhooks, 10x <code>503</code>/<code>504</code> retries</td><td>REST <code>api.replicate.com/v1/predictions</code> (<code>predict_time</code>, <code>total_time</code>, temp URLs)</td><td>Async <code>/v1/videos/{task_id}</code>, <code>Idempotency-Key</code>, <code>429</code>/<code>409</code> backoff, auto-refund on failure</td></tr><tr><td><strong>Sweet Spot</strong></td><td>Dynamic <strong>Flux/LoRA</strong> VRAM injection via HF/remote URIs</td><td>Custom fine-tuned weights, CUDA stacks, private GPU deployments</td><td><strong>Seedance 2.6</strong> (4K + 50 refs), <strong>Wan 3.0</strong>, <strong>Kling 4.5 Preview</strong>, <strong>MiniMax H3</strong>, <strong>PixVerse V7</strong>, <strong>Seedream 5.5</strong>, <strong>GPT-Image-2.6</strong>, <strong>Nano-Banana-3</strong></td></tr><tr><td><strong>Billing</strong></td><td>Card billing, Enterprise SSO/invoicing, <strong>SOC 2 Type II</strong></td><td>Hardware-second (CPU–H100); public pools bill predict-only, private bills setup+active+idle</td><td>Per-second &amp; flat USD via <strong>on-chain USDT / USDC starting from $2</strong> (pay-as-you-go, no monthly fee, credits never expire, failed jobs auto-refunded)</td></tr></tbody></table></div>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-29/body_01_workflow_en.png" alt="Hybrid Multi-Provider AI Video Routing Architecture" /><figcaption>Hybrid Multi-Provider AI Video Routing Architecture</figcaption></figure>
+<ul><li><strong>fal.ai:</strong> Fast Western GPU queues, dynamic Flux LoRA VRAM loading, webhook retries, corporate card/invoice billing, <strong>SOC 2 Type II</strong>.</li><li><strong>Replicate:</strong> Custom weights and CUDA stacks packaged in portable <strong>Cog</strong> containers on shared or dedicated GPUs.</li><li><strong>OpenRouter:</strong> Specialist unified <strong>LLM router</strong> (<code>https://openrouter.ai/api/v1</code>) with <code>openrouter/auto</code>, failover, <code>:nitro</code>/<code>:floor</code>, BYOK, sticky prompt caching, Zero Data Retention, and US/EU isolation. Pair it with a media gateway for video.</li></ul>
+<hr />
+<h2 id="2-exact-live-usd-cost-math-for-3-workloads">2. Exact Live USD Cost Math for 3 Workloads (<code>2026-12-29</code>)</h2>
+<p>Model custom clip budgets anytime in the <a href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" rel="noopener noreferrer" target="_blank">AI Video API Cost Calculator</a>.</p>
+<h3 id="workload-a-5s-4k-hero-shot">Workload A: 5s 4K Hero Shot (Draft-First vs Direct 4K)</h3>
+<p>Draft on <code>seedance-2.6-flash</code> (<code>480p</code>, <code>$0.0398/s</code>), then promote winners to <code>seedance-2.6</code> (<code>4K</code> + audio, <code>$0.1214/s</code>, up to 50 refs):</p>
+<ul><li><strong>5s Draft:</strong> <code>$0.1990</code> · <strong>5s 4K Master:</strong> <code>$0.6070</code> <em>(3.05x draft; catching a bad take at 480p saves <code>$0.4080</code> / <code>67.2%</code>)</em></li><li><strong>1 Draft + 1 Master:</strong> <code>$0.8060</code> · <strong>3 Drafts + 1 Master:</strong> <strong><code>$1.2040</code></strong> vs 4 direct 4K takes (<code>$2.4280</code>) -&gt; saves <strong><code>$1.2240</code> (<code>50.4%</code>)</strong>.</li></ul>
+<h3 id="workload-b-15s-vertical-product-ad">Workload B: 15s Vertical Product Ad (Keyframe + 15s Video)</h3>
+<p>9:16 keyframe via <code>seedream-5.5</code> (<code>$0.0264/img</code>; alternatives: <code>gpt-image-2.6</code> <code>$0.0044/img</code>, <code>nano-banana-3</code> <code>$0.0441/img</code>):</p>
+<ul><li><strong>B1 (<code>seedance-2.6-flash</code> <code>720p</code>, <code>$0.0486/s</code>):</strong> <code>$0.0264 + $0.7290</code> = <strong><code>$0.7554</code></strong> <em>(with ref video <code>$0.0552/s</code>: <code>$0.8544</code>)</em></li><li><strong>B2 (<code>seedance-2.6-flash-t</code> flat, <code>720p</code>):</strong> <code>$0.0264 + $0.7721</code> = <strong><code>$0.7985</code></strong> <em>(per-second still saves <code>$0.0431</code> at 15s)</em></li><li><strong>B3 (<code>kling-4.5-preview</code>, min 10s, &lt;=2 HTTPS F/L imgs):</strong> <code>480p</code> (<code>$0.0552/s</code>) -&gt; <strong><code>$0.8544</code></strong> · <code>1080p</code> (<code>$0.1214/s</code>) -&gt; <strong><code>$1.8474</code></strong></li></ul>
+<h3 id="workload-c-30s-faceless-short-tts-bgm">Workload C: 30s Faceless Short + TTS + BGM</h3>
+<p>30s flat video + catalog audio bundle (<code>gemini-3.8-flash-tts</code> <code>$0.0221</code> + <code>suno-v5.5</code> <code>$0.0773</code> = <strong><code>$0.0994</code></strong>; verify live route on <a href="https://lxmone.xyz/status" rel="noopener noreferrer" target="_blank">lxmone.xyz/status</a>; active fallbacks <code>seed-tts-3.0</code> <code>$0.0662/1K chars</code>, <code>seed-audio-1.5</code> <code>$0.0066/s</code>):</p>
+<ul><li><strong>C1 (<code>minimax-h3-30s</code> + Audio):</strong> <code>$0.1323</code> (<code>$0.00441/s</code> eff., 15s+15s <code>720p</code> <code>672x1184</code>) + <code>$0.0994</code> = <strong><code>$0.2317</code></strong></li><li><strong>C2 (<code>seedance-2.6-flash-t</code> + Audio):</strong> <code>$0.7721</code> (<code>$0.0257/s</code> eff., <code>720p</code>) + <code>$0.0994</code> = <strong><code>$0.8715</code></strong> <em>(saves <code>47.0%</code> vs <code>$1.4580</code> per-second)</em></li><li><strong>C3 (<code>wan3.0-fixed</code> + Audio):</strong> <code>$1.2132</code> (<code>$0.0404/s</code> eff., up to <code>1080p</code> + audio) + <code>$0.0994</code> = <strong><code>$1.3126</code></strong></li></ul>
+<h3 id="flat-rate-vs-per-second-crossover-rules">Flat-Rate vs Per-Second Crossover Rules</h3>
+<div class="table-wrap"><table><thead><tr><th>Per-Second Model</th><th>Flat-Rate Model</th><th>Breakeven</th><th>Per-Second</th><th>Flat-Rate</th></tr></thead><tbody><tr><td><code>seedance-2.6-flash</code> <code>720p</code> (<code>$0.0486/s</code>)</td><td><code>seedance-2.6-flash-t</code> (<code>$0.7721</code>)</td><td><strong>15.89s</strong></td><td><code>&lt;=15s</code> (<code>$0.7290</code>)</td><td><code>&gt;=16s</code> (<code>-47.0%</code> @ 30s; HTTPS only, no ref vid/F-L)</td></tr><tr><td><code>seedance-2.6-flash</code> <code>480p</code> (<code>$0.0398/s</code>)</td><td><code>seedance-2.6-flash-t</code> (<code>$0.7721</code>)</td><td><strong>19.40s</strong></td><td><code>&lt;=19s</code> (<code>$0.7562</code>)</td><td><code>&gt;=20s</code> (<code>$0.7960</code> @ 20s)</td></tr><tr><td><code>seedance-2.6</code> <code>720p</code> (<code>$0.0552/s</code>)</td><td><code>seedance-2.6-t</code> (<code>$1.4339</code>, <code>720p</code>, audio)</td><td><strong>25.98s</strong></td><td><code>&lt;=25s</code> (<code>$1.3800</code>)</td><td><code>&gt;=26s</code> (<code>-13.4%</code> @ 30s, 50 refs)</td></tr><tr><td><code>wan3.0-video</code> <code>720p</code> (<code>$0.0573/s</code>)</td><td><code>wan3.0-fixed</code> (<code>$1.2132</code>)</td><td><strong>21.17s</strong></td><td><code>&lt;=21s</code> (<code>$1.2033</code>)</td><td><code>&gt;=22s</code> (<code>$1.2606</code> @ 22s)</td></tr><tr><td><code>wan3.0-video</code> <code>1080p</code> (<code>$0.0773/s</code>)</td><td><code>wan3.0-fixed</code> (<code>$1.2132</code>)</td><td><strong>15.69s</strong></td><td><code>&lt;=15s</code> (<code>$1.1595</code>)</td><td><code>&gt;=16s</code> (<code>$1.2368</code> @ 16s)</td></tr></tbody></table></div>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-29/body_02_benchmark_en.png" alt="Verified 2026-12-29 USD Workload Math and Crossover Curves" /><figcaption>Verified 2026-12-29 USD Workload Math and Crossover Curves</figcaption></figure>
+<p>Full specs: <a href="https://lxmone.xyz/models/seedance-2-6-api" rel="noopener noreferrer" target="_blank">lxmone.xyz/models/seedance-2-6-api</a> · <a href="https://lxmone.xyz/pricing" rel="noopener noreferrer" target="_blank">lxmone.xyz/pricing</a>.</p>
+<hr />
+<h2 id="3-hybrid-multi-provider-video-router">3. Hybrid Multi-Provider Video Router (Python &amp; TypeScript)</h2>
+<p>Routes Flux/LoRA -&gt; <strong>fal.ai</strong> (<code>queue.fal.run</code>), Cog -&gt; <strong>Replicate</strong> (<code>api.replicate.com/v1/predictions</code>), and frontier video (<code>seedance-2.6</code>, <code>wan3.0-fixed</code>, <code>kling-4.5-preview</code>, <code>minimax-h3-30s</code>) -&gt; <strong>lxmone.xyz</strong> (<code>/v1/videos</code>) with single-attempt POST + <code>Idempotency-Key</code>, <code>429</code>/<code>409</code> backoff, <code>unverified</code> halt, and auth-stripped CDN download.</p>
+<h3 id="python">Python</h3>
+<pre><code class="language-python">import os, time, uuid, requests
+
+LXMONE_MODELS = {&quot;seedance-2.6&quot;, &quot;wan3.0-fixed&quot;, &quot;kling-4.5-preview&quot;, &quot;minimax-h3-30s&quot;}
+
+
+def download_no_auth(url: str, path: str) -&gt; str:
+    &quot;&quot;&quot;Download signed CDN media with no provider Authorization header.&quot;&quot;&quot;
+    r = requests.get(url, timeout=180)
+    r.raise_for_status()
+    with open(path, &quot;wb&quot;) as fh:
+        fh.write(r.content)
+    return path
+
+
+def _poll(url: str, hdr: dict, ok: set, bad: set, wait: int) -&gt; dict:
+    for _ in range(120):
+        d = requests.get(url, headers=hdr, timeout=30).json()
+        if d.get(&quot;status&quot;) in ok:
+            return d
+        if d.get(&quot;status&quot;) in bad:
+            raise RuntimeError(f&quot;Failed: {d.get(&#x27;status&#x27;)}&quot;)
+        time.sleep(wait)
+    raise TimeoutError(url)
+
+
+def run_lxmone(model: str, prompt: str, sec: int = 5, res: str = &quot;720p&quot;) -&gt; dict:
+    if model not in LXMONE_MODELS:
+        raise ValueError(model)
+    base, auth = &quot;https://lxmone.xyz&quot;, {&quot;Authorization&quot;: f&quot;Bearer {os.environ[&#x27;LXMONE_API_KEY&#x27;]}&quot;}
+    # Single-attempt billable POST + Idempotency-Key (never blind-retry)
+    sub = requests.post(
+        f&quot;{base}/v1/videos&quot;,
+        headers={**auth, &quot;Idempotency-Key&quot;: f&quot;vid-{uuid.uuid4().hex[:16]}&quot;},
+        json={&quot;model&quot;: model, &quot;prompt&quot;: prompt, &quot;seconds&quot;: sec, &quot;resolution&quot;: res},
+        timeout=120,
+    )
+    sub.raise_for_status()
+    b = sub.json()
+    tid = b.get(&quot;id&quot;) or b.get(&quot;task_id&quot;) or b[&quot;data&quot;][&quot;id&quot;]
+    end = time.time() + 600
+    while time.time() &lt; end:
+        r = requests.get(f&quot;{base}/v1/videos/{tid}&quot;, headers=auth, timeout=30)
+        if r.status_code == 429:
+            time.sleep(max(5, int(r.headers.get(&quot;Retry-After&quot;, &quot;15&quot;))))
+            continue
+        if r.status_code == 409:
+            time.sleep(10)
+            continue
+        r.raise_for_status()
+        d = r.json()
+        st = str(d.get(&quot;status&quot;, &quot;&quot;)).lower()
+        if st in (&quot;completed&quot;, &quot;succeeded&quot;):
+            return d
+        if st == &quot;unverified&quot;:
+            raise RuntimeError(f&quot;Halt unverified {tid}; GET {base}/v1/videos/{tid}&quot;)
+        if st == &quot;failed&quot;:
+            raise RuntimeError(f&quot;Failed {tid} (auto-refunded)&quot;)
+        time.sleep(10)
+    raise TimeoutError(f&quot;Recover GET {base}/v1/videos/{tid} (no re-POST)&quot;)
+
+
+def route_job(kind: str, **kw) -&gt; dict:
+    if kind == &quot;flux_lora&quot;:
+        auth = {&quot;Authorization&quot;: f&quot;Key {os.environ[&#x27;FAL_KEY&#x27;]}&quot;}
+        body = {&quot;prompt&quot;: kw[&quot;prompt&quot;], **({&quot;loras&quot;: [{&quot;path&quot;: kw[&quot;lora_url&quot;], &quot;scale&quot;: 1.0}]} if kw.get(&quot;lora_url&quot;) else {})}
+        tk = requests.post(f&quot;https://queue.fal.run/{kw[&#x27;model&#x27;]}&quot;, headers=auth, json=body, timeout=60).json()
+        _poll(tk[&quot;status_url&quot;], auth, {&quot;COMPLETED&quot;}, {&quot;FAILED&quot;, &quot;CANCELLED&quot;}, 3)
+        return requests.get(tk[&quot;response_url&quot;], headers=auth, timeout=30).json()
+    if kind == &quot;custom_cog&quot;:
+        auth = {&quot;Authorization&quot;: f&quot;Bearer {os.environ[&#x27;REPLICATE_API_TOKEN&#x27;]}&quot;}
+        p = requests.post(&quot;https://api.replicate.com/v1/predictions&quot;, headers=auth,
+                          json={&quot;version&quot;: kw[&quot;version&quot;], &quot;input&quot;: {&quot;prompt&quot;: kw[&quot;prompt&quot;]}}, timeout=60).json()
+        return _poll(p[&quot;urls&quot;][&quot;get&quot;], auth, {&quot;succeeded&quot;}, {&quot;failed&quot;, &quot;canceled&quot;}, 5)
+    return run_lxmone(kw[&quot;model&quot;], kw[&quot;prompt&quot;], kw.get(&quot;seconds&quot;, 5), kw.get(&quot;resolution&quot;, &quot;720p&quot;))</code></pre>
+<h3 id="typescript">TypeScript</h3>
+<pre><code class="language-typescript">import { randomUUID } from &quot;node:crypto&quot;;
+import { writeFile } from &quot;node:fs/promises&quot;;
+
+type LxmoneModel = &quot;seedance-2.6&quot; | &quot;wan3.0-fixed&quot; | &quot;kling-4.5-preview&quot; | &quot;minimax-h3-30s&quot;;
+type Job =
+  | { kind: &quot;flux_lora&quot;; model: string; prompt: string; loraUrl?: string }
+  | { kind: &quot;custom_cog&quot;; version: string; prompt: string }
+  | { kind: &quot;lxmone_video&quot;; model: LxmoneModel; prompt: string; seconds?: number; resolution?: string };
+
+const sleep = (ms: number) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+export async function downloadNoAuth(url: string, path: string): Promise&lt;string&gt; {
+  const r = await fetch(url); // Auth-stripped CDN fetch
+  if (!r.ok) throw new Error(`CDN HTTP ${r.status}`);
+  await writeFile(path, new Uint8Array(await r.arrayBuffer()));
+  return path;
+}
+
+async function poll(url: string, hdr: Record&lt;string, string&gt;, ok: string[], bad: string[], ms: number) {
+  for (let i = 0; i &lt; 120; i++) {
+    const d = (await (await fetch(url, { headers: hdr })).json()) as { status?: string };
+    if (d.status &amp;&amp; ok.includes(d.status)) return d;
+    if (d.status &amp;&amp; bad.includes(d.status)) throw new Error(`Failed: ${d.status}`);
+    await sleep(ms);
+  }
+  throw new Error(url);
+}
+
+async function runLxmone(model: LxmoneModel, prompt: string, seconds = 5, resolution = &quot;720p&quot;) {
+  const base = &quot;https://lxmone.xyz&quot;, auth = { Authorization: `Bearer ${process.env.LXMONE_API_KEY}` };
+  // Single-attempt billable POST + Idempotency-Key (never blind-retry)
+  const s = await fetch(`${base}/v1/videos`, {
+    method: &quot;POST&quot;,
+    headers: { ...auth, &quot;Content-Type&quot;: &quot;application/json&quot;, &quot;Idempotency-Key&quot;: `vid-${randomUUID().replace(/-/g, &quot;&quot;).slice(0, 16)}` },
+    body: JSON.stringify({ model, prompt, seconds, resolution }),
+  });
+  if (!s.ok) throw new Error(`HTTP ${s.status}`);
+  const c = (await s.json()) as { id?: string; task_id?: string; data?: { id?: string } };
+  const tid = c.id ?? c.task_id ?? c.data?.id;
+  if (!tid) throw new Error(&quot;Missing task_id&quot;);
+  const end = Date.now() + 600_000;
+  while (Date.now() &lt; end) {
+    const r = await fetch(`${base}/v1/videos/${tid}`, { headers: auth });
+    if (r.status === 429) { await sleep(Math.max(5, Number(r.headers.get(&quot;Retry-After&quot;) ?? &quot;15&quot;)) * 1_000); continue; }
+    if (r.status === 409) { await sleep(10_000); continue; }
+    if (!r.ok) throw new Error(`Poll HTTP ${r.status}`);
+    const d = (await r.json()) as { status?: string };
+    const st = String(d.status ?? &quot;&quot;).toLowerCase();
+    if (st === &quot;completed&quot; || st === &quot;succeeded&quot;) return d;
+    if (st === &quot;unverified&quot;) throw new Error(`Halt unverified ${tid}; GET ${base}/v1/videos/${tid}`);
+    if (st === &quot;failed&quot;) throw new Error(`Failed ${tid} (auto-refunded)`);
+    await sleep(10_000);
+  }
+  throw new Error(`Recover GET ${base}/v1/videos/${tid} (no re-POST)`);
+}
+
+export async function routeJob(job: Job) {
+  if (job.kind === &quot;flux_lora&quot;) {
+    const auth = { Authorization: `Key ${process.env.FAL_KEY}` };
+    const body = { prompt: job.prompt, ...(job.loraUrl ? { loras: [{ path: job.loraUrl, scale: 1.0 }] } : {}) };
+    const tk = (await (await fetch(`https://queue.fal.run/${job.model}`, {
+      method: &quot;POST&quot;, headers: { ...auth, &quot;Content-Type&quot;: &quot;application/json&quot; }, body: JSON.stringify(body),
+    })).json()) as { status_url: string; response_url: string };
+    await poll(tk.status_url, auth, [&quot;COMPLETED&quot;], [&quot;FAILED&quot;, &quot;CANCELLED&quot;], 3_000);
+    return (await fetch(tk.response_url, { headers: auth })).json();
+  }
+  if (job.kind === &quot;custom_cog&quot;) {
+    const auth = { Authorization: `Bearer ${process.env.REPLICATE_API_TOKEN}` };
+    const p = (await (await fetch(&quot;https://api.replicate.com/v1/predictions&quot;, {
+      method: &quot;POST&quot;, headers: { ...auth, &quot;Content-Type&quot;: &quot;application/json&quot; }, body: JSON.stringify({ version: job.version, input: { prompt: job.prompt } }),
+    })).json()) as { urls: { get: string } };
+    return poll(p.urls.get, auth, [&quot;succeeded&quot;], [&quot;failed&quot;, &quot;canceled&quot;], 5_000);
+  }
+  return runLxmone(job.model, job.prompt, job.seconds, job.resolution);
+}</code></pre>
+<hr />
+<h2 id="4-mit-open-source-ecosystem-ready-today">4. MIT Open-Source Ecosystem Ready Today (<code>2026-12-29</code>)</h2>
+<ul><li><strong>Dify Marketplace (LIVE):</strong> <a href="https://marketplace.dify.ai/plugin/wyun100/lxmone_video_api" rel="noopener noreferrer" target="_blank">wyun100/lxmone_video_api</a></li><li><strong>Official n8n Verified Node (<code>n8n-nodes-lxmone@0.1.4</code>):</strong> Approved by the n8n team and rolling out in n8n&#x27;s next release batch within 14 days (<a href="https://www.npmjs.com/package/n8n-nodes-lxmone" rel="noopener noreferrer" target="_blank">npm</a>)</li><li><strong>ComfyUI Official Registry (LIVE):</strong> <a href="https://registry.comfy.org/nodes/comfyui-wanyou-api" rel="noopener noreferrer" target="_blank">comfyui-wanyou-api</a> (zero-VRAM 4K multi-shot continuity)</li><li><strong>Glama-Verified MCP (<code>lxmone-mcp-server@0.3.0</code>):</strong> <a href="https://glama.ai/mcp/servers/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">Glama server</a></li><li><strong>Open WebUI Tool:</strong> <a href="https://github.com/wyun100/openwebui-lxmone-video" rel="noopener noreferrer" target="_blank">openwebui-lxmone-video</a></li></ul>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-29/body_03_detail_en.png" alt="MIT Open-Source Ecosystem Integrations Ready on 2026-12-29" /><figcaption>MIT Open-Source Ecosystem Integrations Ready on 2026-12-29</figcaption></figure>
+<hr />
+<h2 id="5-when-not-to-use-lxmone-xyz">5. When NOT to Use lxmone.xyz</h2>
+<ul><li><strong>Need credit-card/corporate invoicing or SOC 2 Type II today:</strong> Use <strong>fal.ai</strong> (<a href="https://lxmone.xyz/compare/fal-ai-alternative" rel="noopener noreferrer" target="_blank">comparison</a>) or <strong>Replicate</strong>. Today, <code>lxmone.xyz</code> uses <strong>on-chain USDT / USDC starting from $2</strong> (pay-as-you-go, no monthly fee, credits never expire, failed jobs auto-refunded).</li><li><strong>Need custom Cog containers, private fine-tuned weights, or Flux LoRA training:</strong> Use <strong>Replicate</strong> or <strong>fal.ai</strong>.</li><li><strong>Pure LLM routing:</strong> Use <strong>OpenRouter</strong> (failover, BYOK, sticky prompt caching, Zero Data Retention / US-EU isolation).</li></ul>
+<p>Use <strong>lxmone.xyz</strong> for one OpenAI-compatible key across frontier video/image models (<code>seedance-2.6</code>, <code>wan3.0-fixed</code>, <code>kling-4.5-preview</code>, <code>minimax-h3-30s</code>, <code>pixverse-v7</code>, <code>seedream-5.5</code>), exact USD math, zero mainland KYC, and MIT integrations.</p>
+<h3 id="quick-links-support">Quick Links &amp; Support</h3>
+<ul><li><strong>Compare &amp; Calculator:</strong> https://lxmone.xyz/compare/fal-ai-alternative · https://lxmone.xyz/tools/ai-video-api-cost-calculator</li><li><strong>Docs, Status &amp; Pricing:</strong> https://lxmone.xyz/models/seedance-2-6-api · https://lxmone.xyz/status · https://lxmone.xyz/pricing</li><li><strong>Zero-Auth Catalog:</strong> <code>https://lxmone.xyz/api/v1/docs/model-catalog?lang=en</code> · <strong>Support:</strong> <code>support@lxmone.xyz</code> · Telegram <code>@canxueone</code> · GitHub <code>wyun100</code></li></ul>
+      <section class="post-cta-box">
+        <h3>Run These Workflows Yourself (Zero Local VRAM)</h3>
+        <p>Pay-As-You-Go · No Monthly Fee · Credits Never Expire · Failed Jobs Auto-Refunded. Top up with on-chain USDT / USDC starting from $2. All MCP, ComfyUI &amp; n8n integrations are MIT open-source.</p>
+        <div class="cta-actions">
+          <a class="cta-btn primary" href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" target="_blank" rel="noopener noreferrer">AI Video API Cost Calculator</a>
+          <a class="cta-btn" href="https://lxmone.xyz/pricing" target="_blank" rel="noopener noreferrer">100+ Models &amp; Live USD Pricing</a>
+          <a class="cta-btn" href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">Read English API Docs</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap">MIT Licensed open-source developer cookbook maintained by <a href="https://github.com/wyun100" target="_blank" rel="noopener noreferrer">wyun100</a>. API Docs: <a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">lxmone.xyz/docs</a> · Pricing: <a href="https://lxmone.xyz/pricing" target="_blank" rel="noopener noreferrer">lxmone.xyz/pricing</a> · 24h Status: <a href="https://lxmone.xyz/status" target="_blank" rel="noopener noreferrer">lxmone.xyz/status</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS Feed</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>
