@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zero-Code AI Product Video Ad Pipelines: Pairing the Official Dify Marketplace Plugin &amp; n8n Verified Node for Seedream 5.5 + Seedance 2.6 | AI Video &amp; Multimodal MCP Engineering Cookbook</title>
+  <meta name="description" content="Build zero-code AI product video ad pipelines with the official Dify Marketplace plugin and n8n Verified Node using Seedream 5.5 + per-second Seedance 2.6." />
+  <link rel="canonical" href="https://wyun100.github.io/ai-video-mcp-cookbook/posts/zero-code-ai-video-ad-pipeline-dify-official-plugin-n8n-verified-node/" />
+  <link rel="alternate" type="application/rss+xml" title="AI Video &amp; Multimodal MCP Engineering Cookbook" href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Zero-Code AI Product Video Ad Pipelines: Pairing the Official Dify Marketplace Plugin &amp; n8n Verified Node for Seedream 5.5 + Seedance 2.6" />
+  <meta property="og:description" content="Build zero-code AI product video ad pipelines with the official Dify Marketplace plugin and n8n Verified Node using Seedream 5.5 + per-second Seedance 2.6." />
+  <meta property="og:url" content="https://wyun100.github.io/ai-video-mcp-cookbook/posts/zero-code-ai-video-ad-pipeline-dify-official-plugin-n8n-verified-node/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-31/cover_devto_1000x420_en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zero-Code AI Product Video Ad Pipelines: Pairing the Official Dify Marketplace Plugin &amp; n8n Verified Node for Seedream 5.5 + Seedance 2.6" />
+  <meta name="twitter:description" content="Build zero-code AI product video ad pipelines with the official Dify Marketplace plugin and n8n Verified Node using Seedream 5.5 + per-second Seedance 2.6." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-31/cover_devto_1000x420_en.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Zero-Code AI Product Video Ad Pipelines: Pairing the Official Dify Marketplace Plugin & n8n Verified Node for Seedream 5.5 + Seedance 2.6", "description": "Build zero-code AI product video ad pipelines with the official Dify Marketplace plugin and n8n Verified Node using Seedream 5.5 + per-second Seedance 2.6.", "image": ["https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-31/cover_devto_1000x420_en.png"], "datePublished": "2026-12-31T08:00:00Z", "dateModified": "2026-12-31T08:00:00Z", "author": {"@type": "Person", "name": "wyun100", "url": "https://github.com/wyun100"}, "publisher": {"@type": "Organization", "name": "lxmone.xyz", "url": "https://lxmone.xyz/"}, "mainEntityOfPage": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/zero-code-ai-video-ad-pipeline-dify-official-plugin-n8n-verified-node/"}</script>
+  <style>:root {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #182242;
+  --text: #e7ecf7;
+  --muted: #9aa7c7;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --border: #243055;
+  --code-bg: #090e1a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+header.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+.brand { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -0.01em; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #fff; }
+.nav-links a.nav-cta {
+  background: var(--accent);
+  color: #0b1020;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 7px;
+}
+.nav-links a.nav-cta:hover { color: #0b1020; opacity: 0.92; text-decoration: none; }
+.post-cta-box {
+  margin-top: 34px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+}
+.post-cta-box h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; }
+.post-cta-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #fff;
+}
+.cta-btn.primary { background: var(--accent); color: #0b1020; border-color: transparent; }
+.cta-btn:hover { opacity: 0.92; text-decoration: none; }
+main { padding: 36px 0 64px; }
+.hero {
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  margin-bottom: 30px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.15s ease;
+}
+.post-card:hover { border-color: var(--accent); }
+.post-card img.card-cover { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+.post-card-body { padding: 20px 24px; }
+.post-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+.post-card h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; }
+.post-card p { margin: 0 0 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+article.post-article h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 14px; }
+article.post-article h2 { font-size: 1.45rem; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+article.post-article h3 { font-size: 1.15rem; margin: 24px 0 8px; color: #fff; }
+.article-cover { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 16px 0 26px; display: block; }
+figure.post-figure { margin: 24px 0; text-align: center; }
+figure.post-figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+figure.post-figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent-2);
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: #fff; font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 42px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}</style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://github.com/wyun100/n8n-nodes-lxmone" target="_blank" rel="noopener noreferrer">n8n Node</a><a href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" target="_blank" rel="noopener noreferrer">Cost Calculator</a><a class="nav-cta" href="https://lxmone.xyz/pricing" target="_blank" rel="noopener noreferrer">Models &amp; USD Pricing</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
+  <main class="wrap">
+    <article class="post-article">
+      <div class="post-meta">2026-12-31 · 16 min read · 3415 words</div>
+      <h1>Zero-Code AI Product Video Ad Pipelines: Pairing the Official Dify Marketplace Plugin &amp; n8n Verified Node for Seedream 5.5 + Seedance 2.6</h1>
+      <div class="tags"><span class="tag">#dify</span><span class="tag">#n8n</span><span class="tag">#ai</span><span class="tag">#video</span></div>
+      <figure class="post-figure"><img class="article-cover" src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-31/cover_devto_1000x420_en.png" alt="Zero-Code AI Product Video Ad Pipelines: Pairing the Official Dify Marketplace Plugin &amp; n8n Verified Node for Seedream 5.5 + Seedance 2.6" /><figcaption>Zero-Code AI Product Video Ad Pipelines: Pairing the Official Dify Marketplace Plugin &amp; n8n Verified Node for Seedream 5.5 + Seedance 2.6</figcaption></figure>
+      <h1 id="zero-code-ai-product-video-ad-pipelines-pairing-the-official-dify-marketplace-plugin-n8n-verified-node-for-seedream-5-5-seedance-2-6">Zero-Code AI Product Video Ad Pipelines: Pairing the Official Dify Marketplace Plugin &amp; n8n Verified Node for Seedream 5.5 + Seedance 2.6</h1>
+<blockquote><p>Disclosure: I maintain <a href="https://lxmone.xyz/" rel="noopener noreferrer" target="_blank">lxmone.xyz</a> and authored both the official Dify Marketplace plugin (<code>wyun100/lxmone_video_api</code>) and the n8n Verified Node (<code>n8n-nodes-lxmone</code>). Every model rate, live availability flag, npm weekly download figure, and node parameter below was verified against the live catalog (<code>GET https://lxmone.xyz/api/v1/docs/model-catalog?lang=en</code>) and both repositories on 2026-12-31.</p></blockquote>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-31/cover_devto_1000x420_en.png" alt="Zero-Code AI Product Video Ad Pipelines with Dify Official Plugin and n8n Verified Node" /><figcaption>Zero-Code AI Product Video Ad Pipelines with Dify Official Plugin and n8n Verified Node</figcaption></figure>
+<p>Wiring an AI video API into a no-code tool with raw HTTP Request nodes starts cleanly and breaks within an afternoon. Video renders take one to five minutes. A raw <code>POST /v1/videos</code> node times out, an auto-retry fires, and your account gets billed twice for the same SKU. Add a manual <code>Wait -&gt; GET -&gt; IF -&gt; Loop</code> polling cluster, base64 image bloat, and cross-origin CDN redirect bugs, and your &quot;zero-code&quot; ad workflow turns into eight fragile plumbing nodes before you generate a single product clip.</p>
+<p>That is why we shipped two dedicated integrations built on the same single-attempt submission and backoff-polling contract:</p>
+<ul><li><strong>Official Dify Marketplace Plugin (<code>wyun100/lxmone_video_api</code> v0.1.0)</strong>: Listed on the <a href="https://marketplace.dify.ai/plugin/wyun100/lxmone_video_api" rel="noopener noreferrer" target="_blank">Dify Marketplace</a> (<a href="https://github.com/wyun100/dify-plugin-lxmone" rel="noopener noreferrer" target="_blank">source on GitHub</a>, MIT, Python 3.12, <code>minimum_dify_version: &quot;1.0.0&quot;</code>). Exposes four tools (<code>generate_image</code>, <code>generate_video</code>, <code>get_video_task</code>, <code>list_models_pricing</code>) for interactive creative studios and chat-driven marketing copilots.</li><li><strong>n8n Verified Node (<code>n8n-nodes-lxmone</code> v0.1.4)</strong>: Approved as an n8n Verified Node on 2026-12-29 (<a href="https://github.com/wyun100/n8n-nodes-lxmone" rel="noopener noreferrer" target="_blank">source on GitHub</a>, MIT, <code>&quot;dependencies&quot;: {}</code>, Node <code>&gt;=18.17.0</code>, <code>1,276</code> weekly npm downloads from 2026-12-23 to 2026-12-29 alongside <code>679</code> weekly downloads for <code>lxmone-mcp-server</code>). Exposes four resources and nine operations (<code>video</code>, <code>image</code>, <code>audio</code>, <code>catalog</code>) with <code>usableAsTool: true</code> for n8n AI Agents.</li></ul>
+<p>This guide documents how both integrations actually fit together in production: when to stay in Dify, when to hand off to n8n, exact YAML and JSON definitions matching the real plugins, live per-second USD bills of materials for <code>seedream-5.5</code> plus per-second official-relay video models, and four production failure modes that burn ad budgets if you ignore them.</p>
+<hr />
+<h2 id="architecture-dify-studio-vs-n8n-batch-runner-vs-pairing-both">Architecture: Dify Studio vs n8n Batch Runner vs Pairing Both</h2>
+<p>Most marketing teams try to force one tool to do two opposite jobs: interactive creative iteration and unattended SKU batch rendering. Keeping those two stages separate makes every failure cheaper to debug.</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-31/body_01_workflow_en.png" alt="Two-Stage Zero-Code Architecture: Dify Creative Studio and n8n Verified Node Batch Runner" /><figcaption>Two-Stage Zero-Code Architecture: Dify Creative Studio and n8n Verified Node Batch Runner</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Official Dify Marketplace Plugin (<code>wyun100/lxmone_video_api</code>)</th><th>n8n Verified Node (<code>n8n-nodes-lxmone@0.1.4</code>)</th><th>Paired Hybrid Pattern (Dify -&gt; Webhook -&gt; n8n)</th></tr></thead><tbody><tr><td><strong>Primary job</strong></td><td>Interactive prompt studio &amp; marketing copilot where humans inspect stills and refine copy</td><td>Headless Shopify, Airtable, Slack, or Form-triggered batch ad renderer</td><td>Humans approve the brief and <code>seedream-5.5</code> anchor URL in Dify; n8n renders 3 to 30 aspect-ratio variants unattended</td></tr><tr><td><strong>Exposed surface</strong></td><td>4 tools: <code>generate_image</code>, <code>generate_video</code>, <code>get_video_task</code>, <code>list_models_pricing</code></td><td>4 resources / 9 ops: <code>video</code> (<code>generate</code>, <code>getTask</code>), <code>image</code> (<code>generate</code>, <code>edit</code>), <code>audio</code> (<code>generateSpeech</code>, <code>getAudioTask</code>, <code>generateMusic</code>), <code>catalog</code> (<code>listModels</code>, <code>getPricing</code>)</td><td>Dify calls <code>list_models_pricing</code> + <code>generate_image</code>, then POSTs approved URLs to an n8n Webhook running <code>image:edit</code> + <code>video:generate</code></td></tr><tr><td><strong>Runtime footprint</strong></td><td>Python 3.12 Dify plugin (<code>256 MB</code> memory manifest, pinned outbound domain <code>lxmone.xyz</code>)</td><td>Zero runtime dependencies (<code>&quot;dependencies&quot;: {}</code>, <code>peerDependencies: {&quot;n8n-workflow&quot;: &quot;*&quot;}</code>), <code>usableAsTool: true</code></td><td>Minimal ops overhead; both run cleanly on self-hosted or managed cloud instances</td></tr><tr><td><strong>Polling loop</strong></td><td>Built-in <code>wait_for_completion</code> (<code>max_wait_seconds</code> 10-600, default <code>180</code>), clean <code>timeout</code> + <code>task_id</code> handoff to <code>get_video_task</code></td><td>Built-in <code>pollAsyncTask</code> (<code>waitForCompletion: true</code>, <code>pollIntervalSeconds</code> 3-60 def <code>8</code>, <code>maxWaitSeconds</code> 30-1800 def <code>600</code>), replacing 8-node Wait/Switch loops</td><td>Zero manual polling loops in either canvas</td></tr><tr><td><strong>Auth &amp; SSRF guards</strong></td><td><code>api_key</code> validated via <code>GET /v1/models</code>; host pinned to <code>https://lxmone.xyz</code>, <code>allow_redirects=False</code>, private/loopback refs blocked</td><td><code>lxmoneApi</code> validated via <code>GET /v1/models</code> (hidden for <code>catalog</code>); <code>downloadBinarySafely</code> blocks private/loopback/metadata IPs and strips <code>Authorization</code> on CDN hops</td><td>Single pay-as-you-go key shared cleanly across both tools</td></tr></tbody></table></div>
+<p>If a single media buyer generates five exploratory clips a day while chatting with an LLM, Dify alone is enough. Once a catalog hits twenty SKUs with three hooks per SKU, moving execution to n8n pays off immediately because you get <code>Split In Batches</code> pacing, binary MP4 downloads straight to Google Drive or Slack, and structured USD spend ledgers.</p>
+<hr />
+<h2 id="dify-workflow-block-interactive-keyframe-to-video-studio">Dify Workflow Block: Interactive Keyframe-to-Video Studio (YAML)</h2>
+<p>After installing <code>wyun100/lxmone_video_api</code> from the <a href="https://marketplace.dify.ai/plugin/wyun100/lxmone_video_api" rel="noopener noreferrer" target="_blank">Dify Marketplace</a>, paste your API key into the plugin credentials panel. Dify verifies the key immediately against <code>GET https://lxmone.xyz/v1/models</code> (which returns <code>HTTP 401</code> with <code>API_KEY_REQUIRED</code> when missing or invalid, preventing silent misconfigurations).</p>
+<p>Inside a Dify Chatflow or Workflow, wire four tool steps in sequence: check live availability and USD pricing with <code>list_models_pricing</code> (zero auth), generate a locked vertical product still with <code>generate_image</code> (<code>seedream-5.5</code>), animate it with <code>generate_video</code> (<code>seedance-2.6-flash</code>), and wire a conditional <code>get_video_task</code> fallback branch if a long render returns <code>status: &quot;timeout&quot;</code>.</p>
+<pre><code class="language-yaml"># Dify Workflow Tool Configuration for wyun100/lxmone_video_api (v0.1.0)
+plugin_id: wyun100/lxmone_video_api
+workflow_name: product_ad_studio_seedream55_seedance26
+steps:
+  - id: check_catalog
+    tool: list_models_pricing
+    parameters:
+      category: video
+      search: seedance-2.6
+      limit: 10
+
+  - id: generate_product_anchor
+    tool: generate_image
+    parameters:
+      model: seedream-5.5
+      prompt: &gt;
+        Vertical 9:16 tabletop studio photograph of a matte olive travel espresso
+        maker on warm travertine stone, crisp morning window rim light, natural
+        condensation on ceramic cup, sharp brand label, 50mm macro lens
+      size: 1024x1536
+      n: 1
+
+  - id: animate_product_ad
+    tool: generate_video
+    parameters:
+      model: seedance-2.6-flash
+      prompt: &gt;
+        Slow handheld push-in toward the espresso maker as dark crema pours into
+        the ceramic cup, subtle steam rising in sunlit dust motes, locked product
+        silhouette, clean commercial pacing
+      seconds: 5
+      resolution: 720p
+      aspect_ratio: &quot;9:16&quot;
+      reference_image_url: &quot;{{generate_product_anchor.image_url}}&quot;
+      generate_audio: false
+      wait_for_completion: true
+      max_wait_seconds: 180
+
+  - id: resume_if_timeout
+    condition: &quot;{{animate_product_ad.status == &#x27;timeout&#x27;}}&quot;
+    tool: get_video_task
+    parameters:
+      task_id: &quot;{{animate_product_ad.task_id}}&quot;
+      wait_for_completion: true
+      max_wait_seconds: 120</code></pre>
+<p>Three implementation details in <code>provider/client.py</code> save you from subtle prompt and billing bugs:</p>
+<ol><li><strong>Automatic <code>@image1</code> injection</strong>: Whenever you pass <code>reference_image_url</code> to a Seedance 2.6 family model, <code>provider/client.py</code> checks your prompt and automatically prepends <code>@image1</code> if it is missing so the video model actually binds to your <code>seedream-5.5</code> keyframe.</li><li><strong>At-most-once video submission</strong>: <code>generate_video</code> attaches a fresh <code>Idempotency-Key: dify-&lt;uuid&gt;</code> header and sends a single <code>POST /v1/videos</code> request. It never auto-resubmits on network errors or socket timeouts.</li><li><strong>Clean timeout handoff</strong>: Polling runs every 5 seconds with exponential backoff capped at 30 seconds on HTTP <code>429</code>, <code>409</code>, and <code>5xx</code>. If <code>max_wait_seconds</code> expires while a job is still rendering, the tool returns <code>status: &quot;timeout&quot;</code> plus the exact <code>task_id</code> so <code>get_video_task</code> resumes polling without spending another cent.</li></ol>
+<hr />
+<h2 id="n8n-verified-node-workflow-headless-product-to-ad-batch-runner">n8n Verified Node Workflow: Headless Product-to-Ad Batch Runner (JSON)</h2>
+<p>Install <code>n8n-nodes-lxmone</code> from <strong>Settings -&gt; Community Nodes</strong> (verified by n8n, zero external npm dependencies). Create one <code>lxmoneApi</code> credential with <code>baseUrl</code> kept at <code>https://lxmone.xyz</code>. Notice that the <code>catalog</code> resource hides credentials completely because <code>GET /api/v1/docs/model-catalog?lang=en</code> requires zero authentication.</p>
+<p>The repository ships four complete templates under <code>templates/</code> (not <code>workflows/</code>):</p>
+<ul><li><code>templates/01-faceless-shorts-30s-flat-rate-factory.json</code></li><li><code>templates/02-product-photo-to-3-tiktok-ugc-ads.json</code> (17 functional nodes: Form Trigger -&gt; HTTPS pre-flight <code>IF</code> -&gt; <code>catalog:getPricing</code> -&gt; <code>gpt-6.2-sol</code> 3-angle planner -&gt; <code>Split In Batches</code> size 1 -&gt; <code>image:edit</code> <code>seedream-5.5</code> <code>9:16</code> -&gt; dual-anchor <code>[product_photo_url, scene_image_url]</code> -&gt; <code>video:generate</code> -&gt; status guard -&gt; USD ledger)</li><li><code>templates/03-multi-shot-short-drama-continuity-pipeline.json</code></li><li><code>templates/04-daily-reddit-to-shorts-auto-factory-cloud-native.json</code></li></ul>
+<p>Below is a stripped-down, directly importable 6-node production workflow JSON wired specifically for the <strong>per-second official-relay path</strong> (<code>seedream-5.5</code> <code>image:edit</code> -&gt; <code>seedance-2.6-flash</code> <code>video:generate</code>) with <code>retryOnFail: false</code>, deterministic <code>idempotencyKey</code>, built-in async polling, binary MP4 download, and a strict post-render status guard.</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;Zero-Code Product Photo to Seedream 5.5 + Seedance 2.6 Ad Pipeline&quot;,
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;ad-webhook-trigger&quot;,
+      &quot;name&quot;: &quot;Ad Brief Webhook&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.webhook&quot;,
+      &quot;typeVersion&quot;: 2,
+      &quot;position&quot;: [160, 240],
+      &quot;parameters&quot;: {
+        &quot;httpMethod&quot;: &quot;POST&quot;,
+        &quot;path&quot;: &quot;lxmone-product-ad&quot;,
+        &quot;responseMode&quot;: &quot;lastNode&quot;,
+        &quot;options&quot;: {}
+      }
+    },
+    {
+      &quot;id&quot;: &quot;ad-https-check&quot;,
+      &quot;name&quot;: &quot;Validate Public HTTPS Product URL&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.if&quot;,
+      &quot;typeVersion&quot;: 2.2,
+      &quot;position&quot;: [400, 240],
+      &quot;parameters&quot;: {
+        &quot;conditions&quot;: {
+          &quot;options&quot;: {
+            &quot;caseSensitive&quot;: false,
+            &quot;leftValue&quot;: &quot;&quot;,
+            &quot;typeValidation&quot;: &quot;strict&quot;,
+            &quot;version&quot;: 2
+          },
+          &quot;conditions&quot;: [
+            {
+              &quot;id&quot;: &quot;cond-https-prefix&quot;,
+              &quot;leftValue&quot;: &quot;={{ String($json.body.product_photo_url || &#x27;&#x27;).trim() }}&quot;,
+              &quot;rightValue&quot;: &quot;https://&quot;,
+              &quot;operator&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;operation&quot;: &quot;startsWith&quot;
+              }
+            }
+          ],
+          &quot;combinator&quot;: &quot;and&quot;
+        },
+        &quot;options&quot;: {}
+      }
+    },
+    {
+      &quot;id&quot;: &quot;ad-catalog-pricing&quot;,
+      &quot;name&quot;: &quot;Check Live Video Rate (Zero Auth)&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-lxmone.lxmone&quot;,
+      &quot;typeVersion&quot;: 1,
+      &quot;position&quot;: [640, 160],
+      &quot;parameters&quot;: {
+        &quot;resource&quot;: &quot;catalog&quot;,
+        &quot;operation&quot;: &quot;getPricing&quot;,
+        &quot;additionalOptions&quot;: {
+          &quot;purpose&quot;: &quot;video&quot;,
+          &quot;model&quot;: &quot;seedance-2.6-flash&quot;
+        }
+      }
+    },
+    {
+      &quot;id&quot;: &quot;ad-seedream-edit&quot;,
+      &quot;name&quot;: &quot;Render 9:16 Scene Anchor (Seedream 5.5)&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-lxmone.lxmone&quot;,
+      &quot;typeVersion&quot;: 1,
+      &quot;position&quot;: [880, 160],
+      &quot;retryOnFail&quot;: false,
+      &quot;credentials&quot;: {
+        &quot;lxmoneApi&quot;: {
+          &quot;id&quot;: &quot;LXMONE_API_CREDENTIAL&quot;,
+          &quot;name&quot;: &quot;lxmone.xyz API&quot;
+        }
+      },
+      &quot;parameters&quot;: {
+        &quot;resource&quot;: &quot;image&quot;,
+        &quot;operation&quot;: &quot;edit&quot;,
+        &quot;model&quot;: &quot;seedream-5.5&quot;,
+        &quot;prompt&quot;: &quot;={{ $(&#x27;Ad Brief Webhook&#x27;).item.json.body.scene_prompt }}&quot;,
+        &quot;additionalOptions&quot;: {
+          &quot;size&quot;: &quot;9:16&quot;,
+          &quot;sourceImages&quot;: &quot;={{ $(&#x27;Ad Brief Webhook&#x27;).item.json.body.product_photo_url }}&quot;,
+          &quot;downloadBinary&quot;: false
+        }
+      }
+    },
+    {
+      &quot;id&quot;: &quot;ad-seedance-video&quot;,
+      &quot;name&quot;: &quot;Animate 5s 720p Ad (Seedance 2.6 Flash)&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-lxmone.lxmone&quot;,
+      &quot;typeVersion&quot;: 1,
+      &quot;position&quot;: [1140, 160],
+      &quot;retryOnFail&quot;: false,
+      &quot;credentials&quot;: {
+        &quot;lxmoneApi&quot;: {
+          &quot;id&quot;: &quot;LXMONE_API_CREDENTIAL&quot;,
+          &quot;name&quot;: &quot;lxmone.xyz API&quot;
+        }
+      },
+      &quot;parameters&quot;: {
+        &quot;resource&quot;: &quot;video&quot;,
+        &quot;operation&quot;: &quot;generate&quot;,
+        &quot;model&quot;: &quot;seedance-2.6-flash&quot;,
+        &quot;prompt&quot;: &quot;={{ $(&#x27;Ad Brief Webhook&#x27;).item.json.body.motion_prompt }}&quot;,
+        &quot;additionalOptions&quot;: {
+          &quot;aspectRatio&quot;: &quot;9:16&quot;,
+          &quot;resolution&quot;: &quot;720p&quot;,
+          &quot;duration&quot;: 5,
+          &quot;referenceImages&quot;: &quot;={{ [$(&#x27;Ad Brief Webhook&#x27;).item.json.body.product_photo_url, $json.image_url].filter(Boolean).join(&#x27;,&#x27;) }}&quot;,
+          &quot;idempotencyKey&quot;: &quot;={{ &#x27;ad-&#x27; + $execution.id + &#x27;-&#x27; + ($(&#x27;Ad Brief Webhook&#x27;).item.json.body.sku || &#x27;item&#x27;) }}&quot;,
+          &quot;waitForCompletion&quot;: true,
+          &quot;pollIntervalSeconds&quot;: 8,
+          &quot;maxWaitSeconds&quot;: 600,
+          &quot;downloadBinary&quot;: true,
+          &quot;binaryPropertyName&quot;: &quot;video&quot;
+        }
+      }
+    },
+    {
+      &quot;id&quot;: &quot;ad-status-guard&quot;,
+      &quot;name&quot;: &quot;Verify Completed Status&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.if&quot;,
+      &quot;typeVersion&quot;: 2.2,
+      &quot;position&quot;: [1400, 160],
+      &quot;parameters&quot;: {
+        &quot;conditions&quot;: {
+          &quot;options&quot;: {
+            &quot;caseSensitive&quot;: true,
+            &quot;leftValue&quot;: &quot;&quot;,
+            &quot;typeValidation&quot;: &quot;strict&quot;,
+            &quot;version&quot;: 2
+          },
+          &quot;conditions&quot;: [
+            {
+              &quot;id&quot;: &quot;cond-completed&quot;,
+              &quot;leftValue&quot;: &quot;={{ $json.status }}&quot;,
+              &quot;rightValue&quot;: &quot;completed&quot;,
+              &quot;operator&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;operation&quot;: &quot;equals&quot;
+              }
+            }
+          ],
+          &quot;combinator&quot;: &quot;and&quot;
+        },
+        &quot;options&quot;: {}
+      }
+    }
+  ],
+  &quot;connections&quot;: {
+    &quot;Ad Brief Webhook&quot;: {
+      &quot;main&quot;: [[{ &quot;node&quot;: &quot;Validate Public HTTPS Product URL&quot;, &quot;type&quot;: &quot;main&quot;, &quot;index&quot;: 0 }]]
+    },
+    &quot;Validate Public HTTPS Product URL&quot;: {
+      &quot;main&quot;: [[{ &quot;node&quot;: &quot;Check Live Video Rate (Zero Auth)&quot;, &quot;type&quot;: &quot;main&quot;, &quot;index&quot;: 0 }], []]
+    },
+    &quot;Check Live Video Rate (Zero Auth)&quot;: {
+      &quot;main&quot;: [[{ &quot;node&quot;: &quot;Render 9:16 Scene Anchor (Seedream 5.5)&quot;, &quot;type&quot;: &quot;main&quot;, &quot;index&quot;: 0 }]]
+    },
+    &quot;Render 9:16 Scene Anchor (Seedream 5.5)&quot;: {
+      &quot;main&quot;: [[{ &quot;node&quot;: &quot;Animate 5s 720p Ad (Seedance 2.6 Flash)&quot;, &quot;type&quot;: &quot;main&quot;, &quot;index&quot;: 0 }]]
+    },
+    &quot;Animate 5s 720p Ad (Seedance 2.6 Flash)&quot;: {
+      &quot;main&quot;: [[{ &quot;node&quot;: &quot;Verify Completed Status&quot;, &quot;type&quot;: &quot;main&quot;, &quot;index&quot;: 0 }]]
+    }
+  }
+}</code></pre>
+<p>Notice the dual-anchor handoff inside <code>Animate 5s 720p Ad (Seedance 2.6 Flash)</code>: <code>referenceImages</code> passes both the original clean product photo URL and the <code>seedream-5.5</code> edited 9:16 scene URL as a comma-separated string. Keeping both anchors locks the product logo geometry while letting <code>seedance-2.6-flash</code> drive camera motion and lighting naturally. When you need voiceover or background audio in the same workflow, append the <code>audio</code> resource (<code>generateSpeech</code> with <code>gemini-3.8-flash-tts</code>, which wraps 24kHz PCM in a 44-byte RIFF/WAV header automatically, or <code>seed-tts-3.0</code> / <code>seed-audio-1.5</code>; <code>generateMusic</code> with <code>suno-v5.5</code> or <code>minimax-music-3</code> on a 600s zero-retry request).</p>
+<hr />
+<h2 id="live-per-second-usd-bill-of-materials">Live Per-Second USD Bill of Materials (Verified 2026-12-31)</h2>
+<p>Before picking a model for paid ad traffic, query <code>GET https://lxmone.xyz/api/v1/docs/model-catalog?lang=en</code> (200 live models, <code>HTTP 200</code>, zero auth) or inspect <a href="https://lxmone.xyz/pricing" rel="noopener noreferrer" target="_blank">lxmone.xyz/pricing</a> and <a href="https://lxmone.xyz/status" rel="noopener noreferrer" target="_blank">lxmone.xyz/status</a>.</p>
+<blockquote><p>Live availability callout (2026-12-31): During our 2026-12-31 live catalog check, <code>seedance-2.6</code> reports <code>available: false</code> (catalog value rates: <code>$0.0618/s</code> 720p, <code>$0.0838/s</code> 1080p, <code>$0.1148/s</code> 4K). Both <strong><code>seedance-2.6-flash</code></strong> (<code>480p</code>/<code>720p</code>/<code>1080p</code>) and <strong><code>seedance-2.6-g</code></strong> (<code>720p</code>/<code>1080p</code>/<code>4K</code>) report <code>available: true</code> as live official-relay lines right now. Wiring the zero-auth <code>catalog</code> node ahead of batch execution catches availability shifts before a run starts.</p></blockquote>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-31/body_03_detail_en.png" alt="Verified Per-Second USD Bill of Materials and Zero-Code Quickstart" /><figcaption>Verified Per-Second USD Bill of Materials and Zero-Code Quickstart</figcaption></figure>
+<h3 id="live-keyframe-product-image-models">Live Keyframe &amp; Product Image Models (<code>openai-images</code>, all <code>available: true</code>)</h3>
+<div class="table-wrap"><table><thead><tr><th>Image Model</th><th>Live Rate (USD)</th><th>Capabilities Verified on 2026-12-31</th></tr></thead><tbody><tr><td><code>seedream-5.5</code></td><td><code>$0.0264 / image</code></td><td>1080p (1K) &amp; 2K, 6 ratios (<code>1:1</code>, <code>16:9</code>, <code>9:16</code>, <code>4:3</code>, <code>3:4</code>, <code>21:9</code>), up to 9 reference images, <code>async_supported: true</code></td></tr><tr><td><code>nano-banana-3</code></td><td><code>$0.0441 / image</code></td><td>Native 1K/2K/4K/8K, 14 aspect ratios, RGBA transparency, lossless upscaling &amp; multi-image editing</td></tr><tr><td><code>gpt-image-2.6</code></td><td><code>$0.0044 / image</code></td><td>OpenAI-compatible text-to-image &amp; reference editing with auto 1K/2K/4K aspect normalization</td></tr></tbody></table></div>
+<h3 id="live-per-second-official-relay-video-models">Live Per-Second Official-Relay Video Models (Primary Production Path)</h3>
+<div class="table-wrap"><table><thead><tr><th>Video Model</th><th>Live <code>available</code></th><th>Duration</th><th>Ref Limits / Audio Output</th><th>Live Per-Second USD Rate</th><th>5s Clip</th><th>10s Clip</th></tr></thead><tbody><tr><td><code>seedance-2.6-flash</code></td><td><code>true</code></td><td>4-30s (def 5s)</td><td>10 img / 5 vid / 5 aud (<code>&lt;=20</code>), first/last frames; <code>audio_output: false</code></td><td>480p <code>$0.0398</code> · 720p <code>$0.0486</code> (<code>$0.0552</code> w/ ref vid) · 1080p <code>$0.0993</code> (<code>$0.1214</code> w/ ref vid)</td><td>480p <code>$0.1990</code> · 720p <code>$0.2430</code> (<code>$0.2760</code> ref vid) · 1080p <code>$0.4965</code> (<code>$0.6070</code> ref vid)</td><td>480p <code>$0.3980</code> · 720p <code>$0.4860</code> (<code>$0.5520</code>) · 1080p <code>$0.9930</code> (<code>$1.2140</code>)</td></tr><tr><td><code>seedance-2.6</code></td><td><code>false</code> (check live catalog)</td><td>4-30s (def 5s)</td><td>30 img / 10 vid / 10 aud (<code>&lt;=50</code>, HTTPS URLs, no explicit first/last fields); <code>audio_output: true</code></td><td>720p <code>$0.0618</code> · 1080p <code>$0.0838</code> · 4K <code>$0.1148</code></td><td>720p <code>$0.3090</code> · 1080p <code>$0.4190</code> · 4K <code>$0.5740</code></td><td>720p <code>$0.6180</code> · 1080p <code>$0.8380</code> · 4K <code>$1.1480</code></td></tr><tr><td><code>seedance-2.6-g</code></td><td><code>true</code></td><td>4-30s (def 5s)</td><td>30 img / 10 vid / 10 aud (<code>&lt;=50</code>), first/last frames, extend/edit; <code>audio_output: false</code></td><td>720p <code>$0.0993</code> (<code>$0.1214</code> ref vid) · 1080p <code>$0.4302</code> (<code>$0.5405</code>) · 4K <code>$0.6618</code> (<code>$0.8382</code>)</td><td>720p <code>$0.4965</code> · 1080p <code>$2.1510</code> · 4K <code>$3.3090</code></td><td>720p <code>$0.9930</code> · 1080p <code>$4.3020</code> · 4K <code>$6.6180</code></td></tr><tr><td><code>wan3.0-video</code></td><td><code>true</code></td><td>4-30s (def 5s)</td><td>10 img / 5 vid / 5 aud (<code>&lt;=20</code>), first/last frames; billed output/s + ref vid/s; <code>audio_output: false</code></td><td>480p <code>$0.0332</code> · 720p <code>$0.0573</code> · 1080p <code>$0.0773</code></td><td>480p <code>$0.1660</code> · 720p <code>$0.2865</code> · 1080p <code>$0.3865</code></td><td>480p <code>$0.3320</code> · 720p <code>$0.5730</code> · 1080p <code>$0.7730</code></td></tr><tr><td><code>kling-4.5-preview</code></td><td><code>true</code></td><td><strong>10-45s</strong> (min 10s)</td><td>Up to 2 public HTTP(S) imgs (first/last frame; no ref vid/aud/base64); <code>audio_output: false</code></td><td>480p <code>$0.0552</code> · 1080p <code>$0.1214</code></td><td>N/A (min 10s)</td><td>480p <code>$0.5520</code> · 1080p <code>$1.2140</code></td></tr><tr><td><code>pixverse-v7</code></td><td><code>true</code></td><td>4-60s (def 5s)</td><td>Up to 30 img / 5 ref vid (3-30s ea, <code>&lt;=30s</code> total) / 5 aud (<code>&lt;=40</code>, HTTPS); <code>audio_output: true</code></td><td>480p <code>$0.0552</code> · 720p <code>$0.0773</code> · 1080p <code>$0.1059</code> · 2K <code>$0.1500</code></td><td>480p <code>$0.2760</code> · 720p <code>$0.3865</code> · 1080p <code>$0.5295</code> · 2K <code>$0.7500</code></td><td>480p <code>$0.5520</code> · 720p <code>$0.7730</code> · 1080p <code>$1.0590</code> · 2K <code>$1.5000</code></td></tr><tr><td><code>happywan</code></td><td><code>true</code></td><td>4-45s (def 5s)</td><td>50 img / 10 vid / 10 aud (<code>&lt;=70</code>), first/last frames; <code>audio_output: false</code></td><td>480p <code>$0.0398</code> · 720p <code>$0.0552</code> · 1080p <code>$0.1059</code></td><td>480p <code>$0.1990</code> · 720p <code>$0.2760</code> · 1080p <code>$0.5295</code></td><td>480p <code>$0.3980</code> · 720p <code>$0.5520</code> · 1080p <code>$1.0590</code></td></tr></tbody></table></div>
+<h3 id="exact-usd-bill-of-materials-for-three-real-ad-packs">Exact USD Bill of Materials for Three Real Ad Packs</h3>
+<div class="table-wrap"><table><thead><tr><th>Production Scenario</th><th>Exact Line Items</th><th>Total Pack USD</th><th>Per-Variant USD</th></tr></thead><tbody><tr><td><strong>Scenario A: Rapid 3-Variant TikTok/Reels Test (720p, live)</strong></td><td><code>3 x seedream-5.5</code> (<code>$0.0792</code>) + <code>3 x 5s 720p seedance-2.6-flash</code> (<code>3 x $0.2430 = $0.7290</code>)</td><td><strong><code>$0.8082</code></strong></td><td><strong><code>$0.2694</code></strong></td></tr><tr><td><strong>Scenario B1: 1080p Hero Ad Pack (live <code>seedance-2.6-flash</code>)</strong></td><td><code>3 x seedream-5.5</code> (<code>$0.0792</code>) + <code>3 x 5s 1080p seedance-2.6-flash</code> (<code>3 x $0.4965 = $1.4895</code>)</td><td><strong><code>$1.5687</code></strong></td><td><strong><code>$0.5229</code></strong></td></tr><tr><td><strong>Scenario B2: 1080p Budget Alt (live <code>wan3.0-video</code>)</strong></td><td><code>3 x seedream-5.5</code> (<code>$0.0792</code>) + <code>3 x 5s 1080p wan3.0-video</code> (<code>3 x $0.3865 = $1.1595</code>)</td><td><strong><code>$1.2387</code></strong></td><td><strong><code>$0.4129</code></strong></td></tr><tr><td><strong>Scenario B3: 1080p Value Line (<code>seedance-2.6</code>, when online)</strong></td><td><code>3 x seedream-5.5</code> (<code>$0.0792</code>) + <code>3 x 5s 1080p seedance-2.6</code> (<code>3 x $0.4190 = $1.2570</code>)</td><td><strong><code>$1.3362</code></strong></td><td><strong><code>$0.4454</code></strong></td></tr><tr><td><strong>Scenario C1: 4K Flagship Commercial (live <code>seedance-2.6-g</code>)</strong></td><td><code>2 x seedream-5.5</code> (<code>$0.0528</code>) + <code>1 x 10s 4K seedance-2.6-g</code> (<code>$6.6180</code>)</td><td><strong><code>$6.6708</code></strong></td><td><code>$6.6708</code></td></tr><tr><td><strong>Scenario C2: 4K Value Line (<code>seedance-2.6</code>, when online)</strong></td><td><code>2 x seedream-5.5</code> (<code>$0.0528</code>) + <code>1 x 10s 4K seedance-2.6</code> (<code>$1.1480</code>)</td><td><strong><code>$1.2008</code></strong></td><td><code>$1.2008</code></td></tr></tbody></table></div>
+<p>You can model custom clip lengths, aspect ratios, and reference-video surcharges interactively in the <a href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" rel="noopener noreferrer" target="_blank">AI Video API Cost Calculator</a>.</p>
+<hr />
+<h2 id="4-real-production-failure-modes">4 Real Production Failure Modes (and How the Plugins Prevent Them)</h2>
+<p>Most tutorials stop right after a single happy-path render. Real e-commerce batch runs hit four predictable failure modes during their first week.</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2026-12-31/body_02_benchmark_en.png" alt="Why the Official Dify Plugin and n8n Verified Node Beat Raw HTTP Request Loops" /><figcaption>Why the Official Dify Plugin and n8n Verified Node Beat Raw HTTP Request Loops</figcaption></figure>
+<h3 id="1-http-webhook-timeouts-vs-built-in-async-polling">1. HTTP Webhook Timeouts vs Built-In Async Polling</h3>
+<p>Standard reverse proxies (Cloudflare, Nginx, API gateways) kill synchronous HTTP calls after 60 to 120 seconds. If you call a video API through a generic HTTP Request node and try to hold the connection open, or chain eight manual <code>Wait -&gt; GET -&gt; IF</code> nodes in n8n, execution timeouts leave orphaned GPU renders behind.</p>
+<p><strong>Fix baked into both integrations</strong>:</p>
+<ul><li>In <code>n8n-nodes-lxmone</code>, <code>video:generate</code> runs <code>pollAsyncTask</code> inside the node with <code>waitForCompletion: true</code>, <code>pollIntervalSeconds: 8</code>, and <code>maxWaitSeconds: 600</code> (configurable up to 1800s). That single node replaces the entire 8-node polling cluster.</li><li>In Dify <code>wyun100/lxmone_video_api</code>, <code>generate_video</code> defaults to <code>max_wait_seconds: 180</code> so chat UIs stay responsive. If a heavy 1080p or 4K job exceeds that window, it stops polling cleanly and emits <code>status: &quot;timeout&quot;</code> with the exact <code>task_id</code> so <code>get_video_task</code> picks up where it left off.</li></ul>
+<h3 id="2-passing-seedream-5-5-https-image-urls-without-base64-bloat">2. Passing <code>seedream-5.5</code> HTTPS Image URLs Without Base64 Bloat</h3>
+<p>Converting 2K product keyframes into base64 data URIs looks convenient until an n8n <code>Split In Batches</code> loop crashes on memory limits or hits a provider that rejects inline base64 payloads outright.</p>
+<p><strong>Fix baked into both integrations</strong>:</p>
+<ul><li>In <code>n8n-nodes-lxmone</code>, <code>lxmoneHelpers.ts</code> maintains <code>URL_ONLY_REFERENCE_MODELS</code>, rejecting base64/data URIs up front for models that require public HTTPS references (<code>kling-4.5-preview</code>, <code>pixverse-v7</code>, <code>happywan</code>, and flat-rate lines) before any credit is charged.</li><li>Keep <code>downloadBinary: false</code> on the <code>seedream-5.5</code> keyframe node (and note that Dify&#x27;s <code>generate_image</code> requests <code>response_format: &quot;url&quot;</code> automatically). Pass the returned HTTPS URL straight into <code>referenceImages</code> or <code>reference_image_url</code>. If your source product photo lives as a local binary attachment from Shopify or Google Drive, n8n&#x27;s <code>image:edit</code> node handles zero-dependency RFC 7578 multipart upload via <code>inputBinaryProperties</code> and hands back a clean hosted HTTPS URL for the downstream video step.</li></ul>
+<h3 id="3-http-429-retry-after-409-lock-handling-without-double-billing">3. HTTP 429 <code>Retry-After</code> &amp; 409 Lock Handling Without Double Billing</h3>
+<p>Turning on n8n&#x27;s built-in <strong>Retry On Fail</strong> toggle on a billable <code>POST /v1/videos</code> node is the most common way to double-bill an account. If the gateway returns <code>504</code> after the upstream worker already queued the render, an automatic node retry submits a brand-new paid job.</p>
+<p><strong>Fix baked into both integrations</strong>:</p>
+<ul><li><strong>Single-attempt POST</strong>: Both <code>submitSingleAttempt</code> in n8n (with <code>retryOnFail: false</code> on every billable template node) and <code>provider/client.py</code> in Dify send <code>POST /v1/videos</code> once with an <code>Idempotency-Key</code> and never auto-resubmit on network errors.</li><li><strong>Smart poll backoff</strong>: Polling honors HTTP <code>429</code> <code>Retry-After</code> headers (minimum 5s, default 15s in n8n; exponential backoff capped at 30s in Dify) and backs off cleanly on HTTP <code>409</code> worker locks.</li><li><strong>Terminal state halts</strong>: On <code>failed</code> or <code>unverified</code> responses, <code>pollAsyncTask</code> halts immediately and sets <code>needs_manual_review: true</code>, <code>do_not_retry_blindly: true</code>, and <code>safe_to_retry: false</code>. Your downstream <code>IF</code> node routes <code>failed</code> to <code>FAILED_REFUNDED</code> and <code>unverified</code> to <code>MANUAL_VERIFY_REQUIRED</code> instead of burning credits in a blind retry loop.</li></ul>
+<h3 id="4-why-per-second-official-relay-lines-beat-flat-rate-queues-for-ad-batches">4. Why Per-Second Official-Relay Lines Beat Flat-Rate Queues for Ad Batches</h3>
+<p>Flat-rate queue models look cheap on a landing page, so teams often default to them when setting up their first workflow. Under real e-commerce campaign traffic (rendering 30 vertical variants before a Friday launch), flat-rate queues introduce unpredictable wait spikes, stricter reference-image restrictions (such as missing last-frame or audio controls), and higher timeout rates during peak hours.</p>
+<p><strong>Fix</strong>: Default production ad workflows to <strong>per-second official-relay lines</strong> (<code>seedance-2.6-flash</code> for high-speed 720p/1080p testing, <code>wan3.0-video</code> for budget 1080p batches, <code>pixverse-v7</code> when you need native audio or up to 60s clips, and <code>seedance-2.6-g</code> for live 4K commercial renders). You pay strictly for the exact seconds generated, keep full reference-frame control, and receive automatic refunds if a render fails.</p>
+<hr />
+<h2 id="honest-trade-offs-when-to-use-another-platform">Honest Trade-Offs: When to Use Another Platform</h2>
+<p>No single API platform fits every team. Pick the stack that matches your billing, compliance, and model-hosting requirements:</p>
+<ul><li><strong>Use <code>fal.ai</code></strong> if your organization requires corporate credit card invoicing, SOC 2 compliance documentation, or custom Flux LoRA fine-tuning pipelines.</li><li><strong>Use <code>Replicate</code></strong> if you need to deploy custom Cog Docker containers or serve private open-weight video model forks.</li><li><strong>Use <code>OpenRouter</code></strong> if your automation stack only routes LLM text completions and does not require async video or image generation.</li><li><strong>Use <a href="https://lxmone.xyz/" rel="noopener noreferrer" target="_blank">lxmone.xyz</a></strong> if you want one OpenAI-compatible API covering <code>seedream-5.5</code>, <code>seedance-2.6-flash</code>, <code>seedance-2.6-g</code>, <code>wan3.0-video</code>, <code>kling-4.5-preview</code>, <code>pixverse-v7</code>, and TTS/music models wired directly into the official Dify Marketplace plugin and n8n Verified Node, with pay-as-you-go USDT/USDC top-ups starting from <code>$2</code>, no monthly subscription fees, credits that never expire, and automatic credit refunds on failed jobs.</li></ul>
+<hr />
+<h2 id="verification-quick-start-links">Verification &amp; Quick-Start Links</h2>
+<ul><li><strong>Official Dify Marketplace Plugin</strong>: <a href="https://marketplace.dify.ai/plugin/wyun100/lxmone_video_api" rel="noopener noreferrer" target="_blank">marketplace.dify.ai/plugin/wyun100/lxmone_video_api</a> (<a href="https://github.com/wyun100/dify-plugin-lxmone" rel="noopener noreferrer" target="_blank">GitHub source</a>)</li><li><strong>n8n Verified Node (<code>n8n-nodes-lxmone@0.1.4</code>)</strong>: <a href="https://github.com/wyun100/n8n-nodes-lxmone" rel="noopener noreferrer" target="_blank">github.com/wyun100/n8n-nodes-lxmone</a> (install via <strong>Settings -&gt; Community Nodes</strong>)</li><li><strong>API Documentation</strong>: <a href="https://lxmone.xyz/docs/" rel="noopener noreferrer" target="_blank">lxmone.xyz/docs/</a></li><li><strong>Live Pricing &amp; Status</strong>: <a href="https://lxmone.xyz/pricing" rel="noopener noreferrer" target="_blank">lxmone.xyz/pricing</a> · <a href="https://lxmone.xyz/status" rel="noopener noreferrer" target="_blank">lxmone.xyz/status</a> · <a href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" rel="noopener noreferrer" target="_blank">AI Video API Cost Calculator</a></li></ul>
+      <section class="post-cta-box">
+        <h3>Run These Workflows Yourself (Zero Local VRAM)</h3>
+        <p>Pay-As-You-Go · No Monthly Fee · Credits Never Expire · Failed Jobs Auto-Refunded. Top up with on-chain USDT / USDC starting from $2. All MCP, ComfyUI &amp; n8n integrations are MIT open-source.</p>
+        <div class="cta-actions">
+          <a class="cta-btn primary" href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" target="_blank" rel="noopener noreferrer">AI Video API Cost Calculator</a>
+          <a class="cta-btn" href="https://lxmone.xyz/pricing" target="_blank" rel="noopener noreferrer">100+ Models &amp; Live USD Pricing</a>
+          <a class="cta-btn" href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">Read English API Docs</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap">MIT Licensed open-source developer cookbook maintained by <a href="https://github.com/wyun100" target="_blank" rel="noopener noreferrer">wyun100</a>. API Docs: <a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">lxmone.xyz/docs</a> · Pricing: <a href="https://lxmone.xyz/pricing" target="_blank" rel="noopener noreferrer">lxmone.xyz/pricing</a> · 24h Status: <a href="https://lxmone.xyz/status" target="_blank" rel="noopener noreferrer">lxmone.xyz/status</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS Feed</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>
