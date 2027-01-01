@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real-Time Zero-Auth USD Pricing &amp; Video Budget Guardrails in Claude Code, Cursor &amp; Cline (lxmone-mcp-server v0.3.1) | AI Video &amp; Multimodal MCP Engineering Cookbook</title>
+  <meta name="description" content="Add zero-auth USD quotes, MCP Tool Annotations, and max-USD video budget guardrails to Claude Code, Cursor &amp; Cline with lxmone-mcp-server v0.3.1." />
+  <link rel="canonical" href="https://wyun100.github.io/ai-video-mcp-cookbook/posts/mcp-server-zero-auth-usd-pricing-and-video-generation-claude-cursor/" />
+  <link rel="alternate" type="application/rss+xml" title="AI Video &amp; Multimodal MCP Engineering Cookbook" href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Real-Time Zero-Auth USD Pricing &amp; Video Budget Guardrails in Claude Code, Cursor &amp; Cline (lxmone-mcp-server v0.3.1)" />
+  <meta property="og:description" content="Add zero-auth USD quotes, MCP Tool Annotations, and max-USD video budget guardrails to Claude Code, Cursor &amp; Cline with lxmone-mcp-server v0.3.1." />
+  <meta property="og:url" content="https://wyun100.github.io/ai-video-mcp-cookbook/posts/mcp-server-zero-auth-usd-pricing-and-video-generation-claude-cursor/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2027-01-01/cover_devto_1000x420_en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Real-Time Zero-Auth USD Pricing &amp; Video Budget Guardrails in Claude Code, Cursor &amp; Cline (lxmone-mcp-server v0.3.1)" />
+  <meta name="twitter:description" content="Add zero-auth USD quotes, MCP Tool Annotations, and max-USD video budget guardrails to Claude Code, Cursor &amp; Cline with lxmone-mcp-server v0.3.1." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2027-01-01/cover_devto_1000x420_en.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Real-Time Zero-Auth USD Pricing & Video Budget Guardrails in Claude Code, Cursor & Cline (lxmone-mcp-server v0.3.1)", "description": "Add zero-auth USD quotes, MCP Tool Annotations, and max-USD video budget guardrails to Claude Code, Cursor & Cline with lxmone-mcp-server v0.3.1.", "image": ["https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2027-01-01/cover_devto_1000x420_en.png"], "datePublished": "2027-01-01T08:00:00Z", "dateModified": "2027-01-01T08:00:00Z", "author": {"@type": "Person", "name": "wyun100", "url": "https://github.com/wyun100"}, "publisher": {"@type": "Organization", "name": "lxmone.xyz", "url": "https://lxmone.xyz/"}, "mainEntityOfPage": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/mcp-server-zero-auth-usd-pricing-and-video-generation-claude-cursor/"}</script>
+  <style>:root {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #182242;
+  --text: #e7ecf7;
+  --muted: #9aa7c7;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --border: #243055;
+  --code-bg: #090e1a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+header.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+.brand { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -0.01em; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #fff; }
+.nav-links a.nav-cta {
+  background: var(--accent);
+  color: #0b1020;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 7px;
+}
+.nav-links a.nav-cta:hover { color: #0b1020; opacity: 0.92; text-decoration: none; }
+.post-cta-box {
+  margin-top: 34px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+}
+.post-cta-box h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; }
+.post-cta-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #fff;
+}
+.cta-btn.primary { background: var(--accent); color: #0b1020; border-color: transparent; }
+.cta-btn:hover { opacity: 0.92; text-decoration: none; }
+main { padding: 36px 0 64px; }
+.hero {
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  margin-bottom: 30px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.15s ease;
+}
+.post-card:hover { border-color: var(--accent); }
+.post-card img.card-cover { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+.post-card-body { padding: 20px 24px; }
+.post-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+.post-card h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; }
+.post-card p { margin: 0 0 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+article.post-article h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 14px; }
+article.post-article h2 { font-size: 1.45rem; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+article.post-article h3 { font-size: 1.15rem; margin: 24px 0 8px; color: #fff; }
+.article-cover { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 16px 0 26px; display: block; }
+figure.post-figure { margin: 24px 0; text-align: center; }
+figure.post-figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+figure.post-figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent-2);
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: #fff; font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 42px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}</style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://github.com/wyun100/n8n-nodes-lxmone" target="_blank" rel="noopener noreferrer">n8n Node</a><a href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" target="_blank" rel="noopener noreferrer">Cost Calculator</a><a class="nav-cta" href="https://lxmone.xyz/pricing" target="_blank" rel="noopener noreferrer">Models &amp; USD Pricing</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
+  <main class="wrap">
+    <article class="post-article">
+      <div class="post-meta">2027-01-01 · 10 min read · 2203 words</div>
+      <h1>Real-Time Zero-Auth USD Pricing &amp; Video Budget Guardrails in Claude Code, Cursor &amp; Cline (lxmone-mcp-server v0.3.1)</h1>
+      <div class="tags"><span class="tag">#mcp</span><span class="tag">#claude</span><span class="tag">#cursor</span><span class="tag">#opensource</span></div>
+      <figure class="post-figure"><img class="article-cover" src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2027-01-01/cover_devto_1000x420_en.png" alt="Real-Time Zero-Auth USD Pricing &amp; Video Budget Guardrails in Claude Code, Cursor &amp; Cline (lxmone-mcp-server v0.3.1)" /><figcaption>Real-Time Zero-Auth USD Pricing &amp; Video Budget Guardrails in Claude Code, Cursor &amp; Cline (lxmone-mcp-server v0.3.1)</figcaption></figure>
+      <h1 id="real-time-zero-auth-usd-pricing-video-budget-guardrails-in-claude-code-cursor-cline">Real-Time Zero-Auth USD Pricing &amp; Video Budget Guardrails in Claude Code, Cursor &amp; Cline (lxmone-mcp-server v0.3.1)</h1>
+<p>Ask an autonomous coding agent in Claude Code, Cursor, or Cline to generate a 5-second product hero clip, and two expensive failures happen fast. First, without live price awareness, the agent skips a <code>$0.2430</code> 5s 720p <code>seedance-2.6-flash</code> draft (<code>5 x $0.0486/s</code>) and submits a 10s 4K <code>seedance-2.6-g</code> render at <code>$6.6180</code> (<code>10 x $0.6618/s</code>)—a <strong>27.23x single-clip spend spike</strong>, or <strong>34.49x</strong> (<code>$8.3820</code>) with a reference video at <code>$0.8382/s</code>. Second, when a GPU render exceeds a 60-second client timeout, a naive retry loop re-submits <code>POST /v1/videos</code> and bills the same prompt twice before an MP4 hits disk.</p>
+<blockquote><p>Disclosure: I maintain <a href="https://lxmone.xyz/" rel="noopener noreferrer" target="_blank">lxmone.xyz</a> and <code>lxmone-mcp-server</code>. Every tool signature, MCP Tool Annotation, SSRF rule, npm weekly download figure, and live USD rate below was verified against <code>wyun100/lxmone-mcp-server@0.3.1</code> and <code>GET https://lxmone.xyz/api/v1/docs/model-catalog?lang=en</code> on 2027-01-01.</p></blockquote>
+<p><code>lxmone-mcp-server@0.3.1</code> (MIT, active in the <a href="https://registry.modelcontextprotocol.io/" rel="noopener noreferrer" target="_blank">Official MCP Registry</a> as <code>io.github.wyun100/lxmone-mcp-server</code> with <code>server.json</code> manifest <code>v0.3.3</code>, listed on <a href="https://glama.ai/mcp/servers/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">Glama</a>) separates zero-auth price discovery from billable execution at the protocol layer. From 2026-12-24 to 2026-12-30, <code>lxmone-mcp-server</code> logged <strong>727 weekly npm downloads</strong> (<strong>1,257</strong> over 30 days) alongside <strong>1,317 weekly downloads</strong> for <code>n8n-nodes-lxmone</code>.</p>
+<hr />
+<h2 id="1-client-configs-zero-auth-discovery-first-paid-renders-on-opt-in">1. Client Configs: Zero-Auth Discovery First, Paid Renders on Opt-In</h2>
+<p>In <code>lxmone-mcp-server@0.3.1</code>, three read-only discovery and pricing tools run with <strong>no <code>LXMONE_API_KEY</code></strong>. Connect the server, inspect live availability and USD/s quotes across all 98 currently active models, and add an API key only when you are ready to generate.</p>
+<h3 id="local-stdio">Local <code>stdio</code> (<code>mcp.json</code> for Claude Desktop, Cursor, Windsurf, Cline)</h3>
+<p>Omit <code>&quot;env&quot;</code> completely for zero-auth model discovery and USD quotes; add <code>LXMONE_API_KEY</code> when unlocking generation and authenticated polling:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;lxmone&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;lxmone-mcp-server&quot;],
+      &quot;env&quot;: {
+        &quot;LXMONE_API_KEY&quot;: &quot;sk-your-key-from-lxmone-xyz&quot;
+      }
+    }
+  }
+}</code></pre>
+<h3 id="hosted-streamable-http">Hosted Streamable HTTP (<code>.cursor/mcp.json</code>, Zero Local Install)</h3>
+<p>To avoid spawning local <code>npx</code> processes and enforce server-side origin pinning, point your client to <code>https://lxmone.xyz/mcp</code>:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;lxmone&quot;: {
+      &quot;url&quot;: &quot;https://lxmone.xyz/mcp&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer sk-your-key-from-lxmone-xyz&quot;
+      }
+    }
+  }
+}</code></pre>
+<h3 id="claude-code-cli-companion-mit-agent-skill">Claude Code CLI &amp; Companion MIT Agent Skill</h3>
+<pre><code class="language-bash"># Local stdio (fresh catalog reads per query)
+claude mcp add lxmone -e LXMONE_API_KEY=sk-your-key-from-lxmone-xyz -- npx -y lxmone-mcp-server
+
+# Hosted Streamable HTTP (zero local Node process)
+claude mcp add --transport http lxmone https://lxmone.xyz/mcp --header &quot;Authorization: Bearer sk-your-key-from-lxmone-xyz&quot;</code></pre>
+<p>The repo also ships a companion MIT Agent Skill (<code>skills/lxmone-multimodal/SKILL.md</code>) with a zero-dependency Node CLI (<code>skills/lxmone-multimodal/scripts/lxmone_cli.mjs</code>), installable via <code>npx skills add wyun100/lxmone-mcp-server</code> and submitted to <a href="https://github.com/VoltAgent/claude-code-skills/pull/1936" rel="noopener noreferrer" target="_blank"><strong>VoltAgent/claude-code-skills#1936</strong></a>.</p>
+<hr />
+<h2 id="2-the-9-mcp-tools-tool-annotations">2. The 9 MCP Tools &amp; Tool Annotations (<code>src/server.ts</code>)</h2>
+<p>In <code>src/server.ts</code>, every tool declares standard MCP Tool Annotations (<code>readOnlyHint</code>, <code>destructiveHint</code>, <code>idempotentHint</code>, <code>openWorldHint</code>) so Claude Code, Cursor, and Cline auto-approve read-only USD lookups while requiring human sign-off—and suppressing automatic retries—on billable generation calls.</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2027-01-01/body_01_workflow_en.png" alt="MCP v0.3.1 Cost-Aware Multimodal Architecture: 9 Tools Across 3 Safety Tiers" /><figcaption>MCP v0.3.1 Cost-Aware Multimodal Architecture: 9 Tools Across 3 Safety Tiers</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Tier</th><th>Tool Name</th><th>Parameters</th><th>Auth</th><th><code>readOnly</code></th><th><code>destructive</code></th><th><code>idempotent</code></th><th><code>openWorld</code></th></tr></thead><tbody><tr><td><strong>Zero-Auth Read</strong></td><td><code>list_multimodal_models</code></td><td><code>purpose</code> (`video\</td><td>image\</td><td>audio\</td><td>language\</td><td>all<code>, def </code>video<code>), </code>family?<code>, </code>base_url?`</td><td>No</td><td><code>true</code></td><td><code>false</code></td><td><code>true</code></td><td><code>true</code></td></tr><tr><td><strong>Zero-Auth Read</strong></td><td><code>get_model_pricing</code></td><td><code>purpose</code>, <code>family?</code>, <code>model?</code>, <code>base_url?</code></td><td>No</td><td><code>true</code></td><td><code>false</code></td><td><code>true</code></td><td><code>true</code></td></tr><tr><td><strong>Zero-Auth Read</strong></td><td><code>recommend_video_workflow</code></td><td><code>use_case</code>, <code>has_reference_images</code>, <code>budget_priority</code></td><td>No</td><td><code>true</code></td><td><code>false</code></td><td><code>true</code></td><td><code>false</code> (local)</td></tr><tr><td><strong>Auth Poll</strong></td><td><code>get_video_task</code></td><td><code>task_id</code>, <code>save_to_path?</code>, <code>base_url?</code></td><td>Yes</td><td><code>true</code></td><td><code>false</code></td><td><code>true</code></td><td><code>true</code></td></tr><tr><td><strong>Auth Poll</strong></td><td><code>get_audio_task</code></td><td><code>task_id</code>, <code>save_to_path?</code>, <code>base_url?</code></td><td>Yes</td><td><code>true</code></td><td><code>false</code></td><td><code>true</code></td><td><code>true</code></td></tr><tr><td><strong>Billable Gen</strong></td><td><code>generate_video</code></td><td><code>model</code>, <code>prompt</code>, <code>duration</code>, <code>aspect_ratio</code>, <code>resolution</code>, <code>reference_images?</code>, <code>reference_videos?</code>, <code>reference_audios?</code>, <code>last_frame_image?</code>, <code>wait?</code>, <code>save_to_path?</code>, <code>base_url?</code></td><td>Yes</td><td><code>false</code></td><td><code>false</code></td><td><code>false</code></td><td><code>true</code></td></tr><tr><td><strong>Billable Gen</strong></td><td><code>generate_image</code></td><td><code>model</code>, <code>prompt</code>, <code>size?</code>, <code>source_images?</code>, <code>save_to_path?</code>, <code>base_url?</code></td><td>Yes</td><td><code>false</code></td><td><code>false</code></td><td><code>false</code></td><td><code>true</code></td></tr><tr><td><strong>Billable Gen</strong></td><td><code>generate_audio</code></td><td><code>model</code>, <code>text</code>, <code>voice_id?</code>, <code>reference_images?</code>, <code>reference_videos?</code>, <code>reference_audios?</code>, <code>callback_url?</code>, <code>wait?</code>, <code>save_to_path?</code>, <code>base_url?</code></td><td>Yes</td><td><code>false</code></td><td><code>false</code></td><td><code>false</code></td><td><code>true</code></td></tr><tr><td><strong>Billable Gen</strong></td><td><code>generate_music</code></td><td><code>model</code>, <code>prompt</code>, <code>instrumental?</code>, <code>tags?</code>, <code>title?</code>, <code>base_url?</code></td><td>Yes</td><td><code>false</code></td><td><code>false</code></td><td><code>false</code></td><td><code>true</code></td></tr></tbody></table></div>
+<p>Under the hood in <code>src/client.ts</code>:</p>
+<ul><li><code>fetchModelCatalog</code> queries <code>GET /api/v1/docs/model-catalog</code> (filtering <code>available === true</code>, falling back to embedded <code>FALLBACK_MODELS</code> only during an upstream outage), while <code>fetchModelPricing</code> hits <code>GET /api/v1/model-plaza</code>. Both share <code>CATALOG_CACHE_TTL_MS = 60_000</code> (60s TTL in remote HTTP mode; <code>stdio</code> passes <code>forceRefresh = !isRemote</code> for fresh reads) and an <code>8,000ms</code> abort timeout.</li><li>Marking all four billable tools <code>idempotentHint: false</code> signals MCP hosts never to replay a timed-out render, while <code>get_video_task</code> and <code>get_audio_task</code> stay <code>readOnlyHint: true, idempotentHint: true</code> for safe polling.</li></ul>
+<hr />
+<h2 id="3-zero-auth-pre-flight-usd-budget-gate">3. Zero-Auth Pre-Flight USD Budget Gate (Python 3)</h2>
+<p>For CI pipelines and autonomous scripts that need a hard numeric ceiling in code, query <code>GET https://lxmone.xyz/api/v1/docs/model-catalog?lang=en</code> with zero credentials. The zero-dependency script below verifies <code>available is True</code>, reads <code>pricing_usd.video_tiers_usd</code>, calculates exact 4-decimal USD cost, and raises <code>BudgetExceededError</code> before any <code>POST /v1/videos</code> request leaves your host:</p>
+<pre><code class="language-python">import json
+import os
+import urllib.request
+import uuid
+
+CATALOG_URL = &quot;https://lxmone.xyz/api/v1/docs/model-catalog?lang=en&quot;
+VIDEOS_URL = &quot;https://lxmone.xyz/v1/videos&quot;
+
+
+class BudgetExceededError(RuntimeError):
+    &quot;&quot;&quot;Raised when a live catalog quote exceeds the hard USD cap.&quot;&quot;&quot;
+
+
+def fetch_live_video_quote(
+    model_name: str,
+    resolution: str,
+    seconds: int,
+    has_ref_video: bool = False,
+) -&gt; dict:
+    req = urllib.request.Request(
+        CATALOG_URL,
+        headers={&quot;Accept&quot;: &quot;application/json&quot;, &quot;User-Agent&quot;: &quot;lxmone-budget-gate/1.0&quot;},
+    )
+    with urllib.request.urlopen(req, timeout=8) as resp:
+        models = json.loads(resp.read().decode(&quot;utf-8&quot;))[&quot;data&quot;][&quot;models&quot;]
+
+    entry = next((m for m in models if m.get(&quot;name&quot;) == model_name), None)
+    if entry is None:
+        raise ValueError(f&quot;Model not found in live catalog: {model_name}&quot;)
+    if not entry.get(&quot;available&quot;, False):
+        raise RuntimeError(f&quot;Model currently paused (available=false): {model_name}&quot;)
+
+    tiers = entry.get(&quot;pricing_usd&quot;, {}).get(&quot;video_tiers_usd&quot;, [])
+    target = f&quot;{resolution} (with ref video)&quot; if has_ref_video else resolution
+    tier = next((t for t in tiers if t.get(&quot;resolution&quot;) == target), None)
+    if tier is None and has_ref_video:
+        tier = next((t for t in tiers if t.get(&quot;resolution&quot;) == resolution), None)
+    if tier is None:
+        raise ValueError(f&quot;Tier {target!r} unavailable for {model_name}&quot;)
+
+    rate = float(tier[&quot;price_usd&quot;])
+    return {
+        &quot;model&quot;: model_name,
+        &quot;resolution&quot;: tier[&quot;resolution&quot;],
+        &quot;seconds&quot;: seconds,
+        &quot;rate_per_sec_usd&quot;: rate,
+        &quot;estimated_usd&quot;: round(rate * seconds, 4),
+    }
+
+
+def submit_video_with_cap(
+    model_name: str,
+    prompt: str,
+    resolution: str,
+    seconds: int,
+    max_usd: float,
+    has_ref_video: bool = False,
+) -&gt; dict:
+    quote = fetch_live_video_quote(model_name, resolution, seconds, has_ref_video)
+    if quote[&quot;estimated_usd&quot;] &gt; max_usd:
+        raise BudgetExceededError(
+            f&quot;Blocked {model_name} ({quote[&#x27;resolution&#x27;]}, {seconds}s): &quot;
+            f&quot;${quote[&#x27;estimated_usd&#x27;]:.4f} &gt; cap ${max_usd:.4f}&quot;
+        )
+
+    payload = json.dumps(
+        {&quot;model&quot;: model_name, &quot;prompt&quot;: prompt, &quot;resolution&quot;: resolution, &quot;seconds&quot;: seconds}
+    ).encode(&quot;utf-8&quot;)
+
+    # Single-attempt POST: optional caller Idempotency-Key + zero retry loops
+    req = urllib.request.Request(
+        VIDEOS_URL,
+        data=payload,
+        method=&quot;POST&quot;,
+        headers={
+            &quot;Authorization&quot;: f&quot;Bearer {os.environ[&#x27;LXMONE_API_KEY&#x27;]}&quot;,
+            &quot;Content-Type&quot;: &quot;application/json&quot;,
+            &quot;Idempotency-Key&quot;: f&quot;agent-gate-{uuid.uuid4()}&quot;,
+        },
+    )
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        return json.loads(resp.read().decode(&quot;utf-8&quot;))
+
+
+if __name__ == &quot;__main__&quot;:
+    draft = fetch_live_video_quote(&quot;seedance-2.6-flash&quot;, &quot;720p&quot;, 5)
+    flagship = fetch_live_video_quote(&quot;seedance-2.6-g&quot;, &quot;4K&quot;, 10)
+    print(f&quot;Draft 5s 720p:   ${draft[&#x27;estimated_usd&#x27;]:.4f}&quot;)
+    print(f&quot;Flagship 10s 4K: ${flagship[&#x27;estimated_usd&#x27;]:.4f} ({flagship[&#x27;estimated_usd&#x27;]/draft[&#x27;estimated_usd&#x27;]:.2f}x)&quot;)</code></pre>
+<p>Running this script with zero API key returns live catalog figures immediately: <code>Draft 5s 720p: $0.2430</code> vs <code>Flagship 10s 4K: $6.6180 (27.23x)</code>. Enforcing <code>max_usd=1.50</code> stops an unintended <code>$6.6180</code> render before authentication ever fires.</p>
+<hr />
+<h2 id="4-verified-2027-01-01-live-usd-pricing-4-budget-scenarios">4. Verified 2027-01-01 Live USD Pricing &amp; 4 Budget Scenarios</h2>
+<p>On 2027-01-01 (<code>generated_at: 2027-01-01T14:09:43+08:00</code>), the catalog listed <strong>200 total models</strong>: <strong>98 LIVE (<code>available: true</code>)</strong> (52 video, 24 image, 20 language, 2 audio) and <strong>102 PAUSED (<code>available: false</code>)</strong>. Checking <code>available: true</code> dynamically prevents hardcoded agents from calling paused queues.</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2027-01-01/body_03_detail_en.png" alt="Verified 2027-01-01 Live USD Budget Tiers and MCP Quickstart" /><figcaption>Verified 2027-01-01 Live USD Budget Tiers and MCP Quickstart</figcaption></figure>
+<h3 id="live-per-second-official-relay-video-lines">Live Per-Second Official-Relay Video Lines (<code>available: true</code> on 2027-01-01)</h3>
+<div class="table-wrap"><table><thead><tr><th>Live Video Model</th><th>Duration</th><th>Per-Second USD Rates</th><th>5s Clip</th><th>10s Clip</th><th>Best Agent Role</th></tr></thead><tbody><tr><td><code>seedance-2.6-flash</code></td><td>4-30s</td><td>480p <code>$0.0398</code> · 720p <code>$0.0486</code> (<code>$0.0552</code> ref) · 1080p <code>$0.0993</code> (<code>$0.1214</code> ref)</td><td>720p <code>$0.2430</code> · 1080p <code>$0.4965</code></td><td>720p <code>$0.4860</code> · 1080p <code>$0.9930</code></td><td>Default fast draft &amp; 1080p production</td></tr><tr><td><code>wan3.0-video</code></td><td>4-30s</td><td>480p <code>$0.0332</code> · 720p <code>$0.0573</code> · 1080p <code>$0.0773</code></td><td>720p <code>$0.2865</code> · 1080p <code>$0.3865</code></td><td>720p <code>$0.5730</code> · 1080p <code>$0.7730</code></td><td>Lowest-cost live 1080p batch line</td></tr><tr><td><code>wan3.0-video-s</code></td><td>4-30s</td><td>480p <code>$0.0332</code> · 720p <code>$0.0552</code> · 1080p <code>$0.0662</code></td><td>720p <code>$0.2760</code> · 1080p <code>$0.3310</code></td><td>720p <code>$0.5520</code> · 1080p <code>$0.6620</code></td><td>Image + audio reference 1080p</td></tr><tr><td><code>happywan</code></td><td>4-45s</td><td>480p <code>$0.0398</code> · 720p <code>$0.0552</code> (<code>$0.0728</code> ref) · 1080p <code>$0.1059</code> (<code>$0.1434</code> ref)</td><td>720p <code>$0.2760</code> · 1080p <code>$0.5295</code></td><td>720p <code>$0.5520</code> · 1080p <code>$1.0590</code></td><td>Multi-reference scenes (up to 70 refs)</td></tr><tr><td><code>kling-4.5-preview</code></td><td>10-45s</td><td>480p <code>$0.0552</code> · 1080p <code>$0.1214</code></td><td>N/A (min 10s)</td><td>480p <code>$0.5520</code> · 1080p <code>$1.2140</code></td><td>Smooth 10-45s camera motion</td></tr><tr><td><code>pixverse-v7</code></td><td>4-60s</td><td>480p <code>$0.0552</code> · 720p <code>$0.0773</code> · 1080p <code>$0.1059</code> · 2K <code>$0.1500</code></td><td>1080p <code>$0.5295</code> · 2K <code>$0.7500</code></td><td>1080p <code>$1.0590</code> · 2K <code>$1.5000</code></td><td>Up to 60s clips &amp; 2K native audio</td></tr><tr><td><code>seedance-2.6-g</code></td><td>4-30s</td><td>720p <code>$0.0993</code> (<code>$0.1214</code> ref) · 1080p <code>$0.4302</code> (<code>$0.5405</code>) · 4K <code>$0.6618</code> (<code>$0.8382</code>)</td><td>1080p <code>$2.1510</code> · 4K <code>$3.3090</code></td><td>1080p <code>$4.3020</code> · 4K <code>$6.6180</code></td><td>Final 4K flagship master after review</td></tr></tbody></table></div>
+<p><em>(Live flat-rate video lines—<code>minimax-h3-8s</code> <code>$0.0662/req</code>, <code>minimax-h3-15s</code> <code>$0.0882/req</code>, <code>minimax-h3-30s</code> <code>$0.1323/req</code>, <code>seedance-2.6-flash-t</code> <code>$0.7721/req</code>, <code>happywan-prime-fixed</code> <code>$1.0589/req</code>, <code>wan3.0-fixed</code> <code>$1.2132/req</code>, and <code>seedance-2.6-t</code> <code>$1.8750/req</code>—are also live, though per-second official-relay lines remain preferable for predictable queues.)</em></p>
+<p><strong>Live Image &amp; TTS Companion Models</strong>: <code>gpt-image-2.6</code> (<code>$0.0044/img</code>), <code>seedream-5.5</code> (<code>$0.0264/img</code>), <code>nano-banana-3</code> (<code>$0.0441/img</code>), <code>Midjourney-v8.2</code> (<code>$0.0332/req</code>), <code>seed-audio-1.5</code> (<code>$0.0066/s</code>), and <code>seed-tts-3.0</code> (<code>$0.0662/1K chars</code>).</p>
+<h3 id="4-python-verified-agent-budget-tiers">4 Python-Verified Agent Budget Tiers</h3>
+<div class="table-wrap"><table><thead><tr><th>Tier</th><th>Exact Live Line Items</th><th>Total USD</th><th>Jump vs Draft</th></tr></thead><tbody><tr><td><strong>1. Fast Draft</strong></td><td><code>1x seedream-5.5</code> (<code>$0.0264</code>) + <code>1x 5s 720p seedance-2.6-flash</code> (<code>$0.2430</code>)</td><td><strong><code>$0.2694</code></strong></td><td><code>1.00x</code></td></tr><tr><td><strong>2. 3-Shot 1080p Batch</strong></td><td><code>3x seedream-5.5</code> (<code>$0.0792</code>) + <code>3x 5s 1080p wan3.0-video</code> (<code>$1.1595</code>)</td><td><strong><code>$1.2387</code></strong> (<code>$0.4129/shot</code>)</td><td><code>4.60x</code></td></tr><tr><td><strong>3A. 10s 1080p + Voice</strong></td><td><code>1x 10s 1080p kling-4.5-preview</code> (<code>$1.2140</code>) + <code>1K chars seed-tts-3.0</code> (<code>$0.0662</code>)</td><td><strong><code>$1.2802</code></strong></td><td><code>4.75x</code></td></tr><tr><td><strong>3B. 10s 2K + Voice</strong></td><td><code>1x 10s 2K pixverse-v7</code> (<code>$1.5000</code>) + <code>1K chars seed-tts-3.0</code> (<code>$0.0662</code>)</td><td><strong><code>$1.5662</code></strong></td><td><code>5.81x</code></td></tr><tr><td><strong>4. 10s 4K Master</strong></td><td><code>1x 10s 4K seedance-2.6-g</code> (<code>10 x $0.6618</code>) — or <code>$8.3820</code> w/ ref video</td><td><strong><code>$6.6180</code></strong> (<code>$8.3820</code> ref)</td><td><strong><code>24.57x</code> bundle / <code>27.23x</code> clip</strong> (<code>34.49x</code> ref)</td></tr></tbody></table></div>
+<p>Estimate custom clip combinations interactively in the <a href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" rel="noopener noreferrer" target="_blank">AI Video API Cost Calculator</a>.</p>
+<hr />
+<h2 id="5-production-guards-in-src-client-ts-src-http-ts-src-ssrf-ts">5. Production Guards in <code>src/client.ts</code>, <code>src/http.ts</code> &amp; <code>src/ssrf.ts</code></h2>
+<p>Pre-flight pricing stops wrong-tier spend; server-side guards stop double-billing, poll crashes, and SSRF leaks.</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2027-01-01/body_02_benchmark_en.png" alt="Why lxmone-mcp-server v0.3.1 Production Guardrails Beat Raw Agent Shell Scripts" /><figcaption>Why lxmone-mcp-server v0.3.1 Production Guardrails Beat Raw Agent Shell Scripts</figcaption></figure>
+<h3 id="at-most-once-billable-post-polling-state-machine">At-Most-Once Billable POST &amp; Polling State Machine (<code>src/client.ts</code>)</h3>
+<ol><li><strong>Single-attempt POST, zero auto-retry</strong>: <code>submitVideoTask</code> sends one <code>POST</code> (<code>AbortSignal.timeout(90_000)</code>) and never auto-resubmits. With <code>wait=false</code>, it returns <code>task_id</code> immediately with <code>&quot;Do NOT re-submit blindly&quot;</code> so the agent moves to <code>get_video_task</code>. Note that <code>src/client.ts</code> in <code>v0.3.1</code> relies on single-attempt POST plus <code>idempotentHint: false</code> rather than injecting an <code>Idempotency-Key</code> header itself; custom workflow wrappers calling REST directly (as shown in Section 3) can attach an optional <code>Idempotency-Key</code> as an extra safeguard.</li><li><strong>429 / 409 backoff &amp; <code>unverified</code> terminal halt</strong>: With <code>wait=true</code> (<code>pollIntervalSec</code> def <code>10s</code>, min <code>3s</code>; <code>maxWaitSec</code> def <code>900s</code>), HTTP <code>429</code> honors <code>Retry-After</code> (def <code>15s</code>, floor <code>5s</code>) and HTTP <code>409</code> backs off by <code>pollIntervalMs</code>. Reaching <code>status === &quot;failed&quot;</code> (auto-refunded on <a href="https://lxmone.xyz/" rel="noopener noreferrer" target="_blank">lxmone.xyz</a>) or <code>status === &quot;unverified&quot;</code> halts polling immediately without re-submitting.</li><li><strong>Seedance reference handling</strong>: Local <code>stdio</code> <code>resolveImageInput</code> reads local paths (<code>readFile</code>), accepts <code>https://</code> URLs and <code>data:</code> URIs, and invokes <code>ensureSeedancePromptTags</code> to auto-inject <code>@image1</code> bindings on Seedance 2.6 family prompts.</li></ol>
+<h3 id="remote-streamable-http-ssrf-defense">Remote Streamable HTTP &amp; SSRF Defense (<code>src/http.ts</code> &amp; <code>src/ssrf.ts</code>)</h3>
+<ul><li><strong>Transport hardening (<code>src/http.ts</code>)</strong>: Exposes <code>GET /health</code> and stateless <code>StreamableHTTPServerTransport</code> on <code>POST /mcp</code> with a sliding-window rate limiter (default <code>60</code> RPM) and <code>2 MiB</code> JSON body cap. Locks upstream via <code>fixedBaseUrl</code> (ignoring caller <code>base_url</code>), disables local file reads and <code>save_to_path</code>, and verifies the API key (<code>verifyRemoteApiKey</code>, 60s SHA-256 cache, max 500 entries) <strong>before</strong> any outbound DNS lookup.</li><li><strong>IPv4/IPv6 BlockLists &amp; DNS-rebinding defense (<code>src/ssrf.ts</code>)</strong>: Rejects non-HTTP(S) schemes, embedded URL credentials, and blocked hostnames (<code>localhost</code>, <code>.local</code>, <code>.internal</code>, <code>.home.arpa</code>, <code>metadata.google.internal</code>, trailing-dot normalized). Separate IPv4 and IPv6 <code>net.BlockList</code>s block RFC1918, loopback, CGNAT/Alibaba IMDS (<code>100.64.0.0/10</code>), link-local/AWS-GCP-Azure IMDS (<code>169.254.0.0/16</code>), <code>::ffff:0:0/96</code>, NAT64 (<code>64:ff9b::/96</code>), ULA (<code>fc00::/7</code>), Teredo, and 6to4.</li><li><strong>Pinned IP lookup &amp; zero-auth redirects</strong>: <code>resolveAndValidatePublicHost</code> checks every A/AAAA record, and <code>requestSingleHop</code> pins the validated IP via custom Node <code>lookup</code> to block DNS rebinding. External image fetches cap at <code>30 MB</code> / <code>30s</code>, reject non-image MIME types, follow <code>301</code>/<code>302</code>/<code>303</code>/<code>307</code>/<code>308</code> manually (max <code>3</code> hops, re-validating every target), and send <strong>zero <code>Authorization</code> headers</strong>.</li></ul>
+<hr />
+<h2 id="6-honest-trade-offs-choosing-the-right-stack">6. Honest Trade-Offs: Choosing the Right Stack</h2>
+<ul><li><strong>Use <code>fal.ai</code></strong> for low-latency Western GPU inference, corporate card invoicing, and Flux/LoRA fine-tuning ecosystems.</li><li><strong>Use <code>Replicate</code></strong> when deploying custom Cog Docker containers or private open-weight checkpoints.</li><li><strong>Use <code>OpenRouter</code></strong> when your agent only routes LLM text and code completions without async media generation.</li><li><strong>Use <a href="https://lxmone.xyz/" rel="noopener noreferrer" target="_blank">lxmone.xyz</a> + <code>lxmone-mcp-server</code></strong> for one OpenAI-compatible API and zero-auth MCP pricing layer spanning live <code>seedance-2.6-flash</code>, <code>seedance-2.6-g</code>, <code>wan3.0-video</code>, <code>kling-4.5-preview</code>, <code>pixverse-v7</code>, <code>happywan</code>, <code>seedream-5.5</code>, <code>gpt-image-2.6</code>, <code>nano-banana-3</code>, <code>seed-tts-3.0</code>, and <code>seed-audio-1.5</code>—with pay-as-you-go on-chain USDT/USDC from <code>$2</code>, no mainland KYC, credits that never expire, and automatic refunds on failed jobs.</li></ul>
+<hr />
+<h2 id="verification-quick-start-links">Verification &amp; Quick-Start Links</h2>
+<ul><li><strong>GitHub &amp; MIT Skill</strong>: <a href="https://github.com/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">github.com/wyun100/lxmone-mcp-server</a> (<code>npx -y lxmone-mcp-server</code> · <code>npx skills add wyun100/lxmone-mcp-server</code>)</li><li><strong>Official MCP Registry &amp; Glama</strong>: <code>io.github.wyun100/lxmone-mcp-server</code> · <a href="https://glama.ai/mcp/servers/wyun100/lxmone-mcp-server" rel="noopener noreferrer" target="_blank">glama.ai/mcp/servers/wyun100/lxmone-mcp-server</a></li><li><strong>Live Pricing &amp; Docs</strong>: <a href="https://lxmone.xyz/pricing" rel="noopener noreferrer" target="_blank">lxmone.xyz/pricing</a> · <a href="https://lxmone.xyz/status" rel="noopener noreferrer" target="_blank">lxmone.xyz/status</a> · <a href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" rel="noopener noreferrer" target="_blank">AI Video API Cost Calculator</a> · <a href="https://lxmone.xyz/docs/" rel="noopener noreferrer" target="_blank">lxmone.xyz/docs/</a></li></ul>
+      <section class="post-cta-box">
+        <h3>Run These Workflows Yourself (Zero Local VRAM)</h3>
+        <p>Pay-As-You-Go · No Monthly Fee · Credits Never Expire · Failed Jobs Auto-Refunded. Top up with on-chain USDT / USDC starting from $2. All MCP, ComfyUI &amp; n8n integrations are MIT open-source.</p>
+        <div class="cta-actions">
+          <a class="cta-btn primary" href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" target="_blank" rel="noopener noreferrer">AI Video API Cost Calculator</a>
+          <a class="cta-btn" href="https://lxmone.xyz/pricing" target="_blank" rel="noopener noreferrer">100+ Models &amp; Live USD Pricing</a>
+          <a class="cta-btn" href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">Read English API Docs</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap">MIT Licensed open-source developer cookbook maintained by <a href="https://github.com/wyun100" target="_blank" rel="noopener noreferrer">wyun100</a>. API Docs: <a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">lxmone.xyz/docs</a> · Pricing: <a href="https://lxmone.xyz/pricing" target="_blank" rel="noopener noreferrer">lxmone.xyz/pricing</a> · 24h Status: <a href="https://lxmone.xyz/status" target="_blank" rel="noopener noreferrer">lxmone.xyz/status</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS Feed</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>

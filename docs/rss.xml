@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Real-Time Zero-Auth USD Pricing &amp; Video Budget Guardrails in Claude Code, Cursor &amp; Cline (lxmone-mcp-server v0.3.1)</title>
+      <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/mcp-server-zero-auth-usd-pricing-and-video-generation-claude-cursor/</link>
+      <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/mcp-server-zero-auth-usd-pricing-and-video-generation-claude-cursor/</guid>
+      <pubDate>Fri, 01 Jan 2027 08:00:00 +0000</pubDate>
+      <description>Add zero-auth USD quotes, MCP Tool Annotations, and max-USD video budget guardrails to Claude Code, Cursor &amp; Cline with lxmone-mcp-server v0.3.1.</description>
+    </item>
+    <item>
       <title>Zero-Code AI Product Video Ad Pipelines: Pairing the Official Dify Marketplace Plugin &amp; n8n Verified Node for Seedream 5.5 + Seedance 2.6</title>
       <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/zero-code-ai-video-ad-pipeline-dify-official-plugin-n8n-verified-node/</link>
       <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/zero-code-ai-video-ad-pipeline-dify-official-plugin-n8n-verified-node/</guid>
