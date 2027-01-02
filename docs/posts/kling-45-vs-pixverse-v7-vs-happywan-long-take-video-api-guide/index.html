@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Long-Take AI Video Engineering (10s-60s): Kling 4.5 Preview vs PixVerse V7 vs HappyWan — Per-Second USD Pricing, Reference-Cap Traps &amp; a Pre-Flight Validator | AI Video &amp; Multimodal MCP Engineering Cookbook</title>
+  <meta name="description" content="Compare Kling 4.5 Preview, PixVerse V7 &amp; HappyWan 10s-60s per-second USD pricing, ref-video billing crossovers, and a runnable Python pre-flight validator." />
+  <link rel="canonical" href="https://wyun100.github.io/ai-video-mcp-cookbook/posts/kling-45-vs-pixverse-v7-vs-happywan-long-take-video-api-guide/" />
+  <link rel="alternate" type="application/rss+xml" title="AI Video &amp; Multimodal MCP Engineering Cookbook" href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Long-Take AI Video Engineering (10s-60s): Kling 4.5 Preview vs PixVerse V7 vs HappyWan — Per-Second USD Pricing, Reference-Cap Traps &amp; a Pre-Flight Validator" />
+  <meta property="og:description" content="Compare Kling 4.5 Preview, PixVerse V7 &amp; HappyWan 10s-60s per-second USD pricing, ref-video billing crossovers, and a runnable Python pre-flight validator." />
+  <meta property="og:url" content="https://wyun100.github.io/ai-video-mcp-cookbook/posts/kling-45-vs-pixverse-v7-vs-happywan-long-take-video-api-guide/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2027-01-02/cover_devto_1000x420_en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Long-Take AI Video Engineering (10s-60s): Kling 4.5 Preview vs PixVerse V7 vs HappyWan — Per-Second USD Pricing, Reference-Cap Traps &amp; a Pre-Flight Validator" />
+  <meta name="twitter:description" content="Compare Kling 4.5 Preview, PixVerse V7 &amp; HappyWan 10s-60s per-second USD pricing, ref-video billing crossovers, and a runnable Python pre-flight validator." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2027-01-02/cover_devto_1000x420_en.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Long-Take AI Video Engineering (10s-60s): Kling 4.5 Preview vs PixVerse V7 vs HappyWan \u2014 Per-Second USD Pricing, Reference-Cap Traps & a Pre-Flight Validator", "description": "Compare Kling 4.5 Preview, PixVerse V7 & HappyWan 10s-60s per-second USD pricing, ref-video billing crossovers, and a runnable Python pre-flight validator.", "image": ["https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2027-01-02/cover_devto_1000x420_en.png"], "datePublished": "2027-01-02T08:00:00Z", "dateModified": "2027-01-02T08:00:00Z", "author": {"@type": "Person", "name": "wyun100", "url": "https://github.com/wyun100"}, "publisher": {"@type": "Organization", "name": "lxmone.xyz", "url": "https://lxmone.xyz/"}, "mainEntityOfPage": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/kling-45-vs-pixverse-v7-vs-happywan-long-take-video-api-guide/"}</script>
+  <style>:root {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #182242;
+  --text: #e7ecf7;
+  --muted: #9aa7c7;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --border: #243055;
+  --code-bg: #090e1a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+header.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+.brand { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -0.01em; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #fff; }
+.nav-links a.nav-cta {
+  background: var(--accent);
+  color: #0b1020;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 7px;
+}
+.nav-links a.nav-cta:hover { color: #0b1020; opacity: 0.92; text-decoration: none; }
+.post-cta-box {
+  margin-top: 34px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+}
+.post-cta-box h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; }
+.post-cta-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #fff;
+}
+.cta-btn.primary { background: var(--accent); color: #0b1020; border-color: transparent; }
+.cta-btn:hover { opacity: 0.92; text-decoration: none; }
+main { padding: 36px 0 64px; }
+.hero {
+  background: linear-gradient(135deg, #131d3d 0%, #171436 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  margin-bottom: 30px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.15s ease;
+}
+.post-card:hover { border-color: var(--accent); }
+.post-card img.card-cover { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+.post-card-body { padding: 20px 24px; }
+.post-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+.post-card h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; }
+.post-card p { margin: 0 0 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+article.post-article h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 14px; }
+article.post-article h2 { font-size: 1.45rem; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+article.post-article h3 { font-size: 1.15rem; margin: 24px 0 8px; color: #fff; }
+.article-cover { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 16px 0 26px; display: block; }
+figure.post-figure { margin: 24px 0; text-align: center; }
+figure.post-figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+figure.post-figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent-2);
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: #fff; font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 42px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}</style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav-row"><a class="brand" href="https://wyun100.github.io/ai-video-mcp-cookbook/">AI Video &amp; Multimodal MCP Engineering Cookbook</a><nav class="nav-links"><a href="https://wyun100.github.io/ai-video-mcp-cookbook/">All Guides</a><a href="https://github.com/wyun100/lxmone-mcp-server" target="_blank" rel="noopener noreferrer">MCP Server</a><a href="https://github.com/wyun100/ComfyUI-WanYou-API" target="_blank" rel="noopener noreferrer">ComfyUI Nodes</a><a href="https://github.com/wyun100/n8n-nodes-lxmone" target="_blank" rel="noopener noreferrer">n8n Node</a><a href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" target="_blank" rel="noopener noreferrer">Cost Calculator</a><a class="nav-cta" href="https://lxmone.xyz/pricing" target="_blank" rel="noopener noreferrer">Models &amp; USD Pricing</a><a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS</a></nav></div></header>
+  <main class="wrap">
+    <article class="post-article">
+      <div class="post-meta">2027-01-02 · 10 min read · 2294 words</div>
+      <h1>Long-Take AI Video Engineering (10s-60s): Kling 4.5 Preview vs PixVerse V7 vs HappyWan — Per-Second USD Pricing, Reference-Cap Traps &amp; a Pre-Flight Validator</h1>
+      <div class="tags"><span class="tag">#ai</span><span class="tag">#video</span><span class="tag">#api</span><span class="tag">#python</span></div>
+      <figure class="post-figure"><img class="article-cover" src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2027-01-02/cover_devto_1000x420_en.png" alt="Long-Take AI Video Engineering (10s-60s): Kling 4.5 Preview vs PixVerse V7 vs HappyWan — Per-Second USD Pricing, Reference-Cap Traps &amp; a Pre-Flight Validator" /><figcaption>Long-Take AI Video Engineering (10s-60s): Kling 4.5 Preview vs PixVerse V7 vs HappyWan — Per-Second USD Pricing, Reference-Cap Traps &amp; a Pre-Flight Validator</figcaption></figure>
+      <h1 id="long-take-ai-video-engineering-kling-4-5-preview-vs-pixverse-v7-vs-happywan-per-second-usd-pricing-reference-cap-traps-a-pre-flight-validator">Long-Take AI Video Engineering (10s-60s): Kling 4.5 Preview vs PixVerse V7 vs HappyWan — Per-Second USD Pricing, Reference-Cap Traps &amp; a Pre-Flight Validator</h1>
+<p>Stitching twelve 5-second AI video clips into a 60-second sequence breaks down quickly in production: every cut forces re-sampling of lighting, facial geometry, wardrobe texture, and camera inertia, compounding drift even with last-frame chaining.</p>
+<p>Native 10s–60s long-take models fix continuity, yet introduce two API failure modes: <strong>instant HTTP 400 rejections</strong> and <strong>silent multi-dollar overruns</strong>. Attaching 30s of reference video to a 60s 2K render adds <code>$4.5000</code> on an additive-billing model. Sending a <code>5s</code> draft or <code>720p</code> preview to another fails outright because it enforces a <code>10s</code> floor and exposes no <code>720p</code> tier.</p>
+<blockquote><p>Disclosure: I maintain <a href="https://lxmone.xyz/pricing" rel="noopener noreferrer" target="_blank">lxmone.xyz</a>. Every capability flag, duration bound, resolution tier, reference cap, and 4-decimal USD rate below was verified against <code>GET https://lxmone.xyz/api/v1/docs/model-catalog?lang=en</code> on 2027-01-02 (<code>generated_at: 2027-01-02T12:47:59+08:00</code>, 201 total models: 99 live <code>available: true</code>, 102 paused).</p></blockquote>
+<p>Below are the live 2027-01-02 contracts for <strong><code>kling-4.5-preview</code></strong>, <strong><code>pixverse-v7</code></strong>, and <strong><code>happywan</code></strong> plus companion live lines (<code>happywan-prime</code>, <code>wan3.0-video-s</code>, <code>wan3.0-video</code>, <code>seedance-2.6-flash</code>, <code>seedance-2.6-g</code>), the reference-video pricing crossover math, and a runnable Python 3.10+ pre-flight validator.</p>
+<hr />
+<h2 id="1-five-live-long-take-contract-traps-that-break-naive-wrappers">1. Five Live Long-Take Contract Traps That Break Naive Wrappers</h2>
+<p>All three core long-take models use the same async OpenAI-style video protocol (<code>POST /v1/videos</code>, <code>billing_mode: video_per_second</code>), yet their runtime schemas diverge sharply.</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2027-01-02/body_01_workflow_en.png" alt="Long-Take Video Routing (10s-60s): 3 Live Official-Relay Tracks and 4-Stage Pre-Flight Pipeline" /><figcaption>Long-Take Video Routing (10s-60s): 3 Live Official-Relay Tracks and 4-Stage Pre-Flight Pipeline</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Contract Field</th><th><code>kling-4.5-preview</code> (<a href="https://lxmone.xyz/models/kling-4-5-api" rel="noopener noreferrer" target="_blank">API</a>)</th><th><code>pixverse-v7</code> (<a href="https://lxmone.xyz/models/pixverse-v7-api" rel="noopener noreferrer" target="_blank">API</a>)</th><th><code>happywan</code> (<a href="https://lxmone.xyz/models/happywan-api" rel="noopener noreferrer" target="_blank">API</a>)</th></tr></thead><tbody><tr><td><strong>Duration (int)</strong></td><td><code>10-45s</code> (def <code>10s</code>)</td><td><code>4-60s</code> (def <code>5s</code>)</td><td><code>4-45s</code> (def <code>5s</code>)</td></tr><tr><td><strong>Resolutions</strong></td><td><code>480p</code> (def), <code>1080p</code> (<strong>no 720p</strong>)</td><td><code>480p</code>, <code>720p</code> (def), <code>1080p</code>, <code>2K</code></td><td><code>480p</code>, <code>720p</code> (def), <code>1080p</code></td></tr><tr><td><strong>Aspect Ratios</strong></td><td><code>1:1/16:9/9:16/4:3/3:4/21:9</code></td><td><code>16:9/9:16/4:3/3:4/1:1/21:9</code></td><td><code>16:9/9:16/1:1/4:3/3:4/21:9</code></td></tr><tr><td><strong>Native Audio</strong></td><td>No (<code>false</code>)</td><td><strong>Yes (<code>true</code>)</strong></td><td>No (<code>false</code>)</td></tr><tr><td><strong>Ref Caps</strong></td><td><code>2</code> imgs max (<code>0</code> vid/aud, <strong>no Base64</strong>)</td><td><code>30</code> imgs, <code>5</code> vids (<code>3-30s</code>, <code>&lt;=30s</code>), <code>5</code> aud (<code>40</code> total); start frame mutex</td><td><code>50</code> imgs, <code>10</code> vids (<code>&lt;=output_s</code>), <code>10</code> aud (<code>70</code> total)</td></tr><tr><td><strong>Ref-Video Billing</strong></td><td>Output sec only</td><td><strong>Additive</strong>: <code>(out_s + ref_s) * rate</code></td><td><strong>Tier surcharge</strong>: <code>+31.88%</code> (720p) / <code>+35.41%</code> (1080p)</td></tr></tbody></table></div>
+<p>Five recurring traps break production pipelines across these schemas:</p>
+<ol><li><strong><code>kling-4.5-preview</code> 10s floor &amp; missing <code>720p</code></strong>: Defaulting to <code>5s</code> drafts or <code>720p</code> fails immediately—duration must be <code>10..45</code> integer seconds, and resolution must be <code>480p</code> or <code>1080p</code>.</li><li><strong>Base64 and media leakage on <code>kling-4.5-preview</code></strong>: Max 2 public HTTP(S) image URLs for first/last frame control; inline <code>data:</code> Base64 strings, a third image, or any reference video/audio return HTTP 400.</li><li><strong><code>pixverse-v7</code> start-frame mutex &amp; schema-vs-doc cap</strong>: A start frame is <strong>mutually exclusive</strong> with reference assets (public HTTPS URLs). Also, <code>capabilities.max_reference_videos</code> lists <code>7</code> while <code>description_en</code> restricts requests to <code>5</code> reference videos (<code>3-30s</code> each, total <code>&lt;=30s</code>)—enforce the stricter <code>&lt;=5</code> and <code>&lt;=30s</code> limits pre-flight.</li><li><strong><code>happywan</code> reference-duration ceiling</strong>: Handles up to 70 references (<code>50</code> images + <code>10</code> videos + <code>10</code> audios), but enforces <code>sum(ref_video_durations) &lt;= output_duration</code>.</li><li><strong>Companion boundaries &amp; live checks</strong>: <code>wan3.0-video</code> and <code>wan3.0-video-s</code> reject <code>21:9</code> (<code>16:9/9:16/1:1/4:3/3:4/auto</code> only), <code>happywan-prime</code> (<code>4-45s</code>) and <code>wan3.0-video-s</code> (<code>4-30s</code>) set <code>reference_videos: false</code>, and <code>seedance-2.6-g</code> (<code>4-30s</code>) lacks <code>480p</code>. Always verify <code>available: true</code> dynamically (102 catalog models are paused).</li></ol>
+<hr />
+<h2 id="2-verified-2027-01-02-per-second-usd-tables-ref-video-crossover">2. Verified 2027-01-02 Per-Second USD Tables &amp; Ref-Video Crossover</h2>
+<p>All rates and totals below were computed with Python <code>decimal.Decimal</code> from live <code>available: true</code> entries on 2027-01-02.</p>
+<h3 id="standard-output-second-cost-matrix">Standard Output-Second Cost Matrix (<code>0s</code> Reference Video)</h3>
+<div class="table-wrap"><table><thead><tr><th>Live Model</th><th>Tier</th><th>Rate/s</th><th>10s</th><th>15s</th><th>30s</th><th>45s</th><th>60s</th></tr></thead><tbody><tr><td><code>kling-4.5-preview</code></td><td><code>480p</code> / <code>1080p</code></td><td><code>$0.0552</code>/<code>$0.1214</code></td><td><code>$0.5520</code>/<code>$1.2140</code></td><td><code>$0.8280</code>/<code>$1.8210</code></td><td><code>$1.6560</code>/<code>$3.6420</code></td><td><code>$2.4840</code>/<code>$5.4630</code></td><td>N/A</td></tr><tr><td><code>pixverse-v7</code></td><td><code>480p</code> / <code>720p</code></td><td><code>$0.0552</code>/<code>$0.0773</code></td><td><code>$0.5520</code>/<code>$0.7730</code></td><td><code>$0.8280</code>/<code>$1.1595</code></td><td><code>$1.6560</code>/<code>$2.3190</code></td><td><code>$2.4840</code>/<code>$3.4785</code></td><td><code>$3.3120</code>/<code>$4.6380</code></td></tr><tr><td><code>pixverse-v7</code></td><td><code>1080p</code> / <code>2K</code></td><td><code>$0.1059</code>/<code>$0.1500</code></td><td><code>$1.0590</code>/<code>$1.5000</code></td><td><code>$1.5885</code>/<code>$2.2500</code></td><td><code>$3.1770</code>/<code>$4.5000</code></td><td><code>$4.7655</code>/<code>$6.7500</code></td><td><code>$6.3540</code>/<code>$9.0000</code></td></tr><tr><td><code>happywan</code></td><td><code>480p</code></td><td><code>$0.0398</code></td><td><code>$0.3980</code></td><td><code>$0.5970</code></td><td><code>$1.1940</code></td><td><code>$1.7910</code></td><td>N/A</td></tr><tr><td><code>happywan</code></td><td><code>720p</code> (<code>ref</code>)</td><td><code>$0.0552</code>(<code>$0.0728</code>)</td><td><code>$0.5520</code>(<code>$0.7280</code>)</td><td><code>$0.8280</code>(<code>$1.0920</code>)</td><td><code>$1.6560</code>(<code>$2.1840</code>)</td><td><code>$2.4840</code>(<code>$3.2760</code>)</td><td>N/A</td></tr><tr><td><code>happywan</code></td><td><code>1080p</code> (<code>ref</code>)</td><td><code>$0.1059</code>(<code>$0.1434</code>)</td><td><code>$1.0590</code>(<code>$1.4340</code>)</td><td><code>$1.5885</code>(<code>$2.1510</code>)</td><td><code>$3.1770</code>(<code>$4.3020</code>)</td><td><code>$4.7655</code>(<code>$6.4530</code>)</td><td>N/A</td></tr><tr><td><code>happywan-prime</code></td><td><code>480p</code>/<code>720p</code>/<code>1080p</code></td><td><code>$0.0486</code>/<code>$0.0838</code>/<code>$0.1500</code></td><td><code>$0.4860</code>/<code>$0.8380</code>/<code>$1.5000</code></td><td><code>$0.7290</code>/<code>$1.2570</code>/<code>$2.2500</code></td><td><code>$1.4580</code>/<code>$2.5140</code>/<code>$4.5000</code></td><td><code>$2.1870</code>/<code>$3.7710</code>/<code>$6.7500</code></td><td>N/A</td></tr><tr><td><code>seedance-2.6-flash</code></td><td><code>720p</code>/<code>1080p</code> (<code>ref</code>)</td><td><code>$0.0486</code>/<code>$0.0993</code> (<code>$0.0552</code>/<code>$0.1214</code>)</td><td><code>$0.4860</code>/<code>$0.9930</code> (<code>$0.5520</code>/<code>$1.2140</code>)</td><td><code>$0.7290</code>/<code>$1.4895</code> (<code>$0.8280</code>/<code>$1.8210</code>)</td><td><code>$1.4580</code>/<code>$2.9790</code> (<code>$1.6560</code>/<code>$3.6420</code>)</td><td>N/A</td><td>N/A</td></tr><tr><td><code>wan3.0-video-s</code></td><td><code>480p</code>/<code>720p</code>/<code>1080p</code></td><td><code>$0.0332</code>/<code>$0.0552</code>/<code>$0.0662</code></td><td><code>$0.3320</code>/<code>$0.5520</code>/<code>$0.6620</code></td><td><code>$0.4980</code>/<code>$0.8280</code>/<code>$0.9930</code></td><td><code>$0.9960</code>/<code>$1.6560</code>/<code>$1.9860</code></td><td>N/A</td><td>N/A</td></tr></tbody></table></div>
+<p>Companion <code>&lt;=30s</code> live lines: <code>wan3.0-video</code> (<code>$0.0332</code>/<code>$0.0573</code>/<code>$0.0773/s</code> additive) and <a href="https://lxmone.xyz/models/seedance-2-6-api" rel="noopener noreferrer" target="_blank"><strong>seedance-2.6-g</strong></a> (<code>720p $0.0993/s</code>, <code>1080p $0.4302/s</code>, <code>4K $0.6618/s</code>; 10s 4K = <code>$6.6180</code>, 30s 4K = <code>$19.8540</code>).</p>
+<h3 id="pixverse-v7-additive-reference-video-billing-rate"><code>pixverse-v7</code> Additive Reference-Video Billing (<code>(output_s + ref_s) * rate</code>)</h3>
+<div class="table-wrap"><table><thead><tr><th>Input Ref (Cap 30s)</th><th>10s (1080p/2K)</th><th>15s (1080p/2K)</th><th>30s (1080p/2K)</th><th>45s (1080p/2K)</th><th>60s (1080p/2K)</th></tr></thead><tbody><tr><td><strong>+5s ref</strong></td><td><code>$1.5885</code>/<code>$2.2500</code></td><td><code>$2.1180</code>/<code>$3.0000</code></td><td><code>$3.7065</code>/<code>$5.2500</code></td><td><code>$5.2950</code>/<code>$7.5000</code></td><td><code>$6.8835</code>/<code>$9.7500</code></td></tr><tr><td><strong>+15s ref</strong></td><td><code>$2.6475</code>/<code>$3.7500</code></td><td><code>$3.1770</code>/<code>$4.5000</code></td><td><code>$4.7655</code>/<code>$6.7500</code></td><td><code>$6.3540</code>/<code>$9.0000</code></td><td><code>$7.9425</code>/<code>$11.2500</code></td></tr><tr><td><strong>+30s ref</strong></td><td><code>$4.2360</code>/<code>$6.0000</code></td><td><code>$4.7655</code>/<code>$6.7500</code></td><td><code>$6.3540</code>/<code>$9.0000</code></td><td><code>$7.9425</code>/<code>$11.2500</code></td><td><code>$9.5310</code>/<code>$13.5000</code></td></tr></tbody></table></div>
+<p><em>(For <code>+10s</code> ref video: 1080p is <code>$2.1180</code>/<code>$2.6475</code>/<code>$4.2360</code>/<code>$5.8245</code>/<code>$7.4130</code>; 2K is <code>$3.0000</code>/<code>$3.7500</code>/<code>$6.0000</code>/<code>$8.2500</code>/<code>$10.5000</code>.)</em></p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2027-01-02/body_02_benchmark_en.png" alt="Long-Take Parameter Traps and Reference-Billing Failure Matrix" /><figcaption>Long-Take Parameter Traps and Reference-Billing Failure Matrix</figcaption></figure>
+<h3 id="the-1080p-ref-video-pricing-crossover">The 1080p Ref-Video Pricing Crossover</h3>
+<p>At <code>1080p</code>, both <code>pixverse-v7</code> and <code>happywan</code> share a <code>$0.1059/s</code> base rate, yet diverge once a reference video is attached:</p>
+<ul><li><code>happywan</code> switches to a fixed tier surcharge (<code>$0.1434/s</code>, <code>+35.41%</code>) regardless of reference clip length.</li><li><code>pixverse-v7</code> keeps <code>$0.1059/s</code> but bills <code>output_s + ref_video_s</code>.</li></ul>
+<p>Setting the two equal gives the exact crossover ratio <code>ref_video_s / output_s = 0.3541</code>:</p>
+<ul><li><strong>15s output</strong> (breakeven <code>5.31s</code>): <code>5s</code> ref favors <code>pixverse-v7</code> (<code>$2.1180</code> vs <code>$2.1510</code>); <code>15s</code> ref favors <code>happywan</code> (<code>$2.1510</code> vs <code>$3.1770</code>).</li><li><strong>30s output</strong> (breakeven <code>10.62s</code>): <code>5s</code> ref favors <code>pixverse-v7</code> (<code>$3.7065</code> vs <code>$4.3020</code>); <code>15s</code> ref favors <code>happywan</code> (<code>$4.3020</code> vs <code>$4.7655</code>).</li><li><strong>45s output</strong> (breakeven <code>15.93s</code>): <code>15s</code> ref still favors <code>pixverse-v7</code> (<code>$6.3540</code> vs <code>$6.4530</code>); <code>30s</code> ref favors <code>happywan</code> (<code>$6.4530</code> vs <code>$7.9425</code>).</li><li><strong>At <code>720p</code></strong>, no crossover exists: <code>happywan</code> with ref video (<code>$0.0728/s</code>) already undercuts <code>pixverse-v7</code>&#x27;s <code>720p</code> base rate (<code>$0.0773/s</code>).</li></ul>
+<hr />
+<h2 id="3-four-production-multi-shot-budgets-routed-vs-naive-defaults">3. Four Production Multi-Shot Budgets: Routed vs Naive Defaults</h2>
+<p>Pre-flight routing—drafting at <code>480p</code>, stripping unused ref videos, and assigning cutaways to cheaper live lines—cuts spend by <strong>29.02% to 50.71%</strong>. Test custom durations in the <a href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" rel="noopener noreferrer" target="_blank">AI Video API Cost Calculator</a>.</p>
+<figure class="post-figure"><img src="https://raw.githubusercontent.com/wyun100/ai-video-mcp-cookbook/main/assets/2027-01-02/body_03_detail_en.png" alt="Verified 2027-01-02 Long-Take USD Budgets and Model Comparison Matrix" /><figcaption>Verified 2027-01-02 Long-Take USD Budgets and Model Comparison Matrix</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Naive Spend</th><th>Pre-Flight Routed Breakdown</th><th>Routed USD</th><th>Savings</th></tr></thead><tbody><tr><td><strong>1. 60s Hero (3-pass)</strong></td><td><code>3x60s 2K</code> <code>$27.0000</code></td><td><code>2x60s 480p</code> (<code>$6.6240</code>) + <code>1x60s 2K</code> (<code>$9.0000</code>)</td><td><strong><code>$15.6240</code></strong></td><td><strong><code>42.13%</code></strong> (<code>$11.3760</code>)</td></tr><tr><td><strong>2. 120s Ad (<code>4x30s</code>)</strong></td><td>2K <code>$18.0000</code> · Kling <code>$14.5680</code></td><td><code>kling-4.5-preview</code> (<code>$3.6420</code>) + <code>pixverse-v7</code> (<code>$3.1770</code>) + <code>happywan 720p</code> (<code>$1.6560</code>) + <code>wan3.0-video-s</code> (<code>$1.9860</code>)</td><td><strong><code>$10.4610</code></strong></td><td><strong><code>41.88%</code></strong> / <strong><code>28.19%</code></strong></td></tr><tr><td><strong>3. 180s Drama (<code>4x45s</code>)</strong></td><td>2K <code>$27.0000</code> · HW ref <code>$25.8120</code></td><td><code>kling-4.5-preview</code> (<code>$5.4630</code>) + <code>happywan 1080p ref</code> (<code>$6.4530</code>) + <code>happywan 720p</code> (<code>$2.4840</code>) + <code>pixverse-v7</code> (<code>$4.7655</code>)</td><td><strong><code>$19.1655</code></strong></td><td><strong><code>29.02%</code></strong> / <strong><code>25.75%</code></strong></td></tr><tr><td><strong>4. 10-Clip Funnel (<code>30-&gt;10x15s</code>)</strong></td><td>2K <code>$67.5000</code> · Kling <code>$54.6300</code></td><td>Screen <code>20x wan3.0-video-s 480p</code> (<code>$9.9600</code>) + <code>10x seedance-2.6-flash 720p ref</code> (<code>$8.2800</code>); promote <code>4x kling-4.5-preview</code> (<code>$7.2840</code>) + <code>3x pixverse-v7</code> (<code>$4.7655</code>) + <code>3x wan3.0-video-s</code> (<code>$2.9790</code>)</td><td><strong><code>$33.2685</code></strong></td><td><strong><code>50.71%</code></strong> / <strong><code>39.10%</code></strong></td></tr></tbody></table></div>
+<p>Adding companion plates (<code>8x seedream-5.5</code> at <code>$0.0264/img</code> = <code>$0.2112</code>) and voiceover (<code>2,000</code> chars <code>seed-tts-3.0</code> at <code>$0.0662/1K chars</code> = <code>$0.1324</code>) brings Budget 3&#x27;s 3-minute drama total to <strong><code>$19.5091</code></strong>. (On Budget 1 targeting <code>1080p</code>, 2x 480p drafts + 1x 1080p master drops spend from <code>$19.0620</code> to <code>$12.9780</code>, saving <code>31.92%</code>.)</p>
+<hr />
+<h2 id="4-runnable-python-3-10-pre-flight-validator-cost-router">4. Runnable Python 3.10+ Pre-Flight Validator &amp; Cost Router</h2>
+<p>Save as <code>long_take_router.py</code> and run <code>python long_take_router.py</code>. It uses Python 3.10+ stdlib only, validates duration bounds, resolution tiers, aspect ratios, reference caps, start-frame mutual exclusivity, public URL rules, and USD ceilings before spending, and runs offline self-tests with zero API keys.</p>
+<pre><code class="language-python">from __future__ import annotations
+
+import json
+import os
+import urllib.request
+import uuid
+from dataclasses import dataclass, field
+from decimal import Decimal, ROUND_HALF_UP
+from typing import Dict, List, Optional, Tuple
+
+VIDEOS_URL = &quot;https://lxmone.xyz/v1/videos&quot;
+D4 = Decimal(&quot;0.0001&quot;)
+ALL_RATIOS = (&quot;1:1&quot;, &quot;16:9&quot;, &quot;9:16&quot;, &quot;4:3&quot;, &quot;3:4&quot;, &quot;21:9&quot;)
+WAN_RATIOS = (&quot;16:9&quot;, &quot;9:16&quot;, &quot;1:1&quot;, &quot;4:3&quot;, &quot;3:4&quot;, &quot;auto&quot;)
+
+
+class PreflightError(ValueError):
+    &quot;&quot;&quot;Raised when a long-take request violates schema bounds or budget caps.&quot;&quot;&quot;
+
+
+@dataclass(frozen=True)
+class ModelSpec:
+    name: str
+    min_s: int
+    max_s: int
+    rates: Dict[str, Decimal]
+    ref_rates: Dict[str, Decimal]
+    ratios: Tuple[str, ...]
+    audio_out: bool
+    caps: Tuple[int, int, int, int]  # (imgs, vids, audios, total)
+    billing: str  # &quot;output&quot; | &quot;additive&quot; | &quot;surcharge&quot;
+    allow_b64: bool = True
+    start_mutex: bool = False
+    vid_bounds: Optional[Tuple[int, int, int]] = None  # (min_item, max_item, max_total)
+    vid_lte_out: bool = False
+
+
+def _d(v: str) -&gt; Decimal:
+    return Decimal(v)
+
+
+LIVE_MODELS: Dict[str, ModelSpec] = {
+    &quot;kling-4.5-preview&quot;: ModelSpec(&quot;kling-4.5-preview&quot;, 10, 45, {&quot;480p&quot;: _d(&quot;0.0552&quot;), &quot;1080p&quot;: _d(&quot;0.1214&quot;)}, {}, ALL_RATIOS, False, (2, 0, 0, 2), &quot;output&quot;, allow_b64=False),
+    &quot;pixverse-v7&quot;: ModelSpec(&quot;pixverse-v7&quot;, 4, 60, {&quot;480p&quot;: _d(&quot;0.0552&quot;), &quot;720p&quot;: _d(&quot;0.0773&quot;), &quot;1080p&quot;: _d(&quot;0.1059&quot;), &quot;2K&quot;: _d(&quot;0.1500&quot;)}, {}, ALL_RATIOS, True, (30, 5, 5, 40), &quot;additive&quot;, allow_b64=False, start_mutex=True, vid_bounds=(3, 30, 30)),
+    &quot;happywan&quot;: ModelSpec(&quot;happywan&quot;, 4, 45, {&quot;480p&quot;: _d(&quot;0.0398&quot;), &quot;720p&quot;: _d(&quot;0.0552&quot;), &quot;1080p&quot;: _d(&quot;0.1059&quot;)}, {&quot;480p&quot;: _d(&quot;0.0398&quot;), &quot;720p&quot;: _d(&quot;0.0728&quot;), &quot;1080p&quot;: _d(&quot;0.1434&quot;)}, ALL_RATIOS, False, (50, 10, 10, 70), &quot;surcharge&quot;, vid_lte_out=True),
+    &quot;happywan-prime&quot;: ModelSpec(&quot;happywan-prime&quot;, 4, 45, {&quot;480p&quot;: _d(&quot;0.0486&quot;), &quot;720p&quot;: _d(&quot;0.0838&quot;), &quot;1080p&quot;: _d(&quot;0.1500&quot;)}, {}, ALL_RATIOS, False, (50, 0, 10, 60), &quot;output&quot;),
+    &quot;seedance-2.6-flash&quot;: ModelSpec(&quot;seedance-2.6-flash&quot;, 4, 30, {&quot;480p&quot;: _d(&quot;0.0398&quot;), &quot;720p&quot;: _d(&quot;0.0486&quot;), &quot;1080p&quot;: _d(&quot;0.0993&quot;)}, {&quot;480p&quot;: _d(&quot;0.0398&quot;), &quot;720p&quot;: _d(&quot;0.0552&quot;), &quot;1080p&quot;: _d(&quot;0.1214&quot;)}, ALL_RATIOS, False, (10, 5, 5, 20), &quot;surcharge&quot;),
+    &quot;wan3.0-video-s&quot;: ModelSpec(&quot;wan3.0-video-s&quot;, 4, 30, {&quot;480p&quot;: _d(&quot;0.0332&quot;), &quot;720p&quot;: _d(&quot;0.0552&quot;), &quot;1080p&quot;: _d(&quot;0.0662&quot;)}, {}, WAN_RATIOS, False, (10, 0, 5, 15), &quot;output&quot;),
+}
+
+
+@dataclass(frozen=True)
+class LongTakeRequest:
+    model: str
+    prompt: str
+    duration: int
+    resolution: str
+    aspect_ratio: str = &quot;16:9&quot;
+    max_usd: Optional[Decimal] = None
+    require_audio: bool = False
+    start_frame_url: Optional[str] = None
+    ref_images: List[str] = field(default_factory=list)
+    ref_video_secs: List[int] = field(default_factory=list)
+    ref_audio_count: int = 0
+
+
+def _check_url(url: str, label: str, allow_b64: bool) -&gt; None:
+    if url.startswith(&quot;data:&quot;):
+        if not allow_b64:
+            raise PreflightError(f&quot;{label} rejects Base64; use HTTP(S).&quot;)
+    elif not url.startswith((&quot;https://&quot;, &quot;http://&quot;)):
+        raise PreflightError(f&quot;{label} must be HTTP(S): {url!r}&quot;)
+
+
+def validate_and_quote(req: LongTakeRequest) -&gt; Decimal:
+    spec = LIVE_MODELS.get(req.model)
+    if spec is None:
+        raise PreflightError(f&quot;Non-live model: {req.model!r}&quot;)
+    if type(req.duration) is not int or not (spec.min_s &lt;= req.duration &lt;= spec.max_s):
+        raise PreflightError(f&quot;{spec.name} requires {spec.min_s}-{spec.max_s}s; got {req.duration!r}.&quot;)
+    if req.resolution not in spec.rates:
+        raise PreflightError(f&quot;{spec.name} lacks {req.resolution!r}; valid: {sorted(spec.rates)}.&quot;)
+    if req.aspect_ratio not in spec.ratios:
+        raise PreflightError(f&quot;{spec.name} rejects {req.aspect_ratio!r}.&quot;)
+    if req.require_audio and not spec.audio_out:
+        raise PreflightError(f&quot;{spec.name} has no native audio.&quot;)
+
+    for label, url in ([(&quot;start_frame&quot;, req.start_frame_url)] if req.start_frame_url else []) + [
+        (f&quot;ref_images[{i}]&quot;, u) for i, u in enumerate(req.ref_images)
+    ]:
+        _check_url(url, f&quot;{spec.name}.{label}&quot;, spec.allow_b64)
+
+    n_img, n_vid, n_aud = len(req.ref_images), len(req.ref_video_secs), req.ref_audio_count
+    tot = n_img + n_vid + n_aud
+    if spec.start_mutex and req.start_frame_url and tot:
+        raise PreflightError(f&quot;{spec.name} forbids mixing start_frame_url and references.&quot;)
+    if any(a &gt; b for a, b in zip((n_img, n_vid, n_aud, tot), spec.caps)):
+        raise PreflightError(f&quot;{spec.name} ref cap exceeded: {(n_img, n_vid, n_aud, tot)} &gt; {spec.caps}.&quot;)
+
+    ref_sum = sum(req.ref_video_secs)
+    if n_vid:
+        if any(s &lt;= 0 for s in req.ref_video_secs):
+            raise PreflightError(&quot;Reference video durations must be &gt;0s.&quot;)
+        if spec.vid_bounds:
+            lo, hi, max_sum = spec.vid_bounds
+            if any(not (lo &lt;= s &lt;= hi) for s in req.ref_video_secs) or ref_sum &gt; max_sum:
+                raise PreflightError(f&quot;{spec.name} ref videos: {lo}-{hi}s each, total &lt;={max_sum}s.&quot;)
+        if spec.vid_lte_out and ref_sum &gt; req.duration:
+            raise PreflightError(f&quot;{spec.name} requires ref video ({ref_sum}s) &lt;= output ({req.duration}s).&quot;)
+
+    bill_s = req.duration + ref_sum if spec.billing == &quot;additive&quot; else req.duration
+    rate = spec.ref_rates[req.resolution] if (spec.billing == &quot;surcharge&quot; and n_vid) else spec.rates[req.resolution]
+    total = (Decimal(bill_s) * rate).quantize(D4, ROUND_HALF_UP)
+    if req.max_usd is not None and total &gt; req.max_usd:
+        raise PreflightError(f&quot;Blocked {spec.name}: ${total:.4f} &gt; cap ${req.max_usd:.4f}.&quot;)
+    return total
+
+
+def route_cheapest(req: LongTakeRequest, candidates: Tuple[str, ...] = (&quot;kling-4.5-preview&quot;, &quot;pixverse-v7&quot;, &quot;happywan&quot;, &quot;wan3.0-video-s&quot;)) -&gt; Tuple[str, Decimal]:
+    valid = []
+    for name in candidates:
+        try:
+            valid.append((validate_and_quote(LongTakeRequest(**{**req.__dict__, &quot;model&quot;: name})), name))
+        except PreflightError:
+            continue
+    if not valid:
+        raise PreflightError(&quot;No live model satisfied all constraints.&quot;)
+    cost, model = min(valid)
+    return model, cost
+
+
+def submit_video(req: LongTakeRequest) -&gt; dict:
+    quote = validate_and_quote(req)
+    api_key = os.environ.get(&quot;LXMONE_API_KEY&quot;, &quot;&quot;).strip()
+    if not api_key:
+        raise RuntimeError(&quot;Set LXMONE_API_KEY before submitting.&quot;)
+    body = json.dumps({&quot;model&quot;: req.model, &quot;prompt&quot;: req.prompt, &quot;seconds&quot;: req.duration, &quot;resolution&quot;: req.resolution, &quot;aspect_ratio&quot;: req.aspect_ratio}).encode()
+    http_req = urllib.request.Request(VIDEOS_URL, data=body, method=&quot;POST&quot;, headers={&quot;Authorization&quot;: f&quot;Bearer {api_key}&quot;, &quot;Content-Type&quot;: &quot;application/json&quot;, &quot;Idempotency-Key&quot;: f&quot;lt-{uuid.uuid4()}&quot;})
+    with urllib.request.urlopen(http_req, timeout=90) as resp:  # Single-attempt POST
+        return {**json.loads(resp.read().decode()), &quot;preflight_quote_usd&quot;: f&quot;{quote:.4f}&quot;}
+
+
+def run_self_tests() -&gt; None:
+    assert validate_and_quote(LongTakeRequest(&quot;kling-4.5-preview&quot;, &quot;dolly&quot;, 30, &quot;1080p&quot;)) == _d(&quot;3.6420&quot;)
+    assert validate_and_quote(LongTakeRequest(&quot;pixverse-v7&quot;, &quot;hero&quot;, 60, &quot;2K&quot;, ref_video_secs=[30])) == _d(&quot;13.5000&quot;)
+    assert validate_and_quote(LongTakeRequest(&quot;happywan&quot;, &quot;motion&quot;, 45, &quot;1080p&quot;, ref_video_secs=[15])) == _d(&quot;6.4530&quot;)
+    assert route_cheapest(LongTakeRequest(&quot;&quot;, &quot;s&quot;, 30, &quot;1080p&quot;, ref_video_secs=[5]), (&quot;pixverse-v7&quot;, &quot;happywan&quot;)) == (&quot;pixverse-v7&quot;, _d(&quot;3.7065&quot;))
+    assert route_cheapest(LongTakeRequest(&quot;&quot;, &quot;s&quot;, 30, &quot;1080p&quot;, ref_video_secs=[15]), (&quot;pixverse-v7&quot;, &quot;happywan&quot;)) == (&quot;happywan&quot;, _d(&quot;4.3020&quot;))
+    for bad in (
+        LongTakeRequest(&quot;kling-4.5-preview&quot;, &quot;s&quot;, 5, &quot;1080p&quot;),
+        LongTakeRequest(&quot;kling-4.5-preview&quot;, &quot;s&quot;, 10, &quot;720p&quot;),
+        LongTakeRequest(&quot;kling-4.5-preview&quot;, &quot;s&quot;, 10, &quot;1080p&quot;, ref_images=[&quot;data:image/png;base64,AA==&quot;]),
+        LongTakeRequest(&quot;pixverse-v7&quot;, &quot;s&quot;, 15, &quot;1080p&quot;, start_frame_url=&quot;https://example.com/a.jpg&quot;, ref_images=[&quot;https://example.com/b.jpg&quot;]),
+        LongTakeRequest(&quot;wan3.0-video-s&quot;, &quot;s&quot;, 15, &quot;1080p&quot;, aspect_ratio=&quot;21:9&quot;),
+        LongTakeRequest(&quot;pixverse-v7&quot;, &quot;s&quot;, 60, &quot;2K&quot;, max_usd=_d(&quot;5.0000&quot;)),
+    ):
+        try:
+            validate_and_quote(bad)
+            raise AssertionError(f&quot;Should fail: {bad}&quot;)
+        except PreflightError:
+            pass
+    best_model, best_usd = route_cheapest(LongTakeRequest(&quot;&quot;, &quot;hero&quot;, 60, &quot;2K&quot;, require_audio=True))
+    print(f&quot;All self-tests passed. 60s 2K native-audio route -&gt; {best_model} @ ${best_usd:.4f}&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    run_self_tests()</code></pre>
+<hr />
+<h2 id="5-honest-trade-offs-direct-platforms-vs-unified-gateway">5. Honest Trade-Offs: Direct Platforms vs Unified Gateway</h2>
+<ul><li><strong>Use <code>fal.ai</code></strong> when your stack relies on Western GPU regions, corporate card invoicing, or Flux/LoRA fine-tuning pipelines.</li><li><strong>Use <code>Replicate</code></strong> when deploying custom Cog Docker containers or private open-weight checkpoints.</li><li><strong>Use <code>Runway</code> directly</strong> if your creative team prefers Runway&#x27;s browser studio, motion brush, director-mode controls, and enterprise seat SLAs over headless API routing.</li><li><strong>Use <a href="https://lxmone.xyz/pricing" rel="noopener noreferrer" target="_blank">lxmone.xyz</a></strong> when you want one OpenAI-compatible <code>/v1/videos</code> endpoint spanning live <code>kling-4.5-preview</code>, <code>pixverse-v7</code>, <code>happywan</code>, <code>happywan-prime</code>, <code>wan3.0-video-s</code>, <code>seedance-2.6-flash</code>, and <code>seedance-2.6-g</code>—with zero-auth live USD catalog discovery, pay-as-you-go on-chain USDT/USDC from <code>$2</code>, no mainland KYC, credits that never expire, and automatic refunds on failed jobs.</li></ul>
+<hr />
+<h2 id="verified-reference-links">Verified Reference Links</h2>
+<ul><li><strong>Live Model Pages</strong>: <a href="https://lxmone.xyz/models/kling-4-5-api" rel="noopener noreferrer" target="_blank">Kling 4.5 API</a> · <a href="https://lxmone.xyz/models/pixverse-v7-api" rel="noopener noreferrer" target="_blank">PixVerse V7 API</a> · <a href="https://lxmone.xyz/models/happywan-api" rel="noopener noreferrer" target="_blank">HappyWan API</a> · <a href="https://lxmone.xyz/models/seedance-2-6-api" rel="noopener noreferrer" target="_blank">Seedance 2.6 API</a></li><li><strong>Live Pricing &amp; Tools</strong>: <a href="https://lxmone.xyz/pricing" rel="noopener noreferrer" target="_blank">lxmone.xyz/pricing</a> · <a href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" rel="noopener noreferrer" target="_blank">AI Video API Cost Calculator</a> · <a href="https://lxmone.xyz/api/v1/docs/model-catalog?lang=en" rel="noopener noreferrer" target="_blank">Live JSON Model Catalog</a></li></ul>
+      <section class="post-cta-box">
+        <h3>Run These Workflows Yourself (Zero Local VRAM)</h3>
+        <p>Pay-As-You-Go · No Monthly Fee · Credits Never Expire · Failed Jobs Auto-Refunded. Top up with on-chain USDT / USDC starting from $2. All MCP, ComfyUI &amp; n8n integrations are MIT open-source.</p>
+        <div class="cta-actions">
+          <a class="cta-btn primary" href="https://lxmone.xyz/tools/ai-video-api-cost-calculator" target="_blank" rel="noopener noreferrer">AI Video API Cost Calculator</a>
+          <a class="cta-btn" href="https://lxmone.xyz/pricing" target="_blank" rel="noopener noreferrer">100+ Models &amp; Live USD Pricing</a>
+          <a class="cta-btn" href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">Read English API Docs</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap">MIT Licensed open-source developer cookbook maintained by <a href="https://github.com/wyun100" target="_blank" rel="noopener noreferrer">wyun100</a>. API Docs: <a href="https://lxmone.xyz/docs/" target="_blank" rel="noopener noreferrer">lxmone.xyz/docs</a> · Pricing: <a href="https://lxmone.xyz/pricing" target="_blank" rel="noopener noreferrer">lxmone.xyz/pricing</a> · 24h Status: <a href="https://lxmone.xyz/status" target="_blank" rel="noopener noreferrer">lxmone.xyz/status</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml">RSS Feed</a> · <a href="https://wyun100.github.io/ai-video-mcp-cookbook/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>

@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://wyun100.github.io/ai-video-mcp-cookbook/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Long-Take AI Video Engineering (10s-60s): Kling 4.5 Preview vs PixVerse V7 vs HappyWan — Per-Second USD Pricing, Reference-Cap Traps &amp; a Pre-Flight Validator</title>
+      <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/kling-45-vs-pixverse-v7-vs-happywan-long-take-video-api-guide/</link>
+      <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/kling-45-vs-pixverse-v7-vs-happywan-long-take-video-api-guide/</guid>
+      <pubDate>Sat, 02 Jan 2027 08:00:00 +0000</pubDate>
+      <description>Compare Kling 4.5 Preview, PixVerse V7 &amp; HappyWan 10s-60s per-second USD pricing, ref-video billing crossovers, and a runnable Python pre-flight validator.</description>
+    </item>
+    <item>
       <title>Real-Time Zero-Auth USD Pricing &amp; Video Budget Guardrails in Claude Code, Cursor &amp; Cline (lxmone-mcp-server v0.3.1)</title>
       <link>https://wyun100.github.io/ai-video-mcp-cookbook/posts/mcp-server-zero-auth-usd-pricing-and-video-generation-claude-cursor/</link>
       <guid isPermaLink="true">https://wyun100.github.io/ai-video-mcp-cookbook/posts/mcp-server-zero-auth-usd-pricing-and-video-generation-claude-cursor/</guid>
